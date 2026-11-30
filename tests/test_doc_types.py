@@ -103,8 +103,8 @@ class CheckerTypeTests(unittest.TestCase):
             self.assertIn("type=common", r.stdout)
 
 
-LONG_CELL = ("This field holds the identifier of the customer account that the request "
-             "will update when the server accepts the call today.")
+LONG_CELL = ("This field holds the unique identifier of the primary customer account record that "
+             "the incoming request will update when the backend server accepts and validates the API call today.")
 TABLE = f"| Field | Notes |\n|---|---|\n| id | {LONG_CELL} |\n"
 
 
