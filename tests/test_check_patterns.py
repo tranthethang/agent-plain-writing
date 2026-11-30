@@ -58,6 +58,25 @@ class PatternCheckTests(unittest.TestCase):
         r = run_checker(text, "en")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_controlled_patterns_allowed_in_tech_blog_and_essay(self):
+        one_dash = "Shared values—the user—stayed global."
+        three_dashes = "First—second—third—fourth."
+        for doc_type in ("tech-blog", "essay"):
+            with self.subTest(doc_type=doc_type, count="controlled"):
+                r = run_checker(one_dash, "en", doc_type)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn('Pattern "dash"', r.stdout)
+            with self.subTest(doc_type=doc_type, count="excess"):
+                r = run_checker(three_dashes, "en", doc_type)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
+    def test_strict_patterns_enforced_in_api_design_and_user_guide(self):
+        one_dash = "Shared values—the user—stayed global."
+        for doc_type in ("api-design", "user-guide"):
+            with self.subTest(doc_type=doc_type):
+                r = run_checker(one_dash, "en", doc_type)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

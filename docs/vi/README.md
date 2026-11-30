@@ -17,7 +17,7 @@ Một script kiểm tra bản nháp theo các giới hạn đó.
 
 - Có năm loại văn bản, chia thành hai nhóm giọng. Nhóm `plain` gồm `tech-blog`, `api-design`, `user-guide`, `common`. Nhóm `creative` gồm `essay`. Mỗi loại có sub-skill riêng: `agent-plain-writing-<type>`. Router `agent-plain-writing` chọn loại khi yêu cầu không nêu rõ. Hiện chưa hỗ trợ `prose`, `poetry` và `screen-design`.
 - **Thay đổi không tương thích:** `--type blog` nay là `--type tech-blog`. Giá trị mặc định là `common`.
-- Script chỉ đếm, không đánh giá giọng văn. Script chỉ cảnh báo khi văn bản dài hơn giới hạn trên. Văn bản ngắn hơn là bình thường, không cần kéo dài cho đủ. Cảnh báo này không làm script báo lỗi.
+- Script tách hai lớp quy tắc: lớp cứng (chống bịa đặt, cụm từ bị cấm, nhất quán) và lớp ngữ cảnh (nhịp điệu câu). Giới hạn `sentence` và `paragraph` là ngưỡng mềm (cảnh báo khi vượt ngưỡng mềm hoặc nhịp câu đều đơn điệu, chỉ báo lỗi khi vượt trần cứng `1.5x`). Các mẫu `dash`, `negative_parallel` và `question_run` được dùng có kiểm soát trong `tech-blog` và `essay`, và giữ nghiêm ngặt trong `api-design`, `user-guide` và `common`. Script chỉ đếm, không đánh giá giọng văn, và chỉ cảnh báo khi văn bản dài hơn giới hạn trên.
 - Các giới hạn số là ước lượng ban đầu. Chúng chưa được kiểm chứng.
 - Bằng chứng còn ít. Mới có vài lần chạy eval trên ca mô phỏng, chỉ có điểm tự động. Xem [Bằng chứng](#bằng-chứng).
 - Test tự động kiểm tra các điểm sau. Thống kê `TBD-n` và khoảng độ dài cho brief ngắn trong `evals/score.py`. Tập loại văn bản. Loại mặc định của script. Phép kiểm tra ô bảng, nhãn báo cáo và `--short-brief` của script. Các bảng Đơn vị. Cách đếm mốc giờ và ngày. Việc tìm `PLAIN-WRITING.md` từ thư mục con. Cảnh báo độ dài chỉ ở giới hạn trên. File `doc-types/` của mọi loại. Các mẫu hoàn chỉnh trong `examples/`. Việc các sub-skill được sinh ra khớp với `shared/`. Chạy test bằng `python3 -m unittest discover -s tests` và `python3 scripts/sync_shared.py --check`. `AGENTS.md` liệt kê các bước kiểm tra tay còn lại.
@@ -35,14 +35,15 @@ npx skills add tranthethang/agent-plain-writing -g
    - `Use agent-plain-writing to shorten this text: ...` (router chọn loại)
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common để viết lại câu trả lời trước cho gọn: ...` (chế độ viết lại câu trả lời, đưa kết luận lên đầu)
-3. Kiểm tra bản nháp. Bạn cần Python 3.15+ và không cần cài thêm gói nào.
+3. Chạy CLI điều phối bốn bước hoặc script kiểm tra bản nháp. Bạn cần Python 3.15+ và không cần cài thêm gói nào.
 
 ```bash
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug bai-viet --lang vi --type tech-blog
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
 ```
 
-Mã thoát: `0` là sạch, `1` là có lỗi, `2` là gõ sai cách dùng.
+Mã thoát của `check_style.py`: `0` là sạch, `1` là có lỗi, `2` là gõ sai cách dùng. Dùng `--no-run` với `writing_run.py` nếu muốn bỏ qua tạo thư mục `.plain-writing/runs/`.
 
 ## Đơn vị
 

@@ -28,14 +28,15 @@ npx skills add tranthethang/agent-plain-writing -g
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
 
-3. Run the checker on your draft (Python 3.15+, standard library only):
+3. Run the autonomous stage-handoff CLI or the style checker on your draft (Python 3.15+, standard library only):
 
 ```bash
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug my-post --lang en --type tech-blog
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
 ```
 
-Exit codes: `0` clean, `1` violations, `2` usage error.
+Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage error. Use `--no-run` with `writing_run.py` to skip creating `.plain-writing/runs/` logs.
 
 ## Units
 
@@ -56,7 +57,7 @@ The five types sit in two voice families: `plain` (`tech-blog`, `api-design`, `u
 Two things to know before you rely on the numbers:
 
 - **Breaking change:** `--type blog` is now `--type tech-blog`, and the default `--type` is `common`.
-- **Mechanical checks only:** The script counts tokens and flags banned phrases and structural patterns (dashes, middle dots, `en` curly quotes, count openings, negative parallelism, consecutive questions), without judging voice. It warns only above the upper length limit, never asks for padding, and never fails a run on length alone.
+- **Two-layer rules and soft-ceiling rhythm checks:** Hard rules block fabrication, slop phrases, and inconsistencies; `sentence` and `paragraph` limits act as soft targets (warning above the soft target or on monotonous cadence, failing only above the `1.5x` hard ceiling). Pattern checks (`dash`, `negative_parallel`, `question_run`) allow controlled use in `tech-blog` and `essay`, while staying strict in `api-design`, `user-guide`, and `common`. The script does not judge voice. It warns only above the upper length limit, never asks for padding, and never fails a run on length alone.
 
 Our numeric limits are starting estimates, not verified standards. Each folder in [evidence/](evidence/README.md) holds raw outputs, `results.json`, and a summary. Each run uses one real agent on simulated cases (see [evals/README.md](evals/README.md)).
 

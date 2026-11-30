@@ -58,6 +58,11 @@ class SharedSyncTests(unittest.TestCase):
                 examples = sorted(p.name for p in (d / "languages" / lang / "examples").iterdir() if p.is_file())
                 self.assertEqual(examples, [f"{doc_type}.md"], f"{d.name}/{lang}")
 
+    def test_subskills_have_writing_run_script(self):
+        for d in (p for p in skill_dirs() if p.name != "agent-plain-writing"):
+            self.assertTrue((d / "scripts" / "check_style.py").is_file(), d.name)
+            self.assertTrue((d / "scripts" / "writing_run.py").is_file(), d.name)
+
 
 if __name__ == "__main__":
     unittest.main()

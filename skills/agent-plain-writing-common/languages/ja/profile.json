@@ -7,6 +7,16 @@
   "sentence_split": "(?<=[。！？!?])\\s*",
   "boundary": false,
   "non_tech_terms": 3,
+  "rhythm": {
+    "hard_ceiling_multiplier": 1.5,
+    "min_sentences": 5,
+    "min_cv": 0.25
+  },
+  "controlled_patterns": {
+    "types": ["tech-blog", "essay"],
+    "patterns": ["dash", "negative_parallel", "question_run"],
+    "max_per_doc": 2
+  },
   "patterns": {
     "dash": true,
     "middle_dot": true,

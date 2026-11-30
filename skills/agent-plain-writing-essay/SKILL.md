@@ -29,31 +29,40 @@ Each rule has one owner. Read a rule in its owner file, not in a copy.
 
 ## Workflow
 
-0. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 1 and 2.
-1. **Pick the output language** (`vi`, `en` or `ja`). It is the language of the text you produce, not the language of the prompt. A Vietnamese brief that asks for a Japanese manual means `ja`. If unclear, ask one question. Then read `languages/<lang>/profile.json` (the limits for your type) and `languages/<lang>/profile.md`.
-2. **Read the type files.** This skill handles one document type. Its voice and structure are in the type section at the end of this file. Read `languages/<lang>/examples/essay.md`. Also read `languages/<lang>/banned-guide.md`. It is the banned list for the agent. `banned.txt` is the checker's machine list; do not read it. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies. Read only these.
-3. **Know the reader**: who they are, what they already know, what they must do after reading. If missing, ask one question. If you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
-4. **Outline** (one line per idea) for any text longer than about 400 words. Write only ideas that are in the outline. In the `creative` family, the outline fixes the scenes, not every sentence.
-5. **Draft** with the core rules and the type's voice, structure and rhythm. Write normal paragraphs, and never put every sentence on its own line.
-6. **Edit** in a separate pass: cut, run the checklist, run the script. Fix until clean. When Python cannot run, apply the final checklist by hand and say in the report that the script did not run.
-7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When you guessed nothing and added nothing, write no report and no marker. Never write a report that only says so, such as "I did not add facts beyond the brief." In specs, mark missing details inline with `TBD-n`. The script flags those labels (see "Report labels" in `banned-guide.md`) on any line outside code blocks.
+Run the autonomous four-stage editorial workflow without pausing mid-run for human approval. Log each handoff with `writing_run.py` (or pass `--no-run` for automated evals or no-log runs).
 
-Draft and edit are two passes. Do not try to get it right in the first pass.
+0. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 1 and 2.
+1. **Pick the output language** (`vi`, `en` or `ja`) and **read the type files.** The language is the language of the text you produce, not the prompt. Read `languages/<lang>/profile.json`, `languages/<lang>/profile.md`, `languages/<lang>/examples/essay.md`, and `languages/<lang>/banned-guide.md`. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies.
+2. **Initialize the run.** Run `python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang <lang> --type essay` (add `--no-run` to skip creating `.plain-writing/runs/`). Record the reader, goal, and source facts in `00-brief.md`. If reader details are missing and you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
+3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Define the angle, tone, and one-line-per-idea outline. In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
+4. **Stage 2 — Draft (`20-draft.md`).** Write continuously from the outline using the core rules and the type's voice, structure, and natural rhythm. Never put every sentence on its own line, and never chop sentences into uniform lengths. Log the handoff: `writing_run.py stage <run> draft`.
+5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and records output in `30-edit-review.md`). Review both the mechanical output and editorial flow: cut repetition, check facts against the brief, and verify cadence.
+6. **Stage 4 — Final (`40-final.md`).** Revise into `40-final.md`, re-run `check_style.py` until clean (exit `0`), and close the run with `writing_run.py done <run>`.
+7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When you guessed nothing and added nothing, write no report and no marker. In specs, mark missing details inline with `TBD-n`.
 
 ## Core rules (both families, all languages)
 
-These rules hold for every document type:
+Rules are split into two layers:
+
+### Layer 1: Hard rules (non-negotiable)
 
 | # | Rule | Limit |
 |---|---|---|
-| 1 | One idea per sentence | In `plain`, two subordinate clauses means split. In `creative`, the type file sets sentence rhythm |
-| 2 | Concrete verbs, active voice | "send", not "perform the sending of" |
-| 3 | Banned phrases | Zero hits from `banned-guide.md` (the all-types section plus the section for the type) |
-| 4 | Opening and closing | Opening: at most 2 sentences, straight to the point. No recap, no empty thanks |
-| 5 | No invention | Add no number, event, person, place, technical spec, or outcome that is not in the source. Do not place two numbers with different units or time periods next to each other as a comparison; keep both numbers and narrow the claim to what they support. How much else a text may add (reasoning, reactions, inner thoughts) is set by its voice family |
-| 6 | Consistency | One concept, one name. One register for the whole text |
+| 1 | No invention | Add no number, event, person, place, technical spec, or outcome that is not in the source. Do not place two numbers with different units or time periods next to each other as a comparison; keep both numbers and narrow the claim to what they support. How much else a text may add (reasoning, reactions, inner thoughts) is set by its voice family |
+| 2 | Banned slop phrases | Zero hits from `banned-guide.md` (the all-types section plus the section for the type) |
+| 3 | Consistency | One concept, one name. One register for the whole text |
+| 4 | Concrete verbs, active voice | "send", not "perform the sending of" |
+
+### Layer 2: Contextual guidance (rhythm and structure)
+
+| # | Rule | Guidance |
+|---|---|---|
+| 5 | Natural sentence rhythm | Vary sentence length for natural cadence instead of writing uniform, choppy sentences. `sentence` and `paragraph` in `profile.json` are soft targets; the checker warns above the soft target or on monotonous cadence, and fails only above the hard ceiling (`1.5x`). When the user provides an author sample, imitate its rhythm and word choice |
+| 6 | Opening and closing | Start directly in the event, conclusion, or task. End when the point lands, with no recap or empty thanks |
 
 ## Patterns to avoid
+
+`middle_dot`, `curly_quotes` (where enabled), and `count_opening` are strictly banned in all types. `dash`, `negative_parallel`, and `question_run` are strictly banned in `api-design`, `user-guide`, and `common`; in `tech-blog` and `essay`, controlled use is allowed up to `controlled_patterns.max_per_doc` in `profile.json` (the checker warns, and fails only above the threshold).
 
 - **Negative parallelism.** State what the thing is instead of contrasting what it is not.
   - Bad: "This is not just a refactor, it is a new foundation."
@@ -121,17 +130,21 @@ For `tech-blog` and `essay`, keep human context, reasoning, and tension instead 
 `<skill-dir>` is the folder that holds `SKILL.md`.
 
 ```
+python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang en --type essay
+python3 <skill-dir>/scripts/writing_run.py stage <run> review
+python3 <skill-dir>/scripts/writing_run.py done <run>
 python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type essay
 python3 <skill-dir>/scripts/check_style.py draft.md --lang ja --type essay
 python3 <skill-dir>/scripts/check_style.py draft.md --lang vi --type essay --config PLAIN-WRITING.md
 python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type essay --non-tech
 ```
 
+- `writing_run.py`: manages `.plain-writing/runs/{YMD}-{id}-{slug}/` and `events.jsonl` across `new`, `stage` (`brief`, `pitch`, `draft`, `review`, `final`), `status`, and `done`. Pass `--no-run` to skip creating run directories and logs (for automated evals or no-log runs).
 - `--lang`: `vi`, `en`, `ja` (optional if `default_lang` is set in `PLAIN-WRITING.md`). `--type`: `essay` for this skill (defaults to `default_type` in `PLAIN-WRITING.md` or `common`).
 - `--short-brief`: use `length_short` (a lower ceiling) for a type that has it (only `tech-blog` has it).
 - `--config <path>`: path to a `PLAIN-WRITING.md` config file. By default, the script searches the current folder and then its parents (stopping at `.git`).
 - Units differ by language: Vietnamese counts syllables (tiếng), English counts words, Japanese counts characters (字). The unit is set in `profile.json`.
-- The script checks sentence length, paragraph length, banned phrases, pattern checks (`dash`, `middle_dot`, `curly_quotes` when enabled, `count_opening`, `negative_parallel`, `question_run`), jargon count and text length. The checker warns on text length only when the text is longer than the upper limit; a shorter text is fine, so never pad. That warning is not a violation. It does **not** judge whether the voice is good.
+- `check_style.py` checks soft-ceiling sentence and paragraph lengths (warning above the soft limit, failing above the `1.5x` hard ceiling), sentence-length rhythm variance, banned phrases, type-scoped pattern checks (`dash`, `middle_dot`, `curly_quotes` when enabled, `count_opening`, `negative_parallel`, `question_run`), jargon count, and text length. It does **not** judge whether the voice is good.
 - Edit `banned.txt` and `terms.txt` in the language folder to fit your needs.
 
 ## Extend the skill
@@ -152,8 +165,8 @@ Numeric limits are per language and type. They live only in `languages/<lang>/pr
 
 ### `creative` (`essay`)
 
-- **Sentence length**: `sentence` in `profile.json`.
-- **Paragraph length**: `paragraph` in `profile.json`, one idea.
+- **Sentence length and rhythm**: `sentence` in `profile.json` is a soft target (hard ceiling `1.5x`). Mix short and long sentences so the cadence breathes instead of chopping every line to the same length.
+- **Paragraph length**: `paragraph` in `profile.json` is a soft target (hard ceiling `1.5x`), one idea per paragraph.
 - **Rhythm and imagery**: Owned by the type section.
 - **Evaluative adjectives**: None without a visible detail.
 - **Inner voice**: the facts stay fixed (core rule 5), but the narrator may think, remember and doubt. Use the inner material the brief gives first. When the brief gives none, the type section sets how much you may add. Report each added thought outside the text (Workflow step 7).
@@ -171,9 +184,9 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 
 ## Overrides to the core rules
 
-- Sentences may be longer (`sentence` in `profile.json`), but **at least one third of sentences must be short** to set the rhythm.
-- Paragraphs follow `paragraph` in `profile.json`.
-- At least one sensory detail per paragraph (sight, sound, smell, touch, taste).
+- Sentences may run longer (`sentence` in `profile.json` is a soft target), and mixing short sentences in lets the rhythm land.
+- Paragraphs follow `paragraph` in `profile.json` as a soft target.
+- Ground scenes in concrete sensory details (sight, sound, smell, touch, taste) where the moment calls for it.
 - Core rule 5 (No invention), essay reading. The facts stay fixed: do not add an event, a person, a place, a number or an outcome that is not in the brief. The texture may grow:
   - A small sensory detail that the scene already implies, for example the hum of a fan that the brief turns on, the light in a room the brief names, or the tape on a box the brief packs.
   - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open thought or a doubt (for example, "I still do not know if that was all he had to say."), never as a lesson or a conclusion. Report each added thought outside the text (Workflow step 7 in `SKILL.md`).
@@ -196,9 +209,9 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 
 - **Title**: concrete and specific. Not "Reflections on X".
 - **No fixed headings**: write continuous prose with natural paragraph breaks.
-- **Opening** (at most 2 sentences): start in a scene, a moment, or a concrete detail.
-- **Body**: give each main point of the brief its own scene, with at least one action and one sensory detail. Do not compress a main point into one summary sentence. Before the shift, let the reader feel the tension through a brief fact (the empty days, the box not yet opened), not through a named feeling.
-- **Closing** (1 or 2 sentences): close on one image or one action, not a lesson or summary. Do not restate the feeling that a main point names (for example, "the room felt like home"); show the action that makes the reader feel it.
+- **Opening**: start in a scene, a moment, or a concrete detail.
+- **Body**: give each main point of the brief its own scene, with action and concrete detail where the moment needs it. Do not compress a main point into one summary sentence. Before the shift, let the reader feel the tension through a brief fact (the empty days, the box not yet opened), not through a named feeling.
+- **Closing**: close on one image or one action, not a lesson or summary. Do not restate the feeling that a main point names (for example, "the room felt like home"); show the action that makes the reader feel it.
 
 ## Brief the AI needs
 
@@ -211,8 +224,8 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 ## Checklist
 
 - [ ] No sentence names a feeling without an action or detail next to it.
-- [ ] Every paragraph has at least one sensory detail.
-- [ ] Each main point of the brief has its own scene with an action and a sensory detail, not one summary sentence.
+- [ ] Scenes use concrete sensory details where the moment calls for them.
+- [ ] Each main point of the brief has its own scene with an action and concrete detail, not one summary sentence.
 - [ ] Every added sensory detail is one the scene implies; no new event, person, place, number or outcome.
 - [ ] The closing does not restate the feeling a main point names.
 - [ ] The narrator has an inner voice: the thoughts the brief gives, or at most two added open thoughts, each reported outside the text.

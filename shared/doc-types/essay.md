@@ -14,9 +14,9 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 
 ## Overrides to the core rules
 
-- Sentences may be longer (`sentence` in `profile.json`), but **at least one third of sentences must be short** to set the rhythm.
-- Paragraphs follow `paragraph` in `profile.json`.
-- At least one sensory detail per paragraph (sight, sound, smell, touch, taste).
+- Sentences may run longer (`sentence` in `profile.json` is a soft target), and mixing short sentences in lets the rhythm land.
+- Paragraphs follow `paragraph` in `profile.json` as a soft target.
+- Ground scenes in concrete sensory details (sight, sound, smell, touch, taste) where the moment calls for it.
 - Core rule 5 (No invention), essay reading. The facts stay fixed: do not add an event, a person, a place, a number or an outcome that is not in the brief. The texture may grow:
   - A small sensory detail that the scene already implies, for example the hum of a fan that the brief turns on, the light in a room the brief names, or the tape on a box the brief packs.
   - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open thought or a doubt (for example, "I still do not know if that was all he had to say."), never as a lesson or a conclusion. Report each added thought outside the text (Workflow step 7 in `SKILL.md`).
@@ -39,9 +39,9 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 
 - **Title**: concrete and specific. Not "Reflections on X".
 - **No fixed headings**: write continuous prose with natural paragraph breaks.
-- **Opening** (at most 2 sentences): start in a scene, a moment, or a concrete detail.
-- **Body**: give each main point of the brief its own scene, with at least one action and one sensory detail. Do not compress a main point into one summary sentence. Before the shift, let the reader feel the tension through a brief fact (the empty days, the box not yet opened), not through a named feeling.
-- **Closing** (1 or 2 sentences): close on one image or one action, not a lesson or summary. Do not restate the feeling that a main point names (for example, "the room felt like home"); show the action that makes the reader feel it.
+- **Opening**: start in a scene, a moment, or a concrete detail.
+- **Body**: give each main point of the brief its own scene, with action and concrete detail where the moment needs it. Do not compress a main point into one summary sentence. Before the shift, let the reader feel the tension through a brief fact (the empty days, the box not yet opened), not through a named feeling.
+- **Closing**: close on one image or one action, not a lesson or summary. Do not restate the feeling that a main point names (for example, "the room felt like home"); show the action that makes the reader feel it.
 
 ## Brief the AI needs
 
@@ -54,8 +54,8 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 ## Checklist
 
 - [ ] No sentence names a feeling without an action or detail next to it.
-- [ ] Every paragraph has at least one sensory detail.
-- [ ] Each main point of the brief has its own scene with an action and a sensory detail, not one summary sentence.
+- [ ] Scenes use concrete sensory details where the moment calls for them.
+- [ ] Each main point of the brief has its own scene with an action and concrete detail, not one summary sentence.
 - [ ] Every added sensory detail is one the scene implies; no new event, person, place, number or outcome.
 - [ ] The closing does not restate the feeling a main point names.
 - [ ] The narrator has an inner voice: the thoughts the brief gives, or at most two added open thoughts, each reported outside the text.

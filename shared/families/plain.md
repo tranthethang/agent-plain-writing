@@ -4,10 +4,10 @@ Numeric limits are per language and type. They live only in `languages/<lang>/pr
 
 ### `plain` (`tech-blog`, `api-design`, `user-guide`, `common`)
 
-One voice: **short, concrete, understood on first read.**
+One voice: **clear, concrete, natural cadence.**
 
-- **Sentence length**: `sentence` in `profile.json`.
-- **Paragraph length**: `paragraph` in `profile.json`, one idea.
+- **Sentence length and rhythm**: `sentence` in `profile.json` is a soft target (hard ceiling `1.5x`). Vary sentence lengths for natural rhythm rather than chopping every sentence to the same length.
+- **Paragraph length**: `paragraph` in `profile.json` is a soft target (hard ceiling `1.5x`), one idea per paragraph.
 - **Jargon (reader outside the field)**: `terms` or `non_tech_terms` in `profile.json`. Explain each term in one sentence, or replace it with an everyday word.
 - **Examples and metaphors**: One example per section. No metaphors or analogies; describe the thing in literal terms.
 - **Evaluative adjectives** ("great", "powerful", "beautiful"): Replace with a number from the source or a visible detail. If the source has no number, add none.

@@ -15,7 +15,9 @@ The script is mechanical. It does not judge voice, rhyme or meter.
 """
 import argparse
 import json
+import math
 import re
+import statistics
 import sys
 import unicodedata
 from pathlib import Path
@@ -108,14 +110,29 @@ def _strip_code_and_frontmatter_lines(raw):
         yield idx + 1, masked
 
 
-def pattern_issues(raw, prof):
-    """Flag enabled anti-slop patterns outside code blocks."""
+def pattern_issues(raw, prof, doc_type="common"):
+    """Flag enabled anti-slop patterns outside code blocks, scoped by doc_type."""
     patterns = prof.get("patterns") or {}
     regexes = prof.get("pattern_regexes") or {}
     if not patterns:
-        return []
+        return [], []
+
+    controlled = prof.get("controlled_patterns") or {}
+    controlled_types = set(controlled.get("types") or [])
+    controlled_names = set(controlled.get("patterns") or [])
+    max_per_doc = controlled.get("max_per_doc", 2)
+    is_controlled_type = doc_type in controlled_types
 
     issues = []
+    warnings = []
+    controlled_hits = {}
+
+    def record(name, lineno, count):
+        if is_controlled_type and name in controlled_names:
+            controlled_hits.setdefault(name, []).append((lineno, count))
+        else:
+            issues.append(f'Pattern "{name}" (line {lineno}): {count}x')
+
     count_re = re.compile(regexes["count_opening"], re.IGNORECASE) if regexes.get("count_opening") else None
     neg_re = re.compile(regexes["negative_parallel"], re.IGNORECASE) if regexes.get("negative_parallel") else None
 
@@ -141,37 +158,48 @@ def pattern_issues(raw, prof):
         if patterns.get("dash"):
             c = len(re.findall(r"[\u2014\u2013]", line))
             if c:
-                issues.append(f'Pattern "dash" (line {lineno}): {c}x')
+                record("dash", lineno, c)
 
         if patterns.get("middle_dot"):
             c = len(re.findall(r"\u00b7", line))
             if c:
-                issues.append(f'Pattern "middle_dot" (line {lineno}): {c}x')
+                record("middle_dot", lineno, c)
 
         if patterns.get("curly_quotes"):
             c = len(re.findall(r"[“”‘’]", line))
             if c:
-                issues.append(f'Pattern "curly_quotes" (line {lineno}): {c}x')
+                record("curly_quotes", lineno, c)
 
         if not is_special:
             if patterns.get("count_opening") and at_para_start and count_re:
                 if count_re.search(stripped):
-                    issues.append(f'Pattern "count_opening" (line {lineno}): 1x')
+                    record("count_opening", lineno, 1)
             at_para_start = False
 
             if patterns.get("negative_parallel") and neg_re:
                 c = len(neg_re.findall(stripped))
                 if c:
-                    issues.append(f'Pattern "negative_parallel" (line {lineno}): {c}x')
+                    record("negative_parallel", lineno, c)
 
             if patterns.get("question_run"):
                 sents = split_sentences(stripped, prof["sentence_split"])
                 for s in sents:
                     is_q = s.rstrip().endswith(("?", "？"))
                     if is_q and prev_was_question:
-                        issues.append(f'Pattern "question_run" (line {lineno}): 1x')
+                        record("question_run", lineno, 1)
                     prev_was_question = is_q
-    return issues
+
+    for name, hits in controlled_hits.items():
+        total_hits = sum(c for _, c in hits)
+        lines_str = ", ".join(str(ln) for ln, _ in hits)
+        if total_hits > max_per_doc:
+            issues.append(f'Pattern "{name}" ({doc_type}, lines {lines_str}): {total_hits}x (max {max_per_doc})')
+        else:
+            warnings.append(
+                f'Pattern "{name}" ({doc_type}, lines {lines_str}): {total_hits}x (controlled use up to {max_per_doc}x)'
+            )
+
+    return issues, warnings
 
 
 def load_terms(lang):
@@ -332,6 +360,22 @@ def length_warning(prof, rng, length):
     return f'Length about {length} {prof["length_label"]} (allowed {lo}-{hi})'
 
 
+def rhythm_variance_warning(sent_lengths, prof):
+    """Warn when a multi-sentence draft has overly uniform sentence lengths."""
+    rhythm = prof.get("rhythm") or {}
+    min_sentences = rhythm.get("min_sentences", 5)
+    min_cv = rhythm.get("min_cv", 0.25)
+    if len(sent_lengths) < min_sentences:
+        return None
+    mean_len = sum(sent_lengths) / len(sent_lengths)
+    if mean_len <= 0:
+        return None
+    cv = statistics.pstdev(sent_lengths) / mean_len
+    if cv < min_cv:
+        return f"Monotonous sentence rhythm: CV={cv:.2f} (below {min_cv:.2f} across {len(sent_lengths)} sentences)"
+    return None
+
+
 def main():
     langs = available_langs()
     ap = argparse.ArgumentParser(description="Plain-writing checker")
@@ -391,21 +435,48 @@ def main():
     text = clean(raw)
     blocks = split_blocks(text, doc_type)
 
+    rhythm_cfg = prof.get("rhythm") or {}
+    ceiling_mult = rhythm_cfg.get("hard_ceiling_multiplier", 1.5)
+
     issues, total, n_sent = [], 0, 0
+    sent_lengths = []
     issues += report_issues(text, load_report_labels(lang))
     issues += hard_break_issues(raw)
-    issues += pattern_issues(raw, prof)
+    pat_issues, pat_warnings = pattern_issues(raw, prof, doc_type)
+    issues += pat_issues
+    warnings += pat_warnings
     for kind, body in blocks:
         sents = split_sentences(body, prof["sentence_split"])
         n_sent += len(sents)
         total += count_units(body, unit)
-        if cfg["sentence"]:
-            for s in sents:
-                n = count_units(s, unit)
-                if n > cfg["sentence"]:
-                    issues.append(f'Sentence has {n} {label} (max {cfg["sentence"]}): "{s[:60]}..."')
-        if kind == "para" and cfg["paragraph"] and len(sents) > cfg["paragraph"]:
-            issues.append(f'Paragraph has {len(sents)} sentences (max {cfg["paragraph"]}): "{body[:50]}..."')
+        for s in sents:
+            n = count_units(s, unit)
+            sent_lengths.append(n)
+            if cfg["sentence"]:
+                hard_max = math.ceil(cfg["sentence"] * ceiling_mult)
+                if n > hard_max:
+                    issues.append(
+                        f'Sentence has {n} {label} (hard max {hard_max}, soft {cfg["sentence"]}): "{s[:60]}..."'
+                    )
+                elif n > cfg["sentence"]:
+                    warnings.append(
+                        f'Sentence has {n} {label} (soft target {cfg["sentence"]}, hard max {hard_max}): "{s[:60]}..."'
+                    )
+        if kind == "para" and cfg["paragraph"]:
+            p_count = len(sents)
+            hard_p_max = math.ceil(cfg["paragraph"] * ceiling_mult)
+            if p_count > hard_p_max:
+                issues.append(
+                    f'Paragraph has {p_count} sentences (hard max {hard_p_max}, soft {cfg["paragraph"]}): "{body[:50]}..."'
+                )
+            elif p_count > cfg["paragraph"]:
+                warnings.append(
+                    f'Paragraph has {p_count} sentences (soft target {cfg["paragraph"]}, hard max {hard_p_max}): "{body[:50]}..."'
+                )
+
+    rw = rhythm_variance_warning(sent_lengths, prof)
+    if rw:
+        warnings.append(rw)
 
     lower = text.lower()
     banned_phrases, warn_phrases = load_banned(lang, doc_type)

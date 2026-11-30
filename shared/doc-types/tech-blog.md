@@ -17,8 +17,8 @@ Use for sharing posts, field notes and technical write-ups for peers.
 
 - First person. Speak to the reader directly ("you").
 - Talk as if telling a colleague at the next desk. Direct, opinionated, no preaching.
-- Vary sentence length and keep natural narrative flow (context, mistake, tension, fix, lesson). Do not restate the brief as a flat, bullet-like report.
-- Write short paragraphs of flowing sentences, within the `paragraph` limit in `profile.json`.
+- Vary sentence length and keep natural narrative flow (context, mistake, tension, fix, lesson). Do not restate the brief as a flat, bullet-like report, and do not chop sentences into uniform lengths.
+- Write flowing paragraphs around the `paragraph` soft target in `profile.json`.
 - Admit mistakes. A story about your own error is more convincing than a success story.
 - Stay in the person the brief asks for, from the first line to the last. Do not move from first person to third person, or the reverse, partway through.
 - When you cut a sentence, keep the one that explains why the change worked: the cause, the change and the result. Cut a sentence that only repeats the conclusion after the link is clear.
@@ -29,9 +29,9 @@ Use for sharing posts, field notes and technical write-ups for peers.
 ## Structure
 
 1. **Title**: states the takeaway or what you did. Not "Everything about X". Keep both the action and the cause accurate to the facts, and do not claim you removed something you only changed or shortened.
-2. **Opening** (at most 2 sentences): one concrete event or one conclusion.
+2. **Opening**: start directly in one concrete event or conclusion.
 3. **Body**: 3 to 5 sections, each with a short heading. Use *claim → example or story → lesson* when a section has its own example, not as a template that forces repeating the opening's incident or numbers. Move forward from the opening: state each fact or number once, explain each mechanism once, and keep a section to one short paragraph if it only has one point.
-4. **Closing** (1 or 2 sentences): one concrete action or takeaway for the reader. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
+4. **Closing**: end with one concrete action or takeaway for the reader. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
 
 ## Brief the AI needs
 
