@@ -24,7 +24,9 @@ shared/                   # the only place to edit skill content
 ├── languages/<lang>/     # profile.json, profile.md, banned.txt, banned-guide.md,
 │                         # terms.txt, examples/
 ├── templates/            # PLAIN-WRITING.example.md
-└── scripts/check_style.py
+└── scripts/
+    ├── check_style.py
+    └── writing_run.py
 
 scripts/sync_shared.py    # builds skills/ from shared/ (--check compares)
 .githooks/pre-commit      # runs sync_shared.py --check
@@ -34,7 +36,7 @@ skills/                   # generated, except the router. Never edit by hand
 └── agent-plain-writing-<type>/        # tech-blog, essay, api-design, user-guide, common
     ├── SKILL.md          # generated
     ├── languages/        # copy of shared/languages/ (only examples/<type>.md)
-    ├── scripts/          # copy of shared/scripts/check_style.py
+    ├── scripts/          # copy of shared/scripts/check_style.py and writing_run.py
     └── templates/        # copy of shared/templates/
 
 evals/                    # cases/, smoke-prompts.md, score.py, judge-prompt.md
@@ -136,6 +138,9 @@ They cover:
 - Length warning above the upper limit only
 - `doc-types/` file for every type (`tests/test_doc_types.py`)
 - Parity of generated sub-skills with `shared/` (`tests/test_shared_sync.py`)
+- Type-scoped pattern checks (`tests/test_check_patterns.py`)
+- Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
+- Autonomous stage-handoff CLI (`tests/test_writing_run.py`)
 
 Run them from the project root:
 
