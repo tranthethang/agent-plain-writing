@@ -43,6 +43,14 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 - **Body**: give each main point of the brief its own scene, with action and concrete detail where the moment needs it. Do not compress a main point into one summary sentence. Before the shift, let the reader feel the tension through a brief fact (the empty days, the box not yet opened), not through a named feeling.
 - **Closing**: close on one image or one action, not a lesson or summary. Do not restate the feeling that a main point names (for example, "the room felt like home"); show the action that makes the reader feel it.
 
+## Review lens
+
+When reviewing an `essay` draft in Stage 3, check:
+- **Showing over telling:** Does every scene show action and sensory detail instead of naming an emotion or summarizing a main point?
+- **No explained or moralizing ending:** Does the piece close on one image or action rather than a lesson, label closing, or restated feeling?
+- **Open inner voice:** Are any added narrator thoughts (at most two, when the brief gives none) open doubts or memories reported outside the text, never conclusions?
+- **Varied sentence cadence:** Do longer descriptive sentences mix naturally with short landing sentences?
+
 ## Brief the AI needs
 
 1. Event, memory, or question at the center (3 to 5 lines).

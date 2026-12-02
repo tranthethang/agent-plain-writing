@@ -34,9 +34,9 @@ Run the autonomous four-stage editorial workflow without pausing mid-run for hum
 0. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 1 and 2.
 1. **Pick the output language** (`vi`, `en` or `ja`) and **read the type files.** The language is the language of the text you produce, not the prompt. Read `languages/<lang>/profile.json`, `languages/<lang>/profile.md`, `languages/<lang>/examples/common.md`, and `languages/<lang>/banned-guide.md`. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies.
 2. **Initialize the run.** Run `python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang <lang> --type common` (add `--no-run` to skip creating `.plain-writing/runs/`). Record the reader, goal, and source facts in `00-brief.md`. If reader details are missing and you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
-3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Define the angle, tone, and one-line-per-idea outline. In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
+3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Fill in the type-specific planning frame generated in `10-pitch.md` (angle, tone, and scenes or sections for narrative types; main takeaway or task, person, and fact or step list for notices and guides; endpoint, actors, rule ownership map, and `TBD-n` gaps for specs). In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
 4. **Stage 2 — Draft (`20-draft.md`).** Write continuously from the outline using the core rules and the type's voice, structure, and natural rhythm. Never put every sentence on its own line, and never chop sentences into uniform lengths. Log the handoff: `writing_run.py stage <run> draft`.
-5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and records output in `30-edit-review.md`). Review both the mechanical output and editorial flow: cut repetition, check facts against the brief, and verify cadence.
+5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and appends `## Style Check` to `30-edit-review.md`). Review the draft against both `## Style Check` and the pre-seeded `## Review Lens` checklist for the type: cut repetition, check facts against the brief, and verify cadence.
 6. **Stage 4 — Final (`40-final.md`).** Revise into `40-final.md`, re-run `check_style.py` until clean (exit `0`), and close the run with `writing_run.py done <run>`.
 7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When you guessed nothing and added nothing, write no report and no marker. In specs, mark missing details inline with `TBD-n`.
 
@@ -200,10 +200,18 @@ Use for any text that no other type fits: a short technical notice, an announcem
 ## Structure
 
 1. **Opening** (at most 2 sentences): the main fact.
-2. **Content**: paragraphs within the `paragraph` limit in `profile.json`. Use a list when the items are parallel, and a table when they have the same fields.
+2. **Content**: paragraphs within the `paragraph` limit in `profile.json`. Group related impact points (for example, downtime and connection impact) into one natural paragraph instead of splitting every fact into a single-sentence paragraph. Use a list when the items are parallel, and a table when they have the same fields.
 3. **End**: stop when the content ends. Add a closing line only when the reader has one action to take.
 
 No fixed headings. Add a heading only when the text is long enough that a reader needs to find a part.
+
+## Review lens
+
+When reviewing a `common` draft in Stage 3, check:
+- **No telegram-style staccato:** Are related facts (such as downtime window and connection impact) grouped into natural paragraphs instead of isolated one-sentence lines?
+- **No stiff connectors:** Cut mechanical transitions (`Therefore`, `In addition`, `Furthermore`) and let facts sit side by side.
+- **No opening recap:** Does the opening state the main fact directly in at most 2 sentences without greeting or context-setting?
+- **No closing summary or thanks:** Does the text stop as soon as the content ends, with no wrap-up or sign-off?
 
 ## Reply rewrite mode
 

@@ -37,6 +37,8 @@ class WritingRunTests(unittest.TestCase):
             r_review = run_cli("stage", str(run_dir), "review", "--note", "checked")
             self.assertEqual(r_review.returncode, 0, r_review.stderr)
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
+            self.assertIn("## Review Lens", review_text)
+            self.assertIn("## Editorial Notes", review_text)
             self.assertIn("## Style Check", review_text)
             self.assertIn("No violations.", review_text)
 
@@ -57,6 +59,32 @@ class WritingRunTests(unittest.TestCase):
             r = run_cli("new", "--slug", "dry", "--lang", "en", "--type", "tech-blog", "--root", d, "--no-run")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertFalse((Path(d) / ".plain-writing").exists())
+
+    def test_per_type_pitch_and_review_lens_templates(self):
+        expected = {
+            "essay": ("- Scenes / Sections:", "Showing over telling"),
+            "tech-blog": ("- Scenes / Sections:", "No meta-report opening"),
+            "common": ("- Fact / Step list:", "No telegram-style staccato"),
+            "user-guide": ("- Fact / Step list:", "No internal-mechanism leaks"),
+            "api-design": ("- Rule ownership map:", "No TBD-n inflation"),
+        }
+        with tempfile.TemporaryDirectory() as d:
+            for doc_type, (pitch_marker, lens_marker) in expected.items():
+                r = run_cli("new", "--slug", f"s-{doc_type}", "--lang", "en", "--type", doc_type, "--root", d)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                run_dir = Path(r.stdout.strip())
+                pitch_text = (run_dir / "10-pitch.md").read_text(encoding="utf-8")
+                review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
+                self.assertIn(pitch_marker, pitch_text, doc_type)
+                self.assertIn("## Review Lens", review_text, doc_type)
+                self.assertIn(lens_marker, review_text, doc_type)
+                self.assertIn("## Editorial Notes", review_text, doc_type)
+
+            r_unknown = run_cli("new", "--slug", "s-unknown", "--lang", "en", "--type", "unknown-type", "--root", d)
+            self.assertEqual(r_unknown.returncode, 0, r_unknown.stderr)
+            unknown_dir = Path(r_unknown.stdout.strip())
+            self.assertIn("- Fact / Step list:", (unknown_dir / "10-pitch.md").read_text(encoding="utf-8"))
+            self.assertIn("No telegram-style staccato", (unknown_dir / "30-edit-review.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

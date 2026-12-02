@@ -38,7 +38,9 @@ class TypeSetTests(unittest.TestCase):
     def test_every_type_has_a_doc_type_file(self):
         for t in TYPES:
             name = f"{t}.md"
-            self.assertTrue((SKILL / "doc-types" / name).is_file(), name)
+            path = SKILL / "doc-types" / name
+            self.assertTrue(path.is_file(), name)
+            self.assertIn("## Review lens", path.read_text(encoding="utf-8"), name)
 
     def test_profiles_have_only_current_types(self):
         for lang in LANGS:

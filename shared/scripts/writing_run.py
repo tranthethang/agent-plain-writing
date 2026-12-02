@@ -22,13 +22,69 @@ STAGE_FILES = {
     "final": "40-final.md",
 }
 
+PITCH_NARRATIVE = "# Pitch & Outline\n\n- Angle:\n- Tone:\n- Scenes / Sections:\n"
+PITCH_NOTICE_GUIDE = "# Pitch & Outline\n\n- Main takeaway / Task:\n- Person & Reader:\n- Fact / Step list:\n"
+PITCH_SPEC = "# Pitch & Outline\n\n- Endpoint & Actors:\n- Rule ownership map:\n- Gaps to mark TBD-n:\n"
+
+PITCH_TEMPLATES = {
+    "essay": PITCH_NARRATIVE,
+    "tech-blog": PITCH_NARRATIVE,
+    "common": PITCH_NOTICE_GUIDE,
+    "user-guide": PITCH_NOTICE_GUIDE,
+    "api-design": PITCH_SPEC,
+}
+
+REVIEW_LENSES = {
+    "essay": (
+        "- [ ] Showing over telling: every scene shows action and sensory detail instead of naming an emotion or summarizing a main point.\n"
+        "- [ ] No explained or moralizing ending: closes on one image or action rather than a lesson, label closing, or restated feeling.\n"
+        "- [ ] Open inner voice: any added narrator thoughts (at most two, when the brief gives none) are open doubts or memories reported outside the text.\n"
+        "- [ ] Varied sentence cadence: longer descriptive sentences mix naturally with short landing sentences.\n"
+    ),
+    "tech-blog": (
+        "- [ ] No meta-report opening: starts directly in one concrete event or conclusion without throat-clearing.\n"
+        "- [ ] No repeated opening numbers: facts, metrics, and mechanisms are stated once, not echoed across body sections or in a closing recap.\n"
+        "- [ ] Clear cause-change-result links: every fix keeps the link between cause, change, and result.\n"
+        "- [ ] Consistent person: the narrator stays in the same person from the first line to the last.\n"
+    ),
+    "common": (
+        "- [ ] No telegram-style staccato: related facts (such as downtime window and connection impact) are grouped into natural paragraphs.\n"
+        "- [ ] No stiff connectors: cut mechanical transitions (Therefore, In addition, Furthermore) and let facts sit side by side.\n"
+        "- [ ] No opening recap: the opening states the main fact directly in at most 2 sentences without greeting or context-setting.\n"
+        "- [ ] No closing summary or thanks: stops as soon as the content ends, with no wrap-up or sign-off.\n"
+    ),
+    "api-design": (
+        "- [ ] No \"The system must...\" boilerplate: Processing varies phrasing by action type (Default, Generates, Execution order, Error precedence).\n"
+        "- [ ] No TBD-n inflation: every TBD-n is a real blocking gap or conflict from the brief, with non-blocking or inferable items omitted.\n"
+        "- [ ] No cross-section fact duplication: each fact has one owner (success status in Endpoint, defaults/generated values in Processing, input limits in DTO).\n"
+        "- [ ] No leaked checks: all role rules live in Identity only and all validation/role error rows live in Errors only.\n"
+    ),
+    "user-guide": (
+        "- [ ] No internal-mechanism leaks: states only what the user sees and gets, dropping backend or system internals.\n"
+        "- [ ] One action per step: each numbered step contains a single action (verb + object + where to click).\n"
+        "- [ ] Exact bolded UI labels: button and menu names match the screen labels exactly and appear in bold.\n"
+        "- [ ] Troubleshooting table present: ends with an \"If something goes wrong\" table mapping what the user sees to what to do.\n"
+    ),
+}
+
 STAGE_TEMPLATES = {
     "00-brief.md": "# Brief\n\n- Audience:\n- Goal:\n- Facts and constraints:\n",
-    "10-pitch.md": "# Pitch & Outline\n\n- Angle:\n- Tone:\n- Outline:\n",
+    "10-pitch.md": PITCH_TEMPLATES["common"],
     "20-draft.md": "",
-    "30-edit-review.md": "# Editorial Self-Review\n\n## Editorial Notes\n\n",
+    "30-edit-review.md": f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES['common']}\n## Editorial Notes\n\n",
     "40-final.md": "",
 }
+
+
+def get_stage_templates(doc_type):
+    """Return stage file templates tailored to doc_type, falling back to common."""
+    resolved = doc_type if doc_type in PITCH_TEMPLATES else "common"
+    templates = dict(STAGE_TEMPLATES)
+    templates["10-pitch.md"] = PITCH_TEMPLATES[resolved]
+    templates["30-edit-review.md"] = (
+        f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES[resolved]}\n## Editorial Notes\n\n"
+    )
+    return templates
 
 RUNS_REL = Path(".plain-writing") / "runs"
 
@@ -103,7 +159,7 @@ def cmd_new(args):
     run_dir = root / RUNS_REL / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    for filename, template in STAGE_TEMPLATES.items():
+    for filename, template in get_stage_templates(args.doc_type).items():
         (run_dir / filename).write_text(template, encoding="utf-8")
 
     append_event(run_dir, {
