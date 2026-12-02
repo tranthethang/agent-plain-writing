@@ -28,10 +28,18 @@ Use for any text that no other type fits: a short technical notice, an announcem
 ## Structure
 
 1. **Opening** (at most 2 sentences): the main fact.
-2. **Content**: paragraphs within the `paragraph` limit in `profile.json`. Use a list when the items are parallel, and a table when they have the same fields.
+2. **Content**: paragraphs within the `paragraph` limit in `profile.json`. Group related impact points (for example, downtime and connection impact) into one natural paragraph instead of splitting every fact into a single-sentence paragraph. Use a list when the items are parallel, and a table when they have the same fields.
 3. **End**: stop when the content ends. Add a closing line only when the reader has one action to take.
 
 No fixed headings. Add a heading only when the text is long enough that a reader needs to find a part.
+
+## Review lens
+
+When reviewing a `common` draft in Stage 3, check:
+- **No telegram-style staccato:** Are related facts (such as downtime window and connection impact) grouped into natural paragraphs instead of isolated one-sentence lines?
+- **No stiff connectors:** Cut mechanical transitions (`Therefore`, `In addition`, `Furthermore`) and let facts sit side by side.
+- **No opening recap:** Does the opening state the main fact directly in at most 2 sentences without greeting or context-setting?
+- **No closing summary or thanks:** Does the text stop as soon as the content ends, with no wrap-up or sign-off?
 
 ## Reply rewrite mode
 

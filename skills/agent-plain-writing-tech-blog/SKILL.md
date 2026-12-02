@@ -34,9 +34,9 @@ Run the autonomous four-stage editorial workflow without pausing mid-run for hum
 0. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 1 and 2.
 1. **Pick the output language** (`vi`, `en` or `ja`) and **read the type files.** The language is the language of the text you produce, not the prompt. Read `languages/<lang>/profile.json`, `languages/<lang>/profile.md`, `languages/<lang>/examples/tech-blog.md`, and `languages/<lang>/banned-guide.md`. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies.
 2. **Initialize the run.** Run `python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang <lang> --type tech-blog` (add `--no-run` to skip creating `.plain-writing/runs/`). Record the reader, goal, and source facts in `00-brief.md`. If reader details are missing and you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
-3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Define the angle, tone, and one-line-per-idea outline. In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
+3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Fill in the type-specific planning frame generated in `10-pitch.md` (angle, tone, and scenes or sections for narrative types; main takeaway or task, person, and fact or step list for notices and guides; endpoint, actors, rule ownership map, and `TBD-n` gaps for specs). In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
 4. **Stage 2 — Draft (`20-draft.md`).** Write continuously from the outline using the core rules and the type's voice, structure, and natural rhythm. Never put every sentence on its own line, and never chop sentences into uniform lengths. Log the handoff: `writing_run.py stage <run> draft`.
-5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and records output in `30-edit-review.md`). Review both the mechanical output and editorial flow: cut repetition, check facts against the brief, and verify cadence.
+5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and appends `## Style Check` to `30-edit-review.md`). Review the draft against both `## Style Check` and the pre-seeded `## Review Lens` checklist for the type: cut repetition, check facts against the brief, and verify cadence.
 6. **Stage 4 — Final (`40-final.md`).** Revise into `40-final.md`, re-run `check_style.py` until clean (exit `0`), and close the run with `writing_run.py done <run>`.
 7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When you guessed nothing and added nothing, write no report and no marker. In specs, mark missing details inline with `TBD-n`.
 
@@ -204,6 +204,14 @@ Use for sharing posts, field notes and technical write-ups for peers.
 2. **Opening**: start directly in one concrete event or conclusion.
 3. **Body**: 3 to 5 sections, each with a short heading. Use *claim → example or story → lesson* when a section has its own example, not as a template that forces repeating the opening's incident or numbers. Move forward from the opening: state each fact or number once, explain each mechanism once, and keep a section to one short paragraph if it only has one point.
 4. **Closing**: end with one concrete action or takeaway for the reader. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
+
+## Review lens
+
+When reviewing a `tech-blog` draft in Stage 3, check:
+- **No meta-report opening:** Does the post start directly in one concrete event or conclusion without throat-clearing or explaining why you wrote it?
+- **No repeated opening numbers:** Are facts, metrics, and mechanisms stated once rather than echoed across body sections or in a closing recap?
+- **Clear cause-change-result links:** Does every fix keep the link between cause, change, and result?
+- **Consistent person:** Does the narrator stay in the same person from the first line to the last?
 
 ## Brief the AI needs
 

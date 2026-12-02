@@ -33,6 +33,14 @@ Use for sharing posts, field notes and technical write-ups for peers.
 3. **Body**: 3 to 5 sections, each with a short heading. Use *claim → example or story → lesson* when a section has its own example, not as a template that forces repeating the opening's incident or numbers. Move forward from the opening: state each fact or number once, explain each mechanism once, and keep a section to one short paragraph if it only has one point.
 4. **Closing**: end with one concrete action or takeaway for the reader. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
 
+## Review lens
+
+When reviewing a `tech-blog` draft in Stage 3, check:
+- **No meta-report opening:** Does the post start directly in one concrete event or conclusion without throat-clearing or explaining why you wrote it?
+- **No repeated opening numbers:** Are facts, metrics, and mechanisms stated once rather than echoed across body sections or in a closing recap?
+- **Clear cause-change-result links:** Does every fix keep the link between cause, change, and result?
+- **Consistent person:** Does the narrator stay in the same person from the first line to the last?
+
 ## Brief the AI needs
 
 Give these five. Whatever is missing, the AI will guess.

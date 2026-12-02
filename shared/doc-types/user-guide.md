@@ -33,6 +33,14 @@ Use for guides written for general users who are not technical.
 4. **Steps** (numbered, at most 7).
 5. **If something goes wrong** (table).
 
+## Review lens
+
+When reviewing a `user-guide` draft in Stage 3, check:
+- **No internal-mechanism leaks:** Does the guide state only what the user sees and gets, dropping backend or system internals?
+- **One action per step:** Does each numbered step contain a single action (verb + object + where to click)?
+- **Exact bolded UI labels:** Do button and menu names match the screen labels exactly and appear in bold?
+- **Troubleshooting table present:** Does the guide end with an `If something goes wrong` table mapping what the user sees to what to do?
+
 ## Brief the AI needs
 
 1. The feature name and its purpose (1 or 2 lines).
