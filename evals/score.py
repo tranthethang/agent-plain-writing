@@ -11,7 +11,6 @@ import re
 import subprocess
 import tempfile
 import sys
-import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +19,7 @@ JUDGE_TEMPLATE = Path(__file__).resolve().parent / "judge-prompt.md"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import check_style  # noqa: E402
+from check_style import tbd_stats, tbd_without_inline  # noqa: E402
 
 
 def parse_case_meta(case_text):
@@ -80,69 +80,6 @@ def list_counts(text):
     if group >= 2:
         counts.add(group)
     return {str(n) for n in counts}
-
-
-def _normalize_question(text):
-    """Normalize a TBD-n question by lowercasing, removing punctuation, and collapsing spaces."""
-    no_punct = "".join(
-        " " if unicodedata.category(ch).startswith("P") else ch
-        for ch in text.lower()
-    )
-    return " ".join(no_punct.split())
-
-
-def tbd_stats(text):
-    """Return TBD-n ids, ids without an Open items question, ids in code blocks, and duplicate question groups."""
-    ids, in_code, asked = set(), set(), set()
-    by_question = {}
-    fenced = False
-    for line in text.splitlines():
-        if re.match(r"\s*(```|~~~)", line):
-            fenced = not fenced
-            continue
-        found = re.findall(r"TBD-\d+", line)
-        ids.update(found)
-        if fenced:
-            in_code.update(found)
-            continue
-        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]\s*(.*)", line)
-        if m:
-            tbd_id = m.group(1)
-            asked.add(tbd_id)
-            norm = _normalize_question(m.group(2))
-            if norm:
-                by_question.setdefault(norm, []).append(tbd_id)
-    key = lambda x: int(x.split("-")[1])
-    duplicates = [
-        sorted(set(group), key=key)
-        for group in by_question.values()
-        if len(set(group)) >= 2
-    ]
-    duplicates.sort(key=lambda g: key(g[0]))
-    return (
-        sorted(ids, key=key),
-        sorted(ids - asked, key=key),
-        sorted(in_code, key=key),
-        duplicates,
-    )
-
-
-def tbd_without_inline(text):
-    """Return TBD-n ids that have an Open items question but appear nowhere else outside code blocks."""
-    asked, inline = set(), set()
-    fenced = False
-    for line in text.splitlines():
-        if re.match(r"\s*(```|~~~)", line):
-            fenced = not fenced
-            continue
-        if fenced:
-            continue
-        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]", line)
-        if m:
-            asked.add(m.group(1))
-            continue
-        inline.update(re.findall(r"TBD-\d+", line))
-    return sorted(asked - inline, key=lambda x: int(x.split("-")[1]))
 
 
 def parse_checker_output(stdout):

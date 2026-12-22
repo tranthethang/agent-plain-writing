@@ -29,11 +29,12 @@
     "count_opening": "^(?:one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s+(?:things|ways|reasons|steps|points|lessons|tips|rules|mistakes|notes|items)\\b[^.!?\\n]*[.!?]?",
     "negative_parallel": "\\bnot\\s+(?:just|only)\\b[^.!?;\\n]{1,80}(?:,\\s*it'?s\\b|,\\s*it\\s+is\\b|\\bbut\\b)"
   },
+  "api_sections": ["Identity", "DTO and field mapping", "Endpoint", "Processing", "Errors", "Side effects", "Open items"],
   "types": {
     "tech-blog":  {"sentence": 20,   "paragraph": 3,    "length": [600, 800], "length_short": [300, 500], "terms": null},
     "essay":      {"sentence": 30,   "paragraph": 6,    "length": null,       "terms": null},
     "api-design": {"sentence": 18,   "paragraph": 3,    "length": null,       "terms": null},
-    "user-guide": {"sentence": 12,   "paragraph": 3,    "length": null,       "terms": 3},
+    "user-guide": {"sentence": 12,   "paragraph": 3,    "length": null,       "terms": 3, "steps": 7},
     "common":     {"sentence": 20, "paragraph": 3, "length": null, "terms": null}
   }
 }

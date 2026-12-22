@@ -62,10 +62,11 @@ Về giới hạn và cấu trúc, `doc-types` thắng `skill-core.md`. Về t�
 │   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md,
 │   │                         # terms.txt, examples/
 │   ├── templates/PLAIN-WRITING.example.md
+│   ├── references/           # staged-run.md, extend.md
 │   └── scripts/              # check_style.py, writing_run.py
 └── skills/                   # được sinh ra, trừ router
     ├── agent-plain-writing/              # router: chỉ có SKILL.md
-    └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/
+    └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/, references/
 ```
 
 Tiếp theo: [01-install](01-install.vi.md).

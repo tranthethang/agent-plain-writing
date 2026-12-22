@@ -202,6 +202,165 @@ def pattern_issues(raw, prof, doc_type="common"):
     return issues, warnings
 
 
+def _normalize_question(text):
+    """Normalize a TBD-n question by lowercasing, removing punctuation, and collapsing spaces."""
+    no_punct = "".join(
+        " " if unicodedata.category(ch).startswith("P") else ch
+        for ch in text.lower()
+    )
+    return " ".join(no_punct.split())
+
+
+def tbd_stats(text):
+    """Return TBD-n ids, ids without an Open items question, ids in code blocks, and duplicate question groups."""
+    ids, in_code, asked = set(), set(), set()
+    by_question = {}
+    fenced = False
+    for line in text.splitlines():
+        if re.match(r"\s*(```|~~~)", line):
+            fenced = not fenced
+            continue
+        found = re.findall(r"TBD-\d+", line)
+        ids.update(found)
+        if fenced:
+            in_code.update(found)
+            continue
+        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]\s*(.*)", line)
+        if m:
+            tbd_id = m.group(1)
+            asked.add(tbd_id)
+            norm = _normalize_question(m.group(2))
+            if norm:
+                by_question.setdefault(norm, []).append(tbd_id)
+    key = lambda x: int(x.split("-")[1])
+    duplicates = [
+        sorted(set(group), key=key)
+        for group in by_question.values()
+        if len(set(group)) >= 2
+    ]
+    duplicates.sort(key=lambda g: key(g[0]))
+    return (
+        sorted(ids, key=key),
+        sorted(ids - asked, key=key),
+        sorted(in_code, key=key),
+        duplicates,
+    )
+
+
+def tbd_without_inline(text):
+    """Return TBD-n ids that have an Open items question but appear nowhere else outside code blocks."""
+    asked, inline = set(), set()
+    fenced = False
+    for line in text.splitlines():
+        if re.match(r"\s*(```|~~~)", line):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]", line)
+        if m:
+            asked.add(m.group(1))
+            continue
+        inline.update(re.findall(r"TBD-\d+", line))
+    return sorted(asked - inline, key=lambda x: int(x.split("-")[1]))
+
+
+def lines_outside_fences(raw):
+    """Yield (lineno, line) outside fenced code blocks."""
+    fenced = False
+    for lineno, line in enumerate(raw.splitlines(), start=1):
+        if re.match(r"\s*(```|~~~)", line):
+            fenced = not fenced
+        elif not fenced:
+            yield lineno, line
+
+
+BARE_TBD_RE = re.compile(r"(?<![A-Za-z0-9])TBD(?!-\d|[A-Za-z0-9])")
+
+
+def api_design_issues(raw, prof):
+    """Check the fixed API template. Return (issues, warnings).
+
+    A text with no template heading is a fragment, so only its tables and `TBD` marks are checked."""
+    issues, warnings, headings = [], [], []
+    for lineno, line in lines_outside_fences(raw):
+        if BARE_TBD_RE.search(line):
+            issues.append(f"Bare TBD (line {lineno}): use TBD-1, TBD-2 with a question")
+        s = line.strip()
+        if s.startswith("|"):
+            cells = re.split(r"(?<!\\)\|", s[1:-1] if s.endswith("|") else s[1:])
+            if any(not c.strip() for c in cells):
+                issues.append(f"Empty table cell (line {lineno})")
+        m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
+        if m:
+            headings.append(m.group(1).strip())
+
+    want = prof["api_sections"]
+    known = {t.lower(): t for t in want}
+    found = [known[h.lower()] for h in headings if h.lower() in known]
+    if not found:
+        warnings.append("No template section found: the API structure was not checked")
+        return issues, warnings
+    missing = [t for t in want if t not in found]
+    extra = [h for h in headings if h.lower() not in known]
+    if missing:
+        issues.append(f'Missing section: {", ".join(missing)}')
+    if extra:
+        issues.append(f'Section outside the template: {", ".join(extra)}')
+    if len(found) != len(set(found)):
+        issues.append("A template section appears more than once")
+    elif found != [t for t in want if t in found]:
+        issues.append(f'Sections out of order. Use: {", ".join(want)}')
+
+    _, no_question, in_code, duplicates = tbd_stats(raw)
+    if no_question:
+        issues.append(f'No question under Open items: {", ".join(no_question)}')
+    no_inline = tbd_without_inline(raw)
+    if no_inline:
+        issues.append(f'Question with no inline mark: {", ".join(no_inline)}')
+    if in_code:
+        issues.append(f'TBD inside a code block: {", ".join(in_code)}')
+    for group in duplicates:
+        issues.append(f'Same question asked twice: {", ".join(group)}')
+    return issues, warnings
+
+
+def user_guide_issues(raw, max_steps):
+    """Check the step count of each procedure and the closing table. Return (issues, warnings).
+
+    A heading, or a step numbered 1 after a higher number, starts a new procedure."""
+    issues, warnings = [], []
+    count, prev, first = 0, 0, 0
+    has_steps = has_heading = table_after_steps = False
+
+    def close():
+        if max_steps and count > max_steps:
+            issues.append(f"Procedure at line {first} has {count} steps (max {max_steps})")
+
+    for lineno, line in lines_outside_fences(raw):
+        m = re.match(r"(\d+)[.)．）]\s+", line)
+        if re.match(r"#{1,6}\s", line):
+            has_heading = True
+            close()
+            count = prev = 0
+        elif m:
+            n = int(m.group(1))
+            if n == 1 and prev > 1:
+                close()
+                count = 0
+            if count == 0:
+                first = lineno
+            count, prev = count + 1, n
+            has_steps, table_after_steps = True, False
+        elif line.lstrip().startswith("|"):
+            table_after_steps = True
+    close()
+    if has_steps and not table_after_steps:
+        text = "No troubleshooting table after the steps"
+        (issues if has_heading else warnings).append(text)
+    return issues, warnings
+
+
 def load_terms(lang):
     path = LANG_DIR / lang / "terms.txt"
     return [
@@ -219,11 +378,13 @@ def clean(text):
     text = re.sub(r"https?://\S+?(?=[.,!?;:)\]]*(?:\s|$))", "URL", text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"<[^>]+>", "", text)
+    # Turn `*` bullets into `-` before the emphasis marks go. A `* * *` rule stays as it is.
+    text = re.sub(r"(?m)^([ \t]*)\*[ \t]+(?!\*[ \t]+\*)", r"\1- ", text)
     text = re.sub(r"\*{1,3}", "", text)
     return text
 
 
-ITEM = re.compile(r"(?:[-+]\s+|・\s*|\d+[.)．）]\s+)(.*)")
+ITEM = re.compile(r"(?:[-+*]\s+|・\s*|\d+[.)．）]\s+)(.*)")
 
 
 def table_cells(line):
@@ -317,8 +478,19 @@ def find_project_config(start):
     return None
 
 
+CONFIG_KEYS = ("default_lang", "default_type", "terms", "banned", "limits")
+LIMIT_KEYS = ("sentence", "paragraph", "terms", "steps")
+
+
+def known_types():
+    return {t for lang in available_langs() for t in load_profile(lang)["types"]}
+
+
 def invalid_config_field(data):
-    """Return the first wrong field in `banned`, `terms` or `limits`, or None."""
+    """Return the first unknown or wrong field, or None."""
+    for key in data:
+        if key not in CONFIG_KEYS:
+            return f"{key} is not a known field. Use: {', '.join(CONFIG_KEYS)}"
     for key in ("banned", "terms"):
         if data.get(key) is not None and not isinstance(data[key], list):
             return f"{key} must be a list"
@@ -327,10 +499,15 @@ def invalid_config_field(data):
         return None
     if not isinstance(limits, dict):
         return "limits must be an object"
+    types = known_types()
     for doc_type, entry in limits.items():
+        if doc_type not in types:
+            return f"limits.{doc_type} is not a known type. Use: {', '.join(sorted(types))}"
         if not isinstance(entry, dict):
             return f"limits.{doc_type} must be an object"
         for key, val in entry.items():
+            if key not in LIMIT_KEYS:
+                return f"limits.{doc_type}.{key} is not a known limit. Use: {', '.join(LIMIT_KEYS)}"
             if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float))):
                 return f"limits.{doc_type}.{key} must be a number or null"
     return None
@@ -350,6 +527,9 @@ def load_project_config(config_path):
     text = path.read_text(encoding="utf-8")
     m = re.search(r"```plain-writing\s*\n(.*?)\n```", text, flags=re.S)
     if not m:
+        if re.search(r"^```[^\n]*\n\s*\{", text, flags=re.M):
+            print(f"Warning: {path} has a JSON block, but its fence is not ```plain-writing. "
+                  "The checker did not read it.", file=sys.stderr)
         return {}, False
     try:
         data = json.loads(m.group(1))
@@ -435,7 +615,7 @@ def main():
     warnings = []
 
     proj_limits = (proj.get("limits") or {}).get(doc_type, {})
-    for key in ("sentence", "paragraph", "terms"):
+    for key in LIMIT_KEYS:
         if key in proj_limits and proj_limits[key] is not None:
             base = cfg.get(key)
             val = proj_limits[key]
@@ -468,6 +648,11 @@ def main():
     pat_issues, pat_warnings = pattern_issues(raw, prof, doc_type)
     issues += pat_issues
     warnings += pat_warnings
+    if doc_type in ("api-design", "user-guide"):
+        st_issues, st_warnings = (api_design_issues(raw, prof) if doc_type == "api-design"
+                                  else user_guide_issues(raw, cfg.get("steps")))
+        issues += st_issues
+        warnings += st_warnings
     for kind, body in blocks:
         sents = split_sentences(body, prof["sentence_split"])
         n_sent += len(sents)
