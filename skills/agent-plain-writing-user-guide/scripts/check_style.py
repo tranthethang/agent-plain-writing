@@ -8,7 +8,7 @@ Usage:
     python3 scripts/check_style.py post.md  --lang en --type tech-blog --non-tech
 
 Limits, banned phrases and jargon lists come from languages/<lang>/.
-Exit code: 0 = clean, 1 = violations, 2 = usage error.
+Exit code: 0 = clean, 1 = violations, 2 = usage, config, or checker error.
 
 Units: vi counts syllables (tieng), en counts words, ja counts characters.
 The script is mechanical. It does not judge voice, rhyme or meter.
@@ -317,6 +317,22 @@ def find_project_config(start):
     return None
 
 
+def invalid_config_field(data):
+    """Return the first wrong field in `limits`, or None."""
+    limits = data.get("limits")
+    if limits is None:
+        return None
+    if not isinstance(limits, dict):
+        return "limits must be an object"
+    for doc_type, entry in limits.items():
+        if not isinstance(entry, dict):
+            return f"limits.{doc_type} must be an object"
+        for key, val in entry.items():
+            if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float))):
+                return f"limits.{doc_type}.{key} must be a number or null"
+    return None
+
+
 def load_project_config(config_path):
     """Load optional PLAIN-WRITING.md config from --config, or by searching up from cwd."""
     if config_path is not None:
@@ -339,6 +355,10 @@ def load_project_config(config_path):
         return None, True
     if not isinstance(data, dict):
         print(f"Invalid config in {path}: expected JSON object", file=sys.stderr)
+        return None, True
+    field = invalid_config_field(data)
+    if field:
+        print(f"Invalid config in {path}: {field}", file=sys.stderr)
         return None, True
     return data, False
 
@@ -522,4 +542,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        code = main()
+    except Exception as exc:
+        print(f"Checker error, not a style violation: {type(exc).__name__}: {exc}", file=sys.stderr)
+        code = 2
+    sys.exit(code)

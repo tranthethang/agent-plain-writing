@@ -1,0 +1,67 @@
+"""Tests for check_style.py exit codes on config and checker errors (standard library only)."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHECKER = ROOT / "shared" / "scripts" / "check_style.py"
+CLEAN = "The worker stopped. We restarted it.\n"
+
+
+class CheckerErrorTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+
+    def check(self, content, config=None):
+        """Run the checker on `content` (str or bytes) with an optional config object."""
+        draft = self.dir / "draft.md"
+        draft.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+        self.config = self.dir / "PLAIN-WRITING.md"
+        self.config.write_text(f"```plain-writing\n{json.dumps(config or {})}\n```\n", encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "common",
+             "--config", str(self.config)],
+            capture_output=True, text=True,
+        )
+
+    def assert_error(self, result, *parts):
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertEqual(len(result.stderr.strip().splitlines()), 1, result.stderr)
+        for part in parts:
+            self.assertIn(part, result.stderr)
+
+    def test_non_utf8_file_is_a_checker_error(self):
+        self.assert_error(self.check(b"caf\xe9 is open\n"),
+                          "Checker error, not a style violation: UnicodeDecodeError")
+
+    def test_wrong_limits_name_the_config_and_field(self):
+        cases = [
+            ({"limits": {"common": {"sentence": "20"}}}, "limits.common.sentence"),
+            ({"limits": {"common": {"sentence": True}}}, "limits.common.sentence"),
+            ({"limits": {"common": 20}}, "limits.common"),
+            ({"limits": [1]}, "limits"),
+        ]
+        for config, field in cases:
+            with self.subTest(config=config):
+                result = self.check(CLEAN, config)
+                self.assert_error(result, f"Invalid config in {self.config}: {field} ")
+
+    def test_null_and_number_limits_are_valid(self):
+        result = self.check(CLEAN, {"limits": {"common": {"sentence": 20, "terms": None}}})
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_style_codes_stay_the_same(self):
+        self.assertEqual(self.check(CLEAN).returncode, 0)
+        result = self.check("The worker is very slow.\n")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Banned phrase", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
