@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-tech-blog
-description: "Write, rewrite or shorten a tech blog post that shares technical experience, in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for a dev blog, a postmortem story, a how-we-built-it post, or when a tech post is wordy or vague. Do not use for pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn blog kỹ thuật tiếng Việt, Anh, Nhật. 技術ブログの作成・書き直し・簡潔化。"
+description: "Write, rewrite or shorten a tech blog post that shares technical experience, in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for a dev blog, a postmortem story for peers, a how-we-built-it post, or when a tech post is wordy or vague. Do not use for an internal incident report, pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn blog kỹ thuật tiếng Việt, Anh, Nhật. 技術ブログの作成・書き直し・簡潔化。"
 ---
 
 # Tech blog

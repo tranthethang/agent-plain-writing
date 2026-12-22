@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-common
-description: "Write, rewrite or shorten a short notice, announcement or other plain text that fits no other type, in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for a notice, an announcement, a short message, a short internal note, or to deslopify or rewrite an agent reply, or when such text is wordy or vague. Do not use for pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo ngắn hoặc viết lại câu trả lời tiếng Việt, Anh, Nhật. 短いお知らせの作成・書き直し・簡潔化・回答を書き直して。"
+description: "Write, rewrite or shorten a notice, announcement, release note or short internal message, or deslopify an agent reply, in plain concrete Vietnamese (vi), English (en) or Japanese (ja). Use when the user names one of these, or says an agent reply is wordy, vague or hard to follow. Do not use for a tech blog, essay, API spec or user guide, or when the document type is unclear (use agent-plain-writing). Do not use for pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo, tin nhắn nội bộ, viết lại câu trả lời của AI. お知らせ・社内連絡の作成・書き直し・簡潔化、AIの回答の書き直し。"
 ---
 
 # Common
@@ -48,7 +48,8 @@ Use this mode when the user asks to deslopify or rewrite an agent reply (or the 
 - Target reader: a sharp reader who has no project context.
 - Order: state the main conclusion first, then the background, then how it works.
 - Keep known technical terms. Define an unfamiliar term once in plain words.
-- Return only the rewrite, with no preamble or commentary.
+- Read only `languages/<lang>/profile.md` and `languages/<lang>/banned-guide.md` in workflow step 2. Skip the outline.
+- Return only the rewrite, with no preamble or commentary. The "Report" step still applies when you guessed something or the script did not run.
 
 ## Brief the AI needs
 

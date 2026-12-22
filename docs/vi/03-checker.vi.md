@@ -23,6 +23,8 @@ Mã thoát: `0` sạch, `1` có vi phạm, `2` sai cách dùng, sai cấu hình 
 - Nhãn báo cáo (như `Result:`) ở đầu bất kỳ dòng nào ngoài khối code.
 - Xuống dòng bằng dấu cách cuối dòng.
 - Các mẫu cấu hình trong `profile.json`: gạch ngang dài hoặc vừa, dấu chấm giữa, ngoặc kép cong (chỉ bật cho `en`), mở đoạn đếm số mục, câu song song phủ định, và nhiều câu hỏi liên tiếp.
+- Với `api-design`: các mục của mẫu và thứ tự của chúng, `TBD` không đánh số, ô bảng trống, và mỗi `TBD-n` có một câu hỏi. Văn bản không có tiêu đề nào của mẫu chỉ nhận cảnh báo, script không kiểm tra cấu trúc.
+- Với `user-guide`: số bước của mỗi quy trình (`steps` trong `profile.json`) và bảng xử lý lỗi sau các bước.
 
 Script bỏ qua khối code, bảng và tiêu đề. Với `api-design`, script kiểm tra độ dài câu trong từng ô bảng. Với mục danh sách, script kiểm tra độ dài câu nhưng không kiểm tra độ dài đoạn.
 

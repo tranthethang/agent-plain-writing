@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-user-guide
-description: "Write, rewrite or shorten a step-by-step user guide or manual for general, non-technical readers in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for a how-to, a manual, setup steps or a help page, or when a guide is too technical. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn hướng dẫn sử dụng tiếng Việt, Anh, Nhật. マニュアル・手順書の作成・書き直し・簡潔化。"
+description: "Write, rewrite or shorten a step-by-step guide for general, non-technical users of a product, in plain concrete Vietnamese (vi), English (en) or Japanese (ja). Use for a user manual, a how-to, a help page, a troubleshooting page, or when a guide is too technical for its readers. Do not use for developer docs such as a README, install steps for engineers, a runbook or an API spec. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn hướng dẫn sử dụng, tài liệu hướng dẫn cho người dùng. 一般ユーザー向けマニュアル・手順書・ヘルプページの作成・書き直し・簡潔化。"
 ---
 
 # User guide (manual)
@@ -10,7 +10,7 @@ Use for guides written for general users who are not technical.
 ## Overrides to the core rules
 
 - Short sentences (see profile). Each step is one action.
-- At most 7 steps per procedure.
+- Steps per procedure stay within `steps` in `profile.json`. Split a longer procedure under its own heading.
 - Jargon stays within `terms` in `profile.json`. Replace each term with an everyday word, or explain it in one sentence.
 - Address the reader directly ("you" or the language's equivalent).
 - Button and menu names use the exact label on the screen, in bold.
@@ -30,7 +30,7 @@ Use for guides written for general users who are not technical.
 1. **Title**: the task.
 2. **Goal** (one sentence): when to use it and what you get.
 3. **Before you start** (if needed, at most 3 lines).
-4. **Steps** (numbered, at most 7).
+4. **Steps** (numbered, within `steps`).
 5. **If something goes wrong** (table).
 
 ## Review lens

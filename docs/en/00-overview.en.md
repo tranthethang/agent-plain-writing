@@ -62,10 +62,11 @@ On limits and structure, `doc-types` wins over `skill-core.md`. On words and gra
 │   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md,
 │   │                         # terms.txt, examples/
 │   ├── templates/PLAIN-WRITING.example.md
+│   ├── references/           # staged-run.md, extend.md
 │   └── scripts/              # check_style.py, writing_run.py
 └── skills/                   # generated, except the router
     ├── agent-plain-writing/              # router: SKILL.md only
-    └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/
+    └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/, references/
 ```
 
 Next: [01-install](01-install.en.md).

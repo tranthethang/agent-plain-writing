@@ -24,6 +24,7 @@ shared/                   # the only place to edit skill content
 ├── languages/<lang>/     # profile.json, profile.md, banned.txt, banned-guide.md,
 │                         # terms.txt, examples/
 ├── templates/            # PLAIN-WRITING.example.md
+├── references/           # staged-run.md, extend.md: read only when needed (English)
 └── scripts/
     ├── check_style.py
     └── writing_run.py
@@ -37,7 +38,8 @@ skills/                   # generated, except the router. Never edit by hand
     ├── SKILL.md          # generated
     ├── languages/        # copy of shared/languages/ (only examples/<type>.md)
     ├── scripts/          # copy of shared/scripts/check_style.py and writing_run.py
-    └── templates/        # copy of shared/templates/
+    ├── templates/        # copy of shared/templates/
+    └── references/       # copy of shared/references/
 
 evals/                    # cases/, smoke-prompts.md, score.py, judge-prompt.md
 evidence/<run>/           # outputs and results.json from real-agent runs (tracked)
@@ -83,6 +85,8 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 | Voice family text | `shared/families/<family>.md` | none |
 | Voice, structure, length policy, sentence rhythm | `shared/doc-types/<type>.md` | none |
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
+| Staged run and how to extend the skill | `shared/references/` | none |
+| API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the template in `shared/doc-types/api-design.md` |
 | Routing between sub-skills | `skills/agent-plain-writing/SKILL.md` | none |
 | Units and numeric limits | `shared/languages/<lang>/profile.json` | the "Units" table in `README.md` only. `profile.md` and `doc-types/` point to the key and do not repeat the number |
 | Actual banned phrases | `shared/languages/<lang>/banned.txt` | `banned-guide.md` (the same phrases with their replacements, no rule prose) |
@@ -142,6 +146,7 @@ They cover:
 - Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
+- API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
 
 Run them from the project root:
 

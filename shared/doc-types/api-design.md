@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-api-design
-description: "Write, rewrite or shorten a single-endpoint API design spec in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for an endpoint spec, a request and response description, an error table or an API design doc for developers and QA, or when a spec is vague. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn tài liệu thiết kế API tiếng Việt, Anh, Nhật. API設計書・設計書の作成・書き直し・簡潔化。"
+description: "Write, rewrite or shorten the design spec of one API endpoint for developers and QA, in plain concrete Vietnamese (vi), English (en) or Japanese (ja). Use for a REST endpoint spec, endpoint docs, request and response fields, an error table, or when an existing endpoint spec is vague. Do not use to choose an API architecture, compare REST with GraphQL, set API standards, implement an endpoint or generate an OpenAPI file. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn tài liệu thiết kế API, đặc tả API, mô tả endpoint. API設計書・エンドポイント仕様書の作成・書き直し・簡潔化。"
 ---
 
 # API design
@@ -33,7 +33,7 @@ Use when you write the design of one API endpoint: purpose, fields, processing a
 
 ## Template
 
-Write these sections in this order.
+Write these sections in this order, each as a level-2 heading (`##`). The titles for each language are in `api_sections` in `profile.json`.
 
 1. **Identity.** Method, path, purpose, and every role rule (here only). Add caller and idempotency only when the brief states them or when the developer cannot implement without them.
 2. **DTO and field mapping.** Request and response fields in one table with the columns Field, Direction, Type, Required, Constraint, in this order. Direction states whether the field belongs to the request or to the response (labels in `profile.md`). Response fields are rows in the same table, not a line outside it. A response with unknown fields is one row with `TBD-n` as its type. Required uses the labels in `profile.md`, or `TBD-n`. Write a known field type (Principle 3) directly in the table with no `TBD-n`. Use `TBD-n` for a field type only when the type is not known and it blocks implementation. The Constraint column holds input limits only; a default or a generated value lives in Processing (Principle 2). Write the `None` label from `profile.md` in a cell that has no value. Do not leave a cell empty.

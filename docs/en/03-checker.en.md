@@ -23,6 +23,8 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 - Report labels (such as `Result:`) at the start of any line outside code blocks.
 - Line breaks made with trailing spaces.
 - Pattern checks configured in `profile.json`: em and en dashes, middle dots, curly quotes (enabled for `en` only), count openings at paragraph start, negative parallelism, and consecutive question sentences.
+- For `api-design`: the template sections and their order, bare `TBD` marks, empty table cells, and that each `TBD-n` has one question. A text with no template heading gets a warning, and its structure is not checked.
+- For `user-guide`: the step count of each procedure (`steps` in `profile.json`) and a troubleshooting table after the steps.
 
 It skips code blocks, tables and headings. For `api-design`, it checks each table cell for sentence length. It checks list items for sentence length, but not for paragraph length.
 

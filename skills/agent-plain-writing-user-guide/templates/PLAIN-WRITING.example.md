@@ -30,8 +30,7 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
   "limits": {
     "api-design": {
       "sentence": 22,
-      "paragraph": 3,
-      "terms": 5
+      "paragraph": 3
     }
   }
 }
