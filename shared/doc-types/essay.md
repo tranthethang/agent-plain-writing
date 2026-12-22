@@ -17,9 +17,9 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 - Sentences may run longer (`sentence` in `profile.json` is a soft target), and mixing short sentences in lets the rhythm land.
 - Paragraphs follow `paragraph` in `profile.json` as a soft target.
 - Ground scenes in concrete sensory details (sight, sound, smell, touch, taste) where the moment calls for it.
-- Core rule 5 (No invention), essay reading. The facts stay fixed: do not add an event, a person, a place, a number or an outcome that is not in the brief. The texture may grow:
+- The "No invention" rule, essay reading. The facts stay fixed: do not add an event, a person, a place, a number or an outcome that is not in the brief. The texture may grow:
   - A small sensory detail that the scene already implies, for example the hum of a fan that the brief turns on, the light in a room the brief names, or the tape on a box the brief packs.
-  - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open thought or a doubt (for example, "I still do not know if that was all he had to say."), never as a lesson or a conclusion. Report each added thought outside the text (Workflow step 7 in `SKILL.md`).
+  - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open thought or a doubt (for example, "I still do not know if that was all he had to say."), never as a lesson or a conclusion. Report each added thought outside the text (the "Report" step of the workflow in `SKILL.md`).
 - Zero sentences that explain an emotion after the action already showed it. An open thought is not an explanation: it asks or remembers, and it does not conclude.
 - Evaluative adjectives are allowed only when paired with a visible detail.
 
@@ -45,7 +45,7 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 
 ## Review lens
 
-When reviewing an `essay` draft in Stage 3, check:
+When reviewing an `essay` draft before you finish, check:
 - **Showing over telling:** Does every scene show action and sensory detail instead of naming an emotion or summarizing a main point?
 - **No explained or moralizing ending:** Does the piece close on one image or action rather than a lesson, label closing, or restated feeling?
 - **Open inner voice:** Are any added narrator thoughts (at most two, when the brief gives none) open doubts or memories reported outside the text, never conclusions?

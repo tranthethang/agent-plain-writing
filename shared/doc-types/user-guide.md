@@ -35,7 +35,7 @@ Use for guides written for general users who are not technical.
 
 ## Review lens
 
-When reviewing a `user-guide` draft in Stage 3, check:
+When reviewing a `user-guide` draft before you finish, check:
 - **No internal-mechanism leaks:** Does the guide state only what the user sees and gets, dropping backend or system internals?
 - **One action per step:** Does each numbered step contain a single action (verb + object + where to click)?
 - **Exact bolded UI labels:** Do button and menu names match the screen labels exactly and appear in bold?

@@ -35,7 +35,7 @@ No fixed headings. Add a heading only when the text is long enough that a reader
 
 ## Review lens
 
-When reviewing a `common` draft in Stage 3, check:
+When reviewing a `common` draft before you finish, check:
 - **No telegram-style staccato:** Are related facts (such as downtime window and connection impact) grouped into natural paragraphs instead of isolated one-sentence lines?
 - **No stiff connectors:** Cut mechanical transitions (`Therefore`, `In addition`, `Furthermore`) and let facts sit side by side.
 - **No opening recap:** Does the opening state the main fact directly in at most 2 sentences without greeting or context-setting?

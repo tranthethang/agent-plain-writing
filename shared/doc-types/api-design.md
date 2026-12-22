@@ -47,7 +47,7 @@ The template excludes tech stack, convention, error contract, changelog and test
 
 ## Review lens
 
-When reviewing an `api-design` draft in Stage 3, check:
+When reviewing an `api-design` draft before you finish, check:
 - **No `"The system must..."` boilerplate:** Does `Processing` vary phrasing by action type (defaults, generated values, order, precedence) instead of starting every bullet with `"The system must..."`?
 - **No `TBD-n` inflation:** Is every `TBD-n` a real blocking gap or conflict from the brief, with non-blocking or inferable items omitted?
 - **No cross-section fact duplication:** Does each fact have one owner (success status in `Endpoint` only, defaults/generated values in `Processing` only, input limits in `DTO` only)?
