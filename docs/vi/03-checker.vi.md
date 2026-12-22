@@ -15,7 +15,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py post.md  --l
 | `--config` | Đường dẫn tới file `PLAIN-WRITING.md`. Mặc định: tìm ở thư mục hiện tại rồi các thư mục cha (dừng ở `.git`) |
 | `--short-brief` | Dùng `length_short` cho loại có khoảng này (ví dụ `tech-blog`) |
 
-Mã thoát: `0` sạch, `1` có vi phạm, `2` sai cách dùng. `--type blog` đã bị bỏ và trả về mã thoát `2`; hãy dùng `--type tech-blog`.
+Mã thoát: `0` sạch, `1` có vi phạm, `2` sai cách dùng, sai cấu hình hoặc script gặp lỗi. Mã `2` không phải lý do để sửa văn bản: hãy sửa lệnh hoặc cấu hình. `--type blog` đã bị bỏ và trả về mã thoát `2`; hãy dùng `--type tech-blog`.
 
 ## Script kiểm tra gì
 

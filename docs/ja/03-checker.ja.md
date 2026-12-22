@@ -15,7 +15,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py post.md  --l
 | `--config` | `PLAIN-WRITING.md` へのパス。既定は現在のフォルダから親フォルダへ順に探す（`.git` で停止） |
 | `--short-brief` | `length_short` を持つタイプ（たとえば `tech-blog`）で、その範囲を使う |
 
-終了コード：`0` 問題なし、`1` 違反あり、`2` 使い方の誤り。`--type blog` は廃止され終了コード `2` を返します。代わりに `--type tech-blog` を使ってください。
+終了コード：`0` 問題なし、`1` 違反あり、`2` 使い方の誤り、設定の誤り、またはチェッカーのエラー。終了コード `2` のときは、文章を直さず、コマンドか設定を直してください。`--type blog` は廃止され終了コード `2` を返します。代わりに `--type tech-blog` を使ってください。
 
 ## チェックする内容
 

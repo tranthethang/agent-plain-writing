@@ -35,7 +35,7 @@ Use for sharing posts, field notes and technical write-ups for peers.
 
 ## Review lens
 
-When reviewing a `tech-blog` draft in Stage 3, check:
+When reviewing a `tech-blog` draft before you finish, check:
 - **No meta-report opening:** Does the post start directly in one concrete event or conclusion without throat-clearing or explaining why you wrote it?
 - **No repeated opening numbers:** Are facts, metrics, and mechanisms stated once rather than echoed across body sections or in a closing recap?
 - **Clear cause-change-result links:** Does every fix keep the link between cause, change, and result?

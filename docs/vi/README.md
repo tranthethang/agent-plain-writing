@@ -35,15 +35,26 @@ npx skills add tranthethang/agent-plain-writing -g
    - `Use agent-plain-writing to shorten this text: ...` (router chọn loại)
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common để viết lại câu trả lời trước cho gọn: ...` (chế độ viết lại câu trả lời, đưa kết luận lên đầu)
-3. Chạy CLI điều phối bốn bước hoặc script kiểm tra bản nháp. Bạn cần Python 3.15+ và không cần cài thêm gói nào.
+3. Chạy script kiểm tra bản nháp. Bạn cần Python 3.15+ và không cần cài thêm gói nào.
 
 ```bash
-python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug bai-viet --lang vi --type tech-blog
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
 ```
 
-Mã thoát của `check_style.py`: `0` là sạch, `1` là có lỗi, `2` là gõ sai cách dùng. Dùng `--no-run` với `writing_run.py` nếu muốn bỏ qua tạo thư mục `.plain-writing/runs/`.
+Mã thoát của `check_style.py`: `0` là sạch, `1` là có vi phạm, `2` là sai cách dùng, sai cấu hình hoặc script gặp lỗi. Khi gặp mã `2`, hãy sửa lệnh hoặc cấu hình, đừng sửa văn bản.
+
+### Tùy chọn: chạy theo từng bước
+
+Mặc định, skill viết một bản nháp, kiểm tra rồi sửa. Khi muốn giữ lại từng bước, hãy yêu cầu AI tạo run hoặc ghi log. Lúc đó `writing_run.py` lưu brief, dàn ý, bản nháp, phần rà soát và bản cuối vào `.plain-writing/runs/`. Git bỏ qua thư mục này.
+
+```bash
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug bai-viet --lang vi --type tech-blog
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py stage <run> review
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py done <run>
+```
+
+`review` và `done` trả về mã thoát của script kiểm tra. `done` chỉ đóng run khi `40-final.md` sạch. Lệnh `stage <run> review --no-run --file draft.md --lang vi --type tech-blog` vẫn kiểm tra file nhưng không ghi file hay log nào.
 
 ## Đơn vị
 

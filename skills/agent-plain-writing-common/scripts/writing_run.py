@@ -4,6 +4,9 @@
 Manages `.plain-writing/runs/{YMD}-{id}-{slug}/` directories, stage files
 (`00-brief.md`, `10-pitch.md`, `20-draft.md`, `30-edit-review.md`, `40-final.md`),
 and append-only `events.jsonl` handoff logs. Uses Python standard library only.
+
+Exit code: 0 = success, 2 = usage, run, or checker error.
+`stage review` and `done` return the check_style.py code, so 1 = style violations.
 """
 import argparse
 import json
@@ -77,16 +80,22 @@ STAGE_TEMPLATES = {
 
 
 def get_stage_templates(doc_type):
-    """Return stage file templates tailored to doc_type, falling back to common."""
-    resolved = doc_type if doc_type in PITCH_TEMPLATES else "common"
+    """Return stage file templates tailored to doc_type."""
     templates = dict(STAGE_TEMPLATES)
-    templates["10-pitch.md"] = PITCH_TEMPLATES[resolved]
+    templates["10-pitch.md"] = PITCH_TEMPLATES[doc_type]
     templates["30-edit-review.md"] = (
-        f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES[resolved]}\n## Editorial Notes\n\n"
+        f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES[doc_type]}\n## Editorial Notes\n\n"
     )
     return templates
 
-RUNS_REL = Path(".plain-writing") / "runs"
+
+LANG_DIR = Path(__file__).resolve().parent.parent / "languages"
+WORK_REL = Path(".plain-writing")
+RUNS_REL = WORK_REL / "runs"
+
+
+def available_langs():
+    return sorted(p.parent.name for p in LANG_DIR.glob("*/profile.json"))
 
 
 def utc_now():
@@ -109,9 +118,17 @@ def read_events(run_dir):
     if not events_path.is_file():
         return []
     events = []
-    for line in events_path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            events.append(json.loads(line))
+    for lineno, line in enumerate(events_path.read_bytes().splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except ValueError:  # covers broken JSON and broken UTF-8
+            event = None
+        if not isinstance(event, dict):
+            print(f"Broken event in {events_path}, line {lineno}", file=sys.stderr)
+            sys.exit(2)
+        events.append(event)
     return events
 
 
@@ -129,6 +146,17 @@ def resolve_run_dir(target, root=None):
     if len(matches) == 1:
         return matches[0].resolve()
     return None
+
+
+def has_text(path):
+    """Return True when the file holds text. Otherwise print the path to stderr."""
+    if not path.is_file():
+        print(f"File not found: {path}", file=sys.stderr)
+        return False
+    if not path.read_bytes().decode("utf-8-sig", errors="replace").strip():
+        print(f"File is empty: {path}", file=sys.stderr)
+        return False
+    return True
 
 
 def run_style_check(target_file, lang, doc_type, non_tech=False, short_brief=False, config=None):
@@ -158,6 +186,9 @@ def cmd_new(args):
     run_name = f"{ymd}-{run_id}-{slug}"
     run_dir = root / RUNS_REL / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
+    gitignore = root / WORK_REL / ".gitignore"
+    if not gitignore.exists():
+        gitignore.write_text("*\n", encoding="utf-8")
 
     for filename, template in get_stage_templates(args.doc_type).items():
         (run_dir / filename).write_text(template, encoding="utf-8")
@@ -179,7 +210,32 @@ def cmd_new(args):
     return 0
 
 
+def review_without_run(args):
+    """Check --file and return the checker code. Write no file and no event."""
+    missing = [name for name, value in
+               (("--file", args.file), ("--lang", args.lang), ("--type", args.doc_type)) if not value]
+    if missing:
+        print(f"stage review --no-run needs {', '.join(missing)}", file=sys.stderr)
+        return 2
+    target = Path(args.file)
+    if not has_text(target):
+        return 2
+    rc, out = run_style_check(
+        target, args.lang, args.doc_type,
+        non_tech=args.non_tech,
+        short_brief=args.short_brief,
+        config=args.config,
+    )
+    if args.json:
+        print(json.dumps({"mode": "no-run", "stage": "review", "check_exit": rc, "check_output": out}))
+    else:
+        print(out)
+    return rc
+
+
 def cmd_stage(args):
+    if args.no_run and args.stage_name == "review":
+        return review_without_run(args)
     if args.no_run:
         print(json.dumps({"mode": "no-run", "stage": args.stage_name}) if args.json else f"no-run: stage={args.stage_name}")
         return 0
@@ -204,30 +260,33 @@ def cmd_stage(args):
     if args.note:
         event["note"] = args.note
 
+    rc, out = 0, None
     if args.stage_name == "review" or args.check:
         target = Path(args.file) if args.file else (run_dir / STAGE_FILES["draft"])
-        if target.is_file():
-            rc, out = run_style_check(
-                target, lang, doc_type,
-                non_tech=args.non_tech,
-                short_brief=args.short_brief,
-                config=args.config,
-            )
-            event["check_exit"] = rc
-            review_path = run_dir / STAGE_FILES["review"]
-            existing = review_path.read_text(encoding="utf-8") if review_path.is_file() else ""
-            marker = "## Style Check"
-            base = existing.split(marker)[0].rstrip()
-            section = f"{base}\n\n{marker}\n\nExit code: {rc}\n\n```text\n{out}\n```\n"
-            review_path.write_text(section.lstrip("\n"), encoding="utf-8")
-            print(out)
+        if not has_text(target):
+            return 2
+        rc, out = run_style_check(
+            target, lang, doc_type,
+            non_tech=args.non_tech,
+            short_brief=args.short_brief,
+            config=args.config,
+        )
+        event["check_exit"] = rc
+        review_path = run_dir / STAGE_FILES["review"]
+        existing = review_path.read_text(encoding="utf-8") if review_path.is_file() else ""
+        marker = "## Style Check"
+        base = existing.split(marker)[0].rstrip()
+        section = f"{base}\n\n{marker}\n\nExit code: {rc}\n\n```text\n{out}\n```\n"
+        review_path.write_text(section.lstrip("\n"), encoding="utf-8")
 
     append_event(run_dir, event)
     if args.json:
-        print(json.dumps(event))
+        print(json.dumps(event if out is None else {**event, "check_output": out}))
     else:
+        if out is not None:
+            print(out)
         print(f"stage={args.stage_name} file={stage_file}")
-    return 0
+    return rc
 
 
 def cmd_status(args):
@@ -266,6 +325,23 @@ def cmd_done(args):
         print(f"Run not found: {args.run}", file=sys.stderr)
         return 2
 
+    created = next((e for e in read_events(run_dir) if e.get("event") == "run_created"), {})
+    if not created.get("lang") or not created.get("type"):
+        print(f"No run_created event with a language and type in {run_dir / 'events.jsonl'}", file=sys.stderr)
+        return 2
+    final = run_dir / STAGE_FILES["final"]
+    if not has_text(final):
+        return 2
+    rc, out = run_style_check(
+        final, created["lang"], created["type"],
+        non_tech=args.non_tech,
+        short_brief=args.short_brief,
+        config=args.config,
+    )
+    if rc != 0:
+        print(out, file=sys.stderr)
+        return rc
+
     event = {
         "ts": utc_now(),
         "event": "run_done",
@@ -277,7 +353,7 @@ def cmd_done(args):
 
     append_event(run_dir, event)
     if args.json:
-        print(json.dumps(event))
+        print(json.dumps({**event, "check_output": out}))
     else:
         print(f"done={run_dir.name}")
     return 0
@@ -289,8 +365,9 @@ def build_parser():
 
     p_new = sub.add_parser("new", help="Create a new writing run")
     p_new.add_argument("--slug", required=True, help="Short run slug")
-    p_new.add_argument("--lang", required=True, help="Language code (en, vi, ja)")
-    p_new.add_argument("--type", dest="doc_type", default="common", help="Document type")
+    p_new.add_argument("--lang", required=True, choices=available_langs(), help="Language code")
+    p_new.add_argument("--type", dest="doc_type", default="common", choices=list(PITCH_TEMPLATES),
+                       help="Document type")
     p_new.add_argument("--root", default=None, help="Workspace root (default: cwd)")
     p_new.add_argument("--no-run", action="store_true", help="Skip creating run directory and logs")
     p_new.add_argument("--json", action="store_true", help="Output JSON")
@@ -307,7 +384,8 @@ def build_parser():
     p_stage.add_argument("--short-brief", action="store_true", help="Pass --short-brief to check_style.py")
     p_stage.add_argument("--config", default=None, help="Pass --config to check_style.py")
     p_stage.add_argument("--root", default=None, help="Workspace root (default: cwd)")
-    p_stage.add_argument("--no-run", action="store_true", help="Skip logging")
+    p_stage.add_argument("--no-run", action="store_true",
+                         help="Write no file and no log. `review` still checks --file (needs --lang and --type)")
     p_stage.add_argument("--json", action="store_true", help="Output JSON")
 
     p_status = sub.add_parser("status", help="Show run status")
@@ -315,11 +393,14 @@ def build_parser():
     p_status.add_argument("--root", default=None, help="Workspace root (default: cwd)")
     p_status.add_argument("--json", action="store_true", help="Output JSON")
 
-    p_done = sub.add_parser("done", help="Mark a writing run complete")
+    p_done = sub.add_parser("done", help="Check 40-final.md and mark the run complete when it is clean")
     p_done.add_argument("run", help="Run directory path, folder name, or ID")
     p_done.add_argument("--note", default=None, help="Completion note")
+    p_done.add_argument("--non-tech", action="store_true", help="Pass --non-tech to check_style.py")
+    p_done.add_argument("--short-brief", action="store_true", help="Pass --short-brief to check_style.py")
+    p_done.add_argument("--config", default=None, help="Pass --config to check_style.py")
     p_done.add_argument("--root", default=None, help="Workspace root (default: cwd)")
-    p_done.add_argument("--no-run", action="store_true", help="Skip logging")
+    p_done.add_argument("--no-run", action="store_true", help="Do nothing: no check and no log")
     p_done.add_argument("--json", action="store_true", help="Output JSON")
 
     return ap

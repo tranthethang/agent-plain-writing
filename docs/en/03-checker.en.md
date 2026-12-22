@@ -15,7 +15,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py post.md  --l
 | `--config` | Path to a `PLAIN-WRITING.md` file. Default: search the current folder, then its parents (stopping at `.git`) |
 | `--short-brief` | Use `length_short` for a type that has it (for example `tech-blog`) |
 
-Exit codes: `0` clean, `1` violations, `2` usage error. `--type blog` was removed and exits `2`; use `--type tech-blog` instead.
+Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit `2` is not a reason to change the text: fix the command or the config. `--type blog` was removed and exits `2`; use `--type tech-blog` instead.
 
 ## What it checks
 

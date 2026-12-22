@@ -23,22 +23,25 @@ Each rule has one owner. Read a rule in its owner file, not in a copy.
 
 - On limits and structure, the type section wins over the core rules.
 - On words and grammar, `languages/<lang>/` wins over the type section.
-- On how much a text may add beyond the source (reasoning, reactions, inner thoughts), the voice family section and the type section win over the core rules. The facts in core rule 5 never change.
+- On how much a text may add beyond the source (reasoning, reactions, inner thoughts), the voice family section and the type section win over the core rules. The facts under the "No invention" rule never change.
 - Every limit that has a key in `profile.json` comes from `profile.json`. No other file repeats it.
 - `limits` in `PLAIN-WRITING.md` override `profile.json` for that project. The checker warns when a project limit is above 1.5 times the profile value.
 
 ## Workflow
 
-Run the autonomous four-stage editorial workflow without pausing mid-run for human approval. Log each handoff with `writing_run.py` (or pass `--no-run` for automated evals or no-log runs).
+Write one draft, check it, and fix it until the checker is clean. Ask one question when the language or the reader is unclear. Otherwise work without stopping for approval.
 
-0. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 1 and 2.
-1. **Pick the output language** (`vi`, `en` or `ja`) and **read the type files.** The language is the language of the text you produce, not the prompt. Read `languages/<lang>/profile.json`, `languages/<lang>/profile.md`, `languages/<lang>/examples/tech-blog.md`, and `languages/<lang>/banned-guide.md`. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies.
-2. **Initialize the run.** Run `python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang <lang> --type tech-blog` (add `--no-run` to skip creating `.plain-writing/runs/`). Record the reader, goal, and source facts in `00-brief.md`. If reader details are missing and you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
-3. **Stage 1 — Pitch & Outline (`10-pitch.md`).** Fill in the type-specific planning frame generated in `10-pitch.md` (angle, tone, and scenes or sections for narrative types; main takeaway or task, person, and fact or step list for notices and guides; endpoint, actors, rule ownership map, and `TBD-n` gaps for specs). In `creative`, fix the scenes, not every sentence. Log the handoff: `writing_run.py stage <run> pitch`.
-4. **Stage 2 — Draft (`20-draft.md`).** Write continuously from the outline using the core rules and the type's voice, structure, and natural rhythm. Never put every sentence on its own line, and never chop sentences into uniform lengths. Log the handoff: `writing_run.py stage <run> draft`.
-5. **Stage 3 — Editorial Self-Review (`30-edit-review.md`).** Run `writing_run.py stage <run> review` (which invokes `check_style.py` and appends `## Style Check` to `30-edit-review.md`). Review the draft against both `## Style Check` and the pre-seeded `## Review Lens` checklist for the type: cut repetition, check facts against the brief, and verify cadence.
-6. **Stage 4 — Final (`40-final.md`).** Revise into `40-final.md`, re-run `check_style.py` until clean (exit `0`), and close the run with `writing_run.py done <run>`.
-7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When you guessed nothing and added nothing, write no report and no marker. In specs, mark missing details inline with `TBD-n`.
+1. **Check for `PLAIN-WRITING.md`** in the project root (template: `templates/PLAIN-WRITING.example.md`). If `PLAIN-WRITING.md` exists, read it and let it win on voice and terms. Use `default_lang` and `default_type` to skip the questions in steps 2 and 3.
+2. **Pick the output language** (`vi`, `en` or `ja`) and **read the type files.** The language is the language of the text you produce, not the prompt. Read `languages/<lang>/profile.json`, `languages/<lang>/profile.md`, `languages/<lang>/examples/tech-blog.md`, and `languages/<lang>/banned-guide.md`. Read `languages/<lang>/terms.txt` only when the type is `user-guide` or `--non-tech` applies.
+3. **Know the reader.** Note the reader, the goal, and the source facts. If reader details are missing and you cannot ask, state your assumption outside the document (or mark `TBD-n` inline in specs).
+4. **Outline** when the text is longer than about 400 words. In `creative`, fix the scenes, not every sentence.
+5. **Draft.** Write continuously, using the core rules and the type's voice, structure, and natural rhythm. Never put every sentence on its own line, and never chop sentences into uniform lengths. When the user named no output file, write the draft to a temporary file outside the project for the checker, and delete that file when you finish.
+6. **Check and fix.** Run `check_style.py` on the draft (see "Check with the script"). Then review the draft against the type's "Review lens" and the final checklist: cut repetition, check facts against the source, and verify cadence. After each change, run the script again. Act on its exit code:
+   - Exit `0`: the script found no violations. Finish the review.
+   - Exit `1`: fix the text.
+   - Exit `2`: fix the command or the config. Do not change the text.
+   - When Python cannot run, apply the final checklist by hand and say in the report that the script did not run.
+7. **Report** two things outside the generated text: the result, and what you had to guess. Never prepend or append `Result:`, `Guesses:`, or `**推測したこと:**` lines inside the document. Send the report as a second message when you can. Otherwise end the document, add one line `<!-- report -->`, then the report, and keep it out of the file that the checker reads. When the script ran and you guessed nothing and added nothing, write no report and no marker. In specs, mark missing details inline with `TBD-n`.
 
 ## Core rules (both families, all languages)
 
@@ -130,22 +133,40 @@ For `tech-blog` and `essay`, keep human context, reasoning, and tension instead 
 `<skill-dir>` is the folder that holds `SKILL.md`.
 
 ```
-python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang en --type tech-blog
-python3 <skill-dir>/scripts/writing_run.py stage <run> review
-python3 <skill-dir>/scripts/writing_run.py done <run>
 python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 <skill-dir>/scripts/check_style.py draft.md --lang ja --type tech-blog
 python3 <skill-dir>/scripts/check_style.py draft.md --lang vi --type tech-blog --config PLAIN-WRITING.md
 python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type tech-blog --non-tech
 ```
 
-- `writing_run.py`: manages `.plain-writing/runs/{YMD}-{id}-{slug}/` and `events.jsonl` across `new`, `stage` (`brief`, `pitch`, `draft`, `review`, `final`), `status`, and `done`. Pass `--no-run` to skip creating run directories and logs (for automated evals or no-log runs).
+- Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. The "Check and fix" step says what to do for each.
 - `--lang`: `vi`, `en`, `ja` (optional if `default_lang` is set in `PLAIN-WRITING.md`). `--type`: `tech-blog` for this skill (defaults to `default_type` in `PLAIN-WRITING.md` or `common`).
 - `--short-brief`: use `length_short` (a lower ceiling) for a type that has it (only `tech-blog` has it).
 - `--config <path>`: path to a `PLAIN-WRITING.md` config file. By default, the script searches the current folder and then its parents (stopping at `.git`).
 - Units differ by language: Vietnamese counts syllables (tiếng), English counts words, Japanese counts characters (字). The unit is set in `profile.json`.
 - `check_style.py` checks soft-ceiling sentence and paragraph lengths (warning above the soft limit, failing above the `1.5x` hard ceiling), sentence-length rhythm variance, banned phrases, type-scoped pattern checks (`dash`, `middle_dot`, `curly_quotes` when enabled, `count_opening`, `negative_parallel`, `question_run`), jargon count, and text length. It does **not** judge whether the voice is good.
-- Edit `banned.txt` and `terms.txt` in the language folder to fit your needs.
+
+## Staged run (only on request)
+
+Use a staged run only when the user asks for a run or a log. It writes the same text as the workflow above, and it keeps each stage in `.plain-writing/runs/{YMD}-{id}-{slug}/` with a log in `events.jsonl`. Git ignores `.plain-writing/`.
+
+```
+python3 <skill-dir>/scripts/writing_run.py new --slug <slug> --lang <lang> --type tech-blog
+python3 <skill-dir>/scripts/writing_run.py stage <run> review
+python3 <skill-dir>/scripts/writing_run.py done <run>
+```
+
+Start with `new`, and record the reader, goal, and source facts in `00-brief.md`. Then work through four stages without pausing for approval:
+
+1. **Pitch and outline (`10-pitch.md`).** Fill in the planning frame for the type. Log it with `stage <run> pitch`.
+2. **Draft (`20-draft.md`).** Write from the outline. Log it with `stage <run> draft`.
+3. **Review (`30-edit-review.md`).** Run `stage <run> review`. It checks `20-draft.md` and adds the result under `## Style Check`. Review the draft against that result and the `## Review Lens` list.
+4. **Final (`40-final.md`).** Write the revised text, then run `done <run>`. It checks `40-final.md` and closes the run only when the text is clean.
+
+- `review` and `done` return the checker code, so act on it as in the "Check and fix" step. They also exit `2` when the file to check is missing or empty.
+- `done` accepts `--non-tech`, `--short-brief`, and `--config`, and passes them to the checker.
+- `stage <run> review --no-run --file <file> --lang <lang> --type tech-blog` checks the file and returns the checker code, but writes no file and no log. `<run>` can be any word. With `new`, `done`, and the other stages, `--no-run` does nothing except print a line.
+- `status <run>` shows the current stage.
 
 ## Extend the skill
 
@@ -207,7 +228,7 @@ Use for sharing posts, field notes and technical write-ups for peers.
 
 ## Review lens
 
-When reviewing a `tech-blog` draft in Stage 3, check:
+When reviewing a `tech-blog` draft before you finish, check:
 - **No meta-report opening:** Does the post start directly in one concrete event or conclusion without throat-clearing or explaining why you wrote it?
 - **No repeated opening numbers:** Are facts, metrics, and mechanisms stated once rather than echoed across body sections or in a closing recap?
 - **Clear cause-change-result links:** Does every fix keep the link between cause, change, and result?

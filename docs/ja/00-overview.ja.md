@@ -20,10 +20,11 @@ AI の下書きには、次の欠点がよく出ます。
 ## 含まれるもの
 
 - **ルータースキル** `agent-plain-writing`：文書タイプと言語を選び、サブスキルに引き継ぎます。書き方のルールは持ちません。
-- **サブスキル 5 つ** `agent-plain-writing-<type>`：それぞれ基本ルールと手順（共通ルール 6 つと文体ファミリーごとのルール、下書きのあとに推敲）と、そのタイプの文体、構成、長さを持ちます。
+- **サブスキル 5 つ** `agent-plain-writing-<type>`：それぞれ基本ルールと手順（共通ルール 6 つと文体ファミリーごとのルール、下書き、チェック、修正の順）と、そのタイプの文体、構成、長さを持ちます。
 - **2 つの文体ファミリーに 5 つの文書タイプ**：`plain`（`tech-blog`、`api-design`、`user-guide`、`common`）と `creative`（`essay`）。各タイプに `shared/doc-types/` のファイルがあります。
 - **3 つの言語フォルダ**：カウント単位、数値の上限、禁止表現、専門用語リスト、例文を収めます。
 - **チェックスクリプト** `check_style.py`（Python 3.15 以上、標準ライブラリのみ）。各サブスキルが自分のコピーを持ちます。
+- **任意の実行スクリプト** `writing_run.py`：実行（run）またはログを頼んだときだけ、各段階の内容とログを保存します。
 - **評価キット**：`evals/`（[05-evals](05-evals.ja.md) を参照）。
 
 `prose`、`poetry`、`screen-design` は現時点では対象外です。
@@ -43,7 +44,7 @@ AI の下書きには、次の欠点がよく出ます。
 | 専門用語リスト | `shared/languages/<lang>/terms.txt` |
 | サブスキルへの振り分け | `skills/agent-plain-writing/SKILL.md` |
 
-上限と構成では `doc-types` が `skill-core.md` に優先します。語句と文法では `languages` が `doc-types` に優先します。素材の外に何をどこまで足せるかでは、文体ファミリーと `doc-types` がコアルールに優先します。ただし、コアルール 5 の事実は変わりません。完全な表は `AGENTS.md` にあります。
+上限と構成では `doc-types` が `skill-core.md` に優先します。語句と文法では `languages` が `doc-types` に優先します。素材の外に何をどこまで足せるかでは、文体ファミリーと `doc-types` がコアルールに優先します。ただし、「No invention」（事実を作らない）ルールが定める事実は変わりません。完全な表は `AGENTS.md` にあります。
 
 ## リポジトリの構成
 
@@ -61,7 +62,7 @@ AI の下書きには、次の欠点がよく出ます。
 │   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md,
 │   │                         # terms.txt, examples/
 │   ├── templates/PLAIN-WRITING.example.md
-│   └── scripts/check_style.py
+│   └── scripts/              # check_style.py, writing_run.py
 └── skills/                   # ルーター以外は生成物
     ├── agent-plain-writing/              # ルーター：SKILL.md のみ
     └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/
