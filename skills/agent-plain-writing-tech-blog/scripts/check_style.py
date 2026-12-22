@@ -318,7 +318,10 @@ def find_project_config(start):
 
 
 def invalid_config_field(data):
-    """Return the first wrong field in `limits`, or None."""
+    """Return the first wrong field in `banned`, `terms` or `limits`, or None."""
+    for key in ("banned", "terms"):
+        if data.get(key) is not None and not isinstance(data[key], list):
+            return f"{key} must be a list"
     limits = data.get("limits")
     if limits is None:
         return None

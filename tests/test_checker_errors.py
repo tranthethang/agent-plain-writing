@@ -40,12 +40,14 @@ class CheckerErrorTests(unittest.TestCase):
         self.assert_error(self.check(b"caf\xe9 is open\n"),
                           "Checker error, not a style violation: UnicodeDecodeError")
 
-    def test_wrong_limits_name_the_config_and_field(self):
+    def test_wrong_config_names_the_file_and_field(self):
         cases = [
             ({"limits": {"common": {"sentence": "20"}}}, "limits.common.sentence"),
             ({"limits": {"common": {"sentence": True}}}, "limits.common.sentence"),
             ({"limits": {"common": 20}}, "limits.common"),
             ({"limits": [1]}, "limits"),
+            ({"banned": "synergy"}, "banned"),
+            ({"terms": "rate limit"}, "terms"),
         ]
         for config, field in cases:
             with self.subTest(config=config):

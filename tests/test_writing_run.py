@@ -213,6 +213,16 @@ class EnforcedCheckTests(unittest.TestCase):
                 self.assertNotIn("Traceback", r.stderr)
                 self.assertIn("events.jsonl, line 2", r.stderr)
 
+    def test_a_crash_is_not_a_style_violation(self):
+        run_dir = self.new_run()
+        (run_dir / "20-draft.md").write_text(CLEAN, encoding="utf-8")
+        (run_dir / "30-edit-review.md").write_bytes(b"caf\xe9\n")
+        r = run_cli("stage", str(run_dir), "review")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertIn("Run error, not a style violation: UnicodeDecodeError", r.stderr)
+        self.assertEqual(self.event_names(run_dir), ["run_created"])
+
 
 if __name__ == "__main__":
     unittest.main()
