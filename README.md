@@ -28,15 +28,26 @@ npx skills add tranthethang/agent-plain-writing -g
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
 
-3. Run the autonomous stage-handoff CLI or the style checker on your draft (Python 3.15+, standard library only):
+3. Run the style checker on your draft (Python 3.15+, standard library only):
 
 ```bash
-python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug my-post --lang en --type tech-blog
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
 ```
 
-Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage error. Use `--no-run` with `writing_run.py` to skip creating `.plain-writing/runs/` logs.
+Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage, config, or checker error. On exit `2`, fix the command or the config, not the text.
+
+### Optional: staged run
+
+By default, the skills write one draft, check it, and fix it. Ask for a run or a log when you want to keep each stage. `writing_run.py` then saves the brief, outline, draft, review, and final text in `.plain-writing/runs/`, which git ignores:
+
+```bash
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug my-post --lang en --type tech-blog
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py stage <run> review
+python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py done <run>
+```
+
+`review` and `done` return the checker's exit code. `done` closes the run only when `40-final.md` is clean. `stage <run> review --no-run --file draft.md --lang en --type tech-blog` checks the file but writes no file and no log.
 
 ## Units
 

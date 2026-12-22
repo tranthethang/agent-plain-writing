@@ -94,7 +94,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 
 - On limits and structure, `shared/doc-types/<type>.md` beats `shared/skill-core.md`.
 - On words and grammar, `shared/languages/<lang>/` beats `shared/doc-types/<type>.md`.
-- On extra content (reasoning, reactions, thoughts), voice rules beat core rules. Core rule 5 facts never change.
+- On extra content (reasoning, reactions, thoughts), voice rules beat core rules. Facts under the "No invention" rule never change.
 - `limits` in `PLAIN-WRITING.md` override `profile.json` for that project. The checker warns above 1.5 times the profile value.
 
 ### Example pairs
@@ -117,7 +117,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 ### The script (`shared/scripts/check_style.py`)
 
 - Use Python 3.15+ with built-in modules only. Do not add dependencies.
-- Keep exit codes: `0` clean, `1` violations, `2` usage error.
+- Keep exit codes: `0` clean, `1` violations, `2` usage, config, or checker error.
 - Read limits and word lists from `languages/<lang>/` next to the script. Do not hard-code them.
 - When you change an option, update `shared/skill-core.md` and `README.md` together. Then run `sync_shared.py`.
 - Keep the script mechanical. Never judge voice, rhyme, or meter.
@@ -140,7 +140,8 @@ They cover:
 - Parity of generated sub-skills with `shared/` (`tests/test_shared_sync.py`)
 - Type-scoped pattern checks (`tests/test_check_patterns.py`)
 - Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
-- Autonomous stage-handoff CLI (`tests/test_writing_run.py`)
+- Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
+- Optional staged-run CLI (`tests/test_writing_run.py`)
 
 Run them from the project root:
 
