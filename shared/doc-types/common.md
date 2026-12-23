@@ -45,10 +45,11 @@ No fixed headings. Add a heading only when the text is long enough that a reader
 ## Review lens
 
 When reviewing a `common` draft before you finish, check:
-- **No telegram-style staccato:** Are related facts (such as downtime window and connection impact) grouped into natural paragraphs instead of isolated one-sentence lines?
-- **No stiff connectors:** Cut mechanical transitions (`Therefore`, `In addition`, `Furthermore`) and let facts sit side by side.
-- **No opening recap:** Does the opening state the main fact directly in at most 2 sentences without greeting or context-setting?
-- **No closing summary or thanks:** Does the text stop as soon as the content ends, with no wrap-up or sign-off?
+- **Direct opening:** State the main fact in at most 2 sentences with no greeting, recap, or context-setting.
+- **No telegram-style staccato:** Group related facts into natural paragraphs instead of isolated one-sentence lines; cut mechanical transitions (`Therefore`, `In addition`, `Furthermore`).
+- **Consistent person and grounded facts:** Follow the requested person (or write about the subject when none is named); every number, name, and event comes from the source.
+- **Clean stop:** End when the content ends, with no closing summary or empty thanks.
+- **Checker clean:** `python3 <skill-dir>/scripts/check_style.py text.md --lang <lang> --type common` exits `0`.
 
 ## Reply rewrite mode
 
@@ -57,7 +58,7 @@ Use this mode when the user asks to deslopify or rewrite an agent reply (or the 
 - Target reader: a sharp reader who has no project context.
 - Order: state the main conclusion first, then the background, then how it works.
 - Keep known technical terms. Define an unfamiliar term once in plain words.
-- Read only `languages/<lang>/profile.md` and `languages/<lang>/banned-guide.md` in workflow step 2. Skip the outline.
+- Run `check_style.py --rules` and read only `languages/<lang>/profile.md` in workflow step 2. Skip the outline.
 - Return only the rewrite, with no preamble or commentary. The "Report" step still applies when you guessed something or the script did not run.
 
 ## Brief the AI needs
@@ -67,11 +68,3 @@ Use this mode when the user asks to deslopify or rewrite an agent reply (or the 
 3. The reader and what they do after reading.
 4. The person to write in (first, second or third), if it matters.
 5. Words to use and words to avoid.
-
-## Checklist
-
-- [ ] The opening holds the main fact and takes at most 2 sentences.
-- [ ] No recap and no closing summary.
-- [ ] The text follows the person the brief asks for, or is about the subject when the brief names none.
-- [ ] Every number, name and event is in the source.
-- [ ] `python3 <skill-dir>/scripts/check_style.py text.md --lang <lang> --type common`

@@ -36,10 +36,12 @@ Use for guides written for general users who are not technical.
 ## Review lens
 
 When reviewing a `user-guide` draft before you finish, check:
-- **No internal-mechanism leaks:** Does the guide state only what the user sees and gets, dropping backend or system internals?
-- **One action per step:** Does each numbered step contain a single action (verb + object + where to click)?
-- **Exact bolded UI labels:** Do button and menu names match the screen labels exactly and appear in bold?
-- **Troubleshooting table present:** Does the guide end with an `If something goes wrong` table mapping what the user sees to what to do?
+- **Task title:** The title names what the user wants to do.
+- **One action per step:** Each numbered step contains one action (verb + object + where to click) within the sentence limit.
+- **Exact bolded UI labels:** Button and menu names match the screen labels exactly and appear in bold.
+- **No internal-mechanism leaks:** State only what the user sees and gets; drop backend internals and unreplaced jargon.
+- **Troubleshooting table present:** End with an `If something goes wrong` table mapping what the user sees to what to do.
+- **Checker clean:** `python3 <skill-dir>/scripts/check_style.py user-guide.md --lang <lang> --type user-guide` exits `0`.
 
 ## Brief the AI needs
 
@@ -48,12 +50,3 @@ When reviewing a `user-guide` draft before you finish, check:
 3. Who the user is and what they already know.
 4. Common errors and the messages shown on screen.
 5. Internal mechanism, **if any**: say which parts the user does not need. The AI will drop them.
-
-## Checklist
-
-- [ ] The title is a task.
-- [ ] One action per step, within the sentence limit.
-- [ ] Button names match the screen, in bold.
-- [ ] No internal mechanism and no unreplaced jargon.
-- [ ] There is an "If something goes wrong" section.
-- [ ] `python3 <skill-dir>/scripts/check_style.py user-guide.md --lang <lang> --type user-guide`

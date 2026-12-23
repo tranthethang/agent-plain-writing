@@ -46,10 +46,12 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 ## Review lens
 
 When reviewing an `essay` draft before you finish, check:
-- **Showing over telling:** Does every scene show action and sensory detail instead of naming an emotion or summarizing a main point?
-- **No explained or moralizing ending:** Does the piece close on one image or action rather than a lesson, label closing, or restated feeling?
-- **Open inner voice:** Are any added narrator thoughts (at most two, when the brief gives none) open doubts or memories reported outside the text, never conclusions?
-- **Varied sentence cadence:** Do longer descriptive sentences mix naturally with short landing sentences?
+- **Showing over telling:** Give each main point its own scene with concrete action and implied sensory detail; never name a feeling without an action or detail, and never invent an event, person, place, number, or outcome.
+- **No explained or moralizing ending:** Never end a paragraph by explaining the meaning; close on one image or action, not a lesson, label closing, or restated feeling.
+- **Open inner voice:** Use thoughts from the brief, or add at most two open thoughts or doubts (never conclusions) and report each outside the text.
+- **Varied cadence and no headings:** Mix longer descriptive sentences with short landing sentences; use no fixed section headings.
+- **No banned openings or phrases:** Zero meta-report openings, label closings, or `[all]` / `[tech-blog,essay]` banned phrases.
+- **Checker clean:** `python3 <skill-dir>/scripts/check_style.py essay.md --lang <lang> --type essay` exits `0`.
 
 ## Brief the AI needs
 
@@ -58,18 +60,3 @@ When reviewing an `essay` draft before you finish, check:
 3. One or two passages you like, marked "imitate this rhythm and word choice".
 4. What must not happen or must not be said.
 5. Inner material: what you thought, remembered or doubted at the time. Without it, the AI adds at most two open thoughts and reports them outside the text.
-
-## Checklist
-
-- [ ] No sentence names a feeling without an action or detail next to it.
-- [ ] Scenes use concrete sensory details where the moment calls for them.
-- [ ] Each main point of the brief has its own scene with an action and concrete detail, not one summary sentence.
-- [ ] Every added sensory detail is one the scene implies; no new event, person, place, number or outcome.
-- [ ] The closing does not restate the feeling a main point names.
-- [ ] The narrator has an inner voice: the thoughts the brief gives, or at most two added open thoughts, each reported outside the text.
-- [ ] No inner thought states a lesson or a conclusion.
-- [ ] Short sentences are mixed in to vary the rhythm.
-- [ ] No paragraph ends with a sentence that explains the meaning.
-- [ ] No meta-report opening, no label closing, and no banned phrase from `[all]` or `[tech-blog,essay]`.
-- [ ] No fixed section headings; the closing is one image or one action, not a lesson.
-- [ ] `python3 <skill-dir>/scripts/check_style.py essay.md --lang <lang> --type essay`

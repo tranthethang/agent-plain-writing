@@ -36,10 +36,12 @@ Use for sharing posts, field notes and technical write-ups for peers.
 ## Review lens
 
 When reviewing a `tech-blog` draft before you finish, check:
-- **No meta-report opening:** Does the post start directly in one concrete event or conclusion without throat-clearing or explaining why you wrote it?
-- **No repeated opening numbers:** Are facts, metrics, and mechanisms stated once rather than echoed across body sections or in a closing recap?
-- **Clear cause-change-result links:** Does every fix keep the link between cause, change, and result?
-- **Consistent person:** Does the narrator stay in the same person from the first line to the last?
+- **No meta-report opening:** Start directly in one concrete event or conclusion, with no greeting or throat-clearing.
+- **Consistent person:** Stay in the same person from the first line to the last.
+- **Clear cause-change-result links:** Keep the link between cause, change, and result after every cut, and admit a limit or mistake if the brief has one.
+- **Natural rhythm and section focus:** Vary sentence length, keep one main point and at most one example per section, and never repeat opening numbers or facts.
+- **Action closing:** End with one concrete action or takeaway, not a summary or recap.
+- **Checker clean:** `python3 <skill-dir>/scripts/check_style.py post.md --lang <lang> --type tech-blog` exits `0`.
 
 ## Brief the AI needs
 
@@ -50,15 +52,3 @@ Give these five. Whatever is missing, the AI will guess.
 3. Reader: who they are and what they know.
 4. One or two paragraphs you wrote yourself, marked "imitate this rhythm and word choice".
 5. Words to use and words to avoid.
-
-## Checklist
-
-- [ ] The opening is a concrete event or conclusion, not a greeting or meta-report.
-- [ ] The narrator stays in the same person from the first line to the last.
-- [ ] The sentence that links cause, change and result is still there after every cut.
-- [ ] Sentence lengths vary naturally instead of reading like a telegram.
-- [ ] One example or story per section, and a section is one main point.
-- [ ] No repeated facts from the opening, no padded restatements, and no recap paragraph before the closing.
-- [ ] At least one place where the author admits a limit or a mistake (if the brief has one).
-- [ ] The closing is one action, not a summary.
-- [ ] `python3 <skill-dir>/scripts/check_style.py post.md --lang <lang> --type tech-blog`
