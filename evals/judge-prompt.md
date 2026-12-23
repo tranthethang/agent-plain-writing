@@ -41,9 +41,9 @@ For an `essay` output, list each hit in the matching key. Leave the list empty w
 - **flat_restatement**: a main point retold as one summary sentence instead of a scene with an action and a sensory detail, or a paragraph with no sensory detail.
 - **no_inner_voice**: a text with objects and actions but no thought, memory or doubt from the narrator, or an added thought that states a lesson or a conclusion.
 
-## Semantic checks (guide)
+## Semantic checks (user-guide)
 
-For a `guide` output, list each hit in the matching key. Leave the list empty when there is none.
+For a `user-guide` output, list each hit in the matching key. Leave the list empty when there is none.
 
 - **invented_steps**: a step, screen, or button label that does not appear in the brief.
 - **internal_mechanism**: an explanation of how the backend or software works internally instead of what the user sees or clicks.
