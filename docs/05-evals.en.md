@@ -7,7 +7,7 @@
 | `cases/` | 18 cases: `tech-blog`, `essay`, `api-design`, `user-guide`, and `common`, each in `vi`, `en`, `ja`, plus 3 extra `api-design-speed` cases. All data is simulated |
 | `smoke-prompts.md` | The Smoke set: 5 prompts for a quick check after a change |
 | `generate_baseline.py` | Generates `without_skill` baseline outputs via Gemini HTTP API (default `gemini-4-helium`) and writes the matching manual prompt pack `evidence/<run>/prompts.md` |
-| `score.py` | Mechanical scorer. Counts numbers not found in the case, and for `api-design` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline` |
+| `score.py` | Compliance check, not a quality score. Counts numbers not found in the case, and for `api-design` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline` |
 | `judge-prompt.md` | Prompt for an AI judge (clarity, coverage, and per-type semantic checks for `api-design`, `tech-blog`, `essay`, `user-guide`, and `common`) |
 
 ## Workflow
@@ -35,7 +35,7 @@ python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.w
 
 ## Honest limits
 
-- Run outputs are saved in `evidence/` and tracked by git. Each run has its own summary in [evidence/](../evidence/README.md). A run has mechanical scores only, so it does not prove that the skill improves writing.
+- Run outputs are saved in `evidence/` and tracked by git. Each run has its own summary in [evidence/](../evidence/README.md). A run has a compliance check only (does the output pass the mechanical rules), so it does not prove that the skill improves writing.
 - The cases in `evals/cases/` cover every document type. Which cases a run covered is in that run's `README.md`.
 - The judge is an AI. Its scores are not verified against human readers.
 - Cases use simulated data. To add a case from a real brief, see `evals/README.md`.

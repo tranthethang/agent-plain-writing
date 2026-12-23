@@ -9,7 +9,7 @@ Rewrite this API design in English. Use the api-design template. Mark missing fa
 Shorten this tech blog post. My own paragraph is attached as the model for rhythm.
 ```
 
-Each file in `shared/doc-types/` lists the brief the AI needs for that type: summary, main points, reader, a sample of your own writing, words to use or avoid. The less you give, the more the AI guesses.
+Each file in `shared/doc-types/` lists the brief the AI needs for that type: summary, main points, reader, a sample of your own writing, words to use or avoid. The AI leaves a missing fact out, or asks when the piece cannot work without it.
 
 ## Workflow the skills follow
 
@@ -18,7 +18,7 @@ Each file in `shared/doc-types/` lists the brief the AI needs for that type: sum
 3. Find the reader. Ask one question if unclear.
 4. Outline, for texts longer than about 400 words.
 5. Draft.
-6. Edit in a separate pass: run `check_style.py`, fix violations using inline hints, and review against `## Review lens`.
+6. Edit in a separate pass: run `check_style.py` with `--source` pointing at a file of the source facts, fix violations using inline hints, compare each claim with the source (actor, action, cause, result), and review against `## Review lens`.
 7. Report the result and what had to be guessed. The report goes outside the document.
 
 ## Document types

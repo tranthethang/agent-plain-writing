@@ -60,6 +60,8 @@ Pairwise comparison between the two branches stays separate.
 
 ## How scoring works
 
+The score is a compliance check: it tells whether an output passes the mechanical rules. It does not tell whether the writing is better.
+
 `score.py` drops text after the last `<!-- report -->` line outside code fences. A `---` line cuts nothing.
 
 A number is sourced if it appears in the case. It also counts when it equals one list size.
