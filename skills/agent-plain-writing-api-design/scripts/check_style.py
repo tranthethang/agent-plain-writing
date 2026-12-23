@@ -787,12 +787,16 @@ def extract_numbers(text):
         lines.append(s)
     joined = "\n".join(lines)
     joined = re.sub(r"`?TBD-\d+`?", "", joined)
-    # Exclude hyphenated alphanumeric identifiers (e.g. db-stage-02) without affecting dates or ranges.
-    joined = re.sub(
-        r"\b(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+\b",
-        "",
-        joined,
-    )
+    # Exclude hyphenated identifiers (e.g. db-stage-02, 550e8400-e29b-...) while
+    # keeping compound numeric modifiers (e.g. 30-minute, 5-day), dates, and ranges.
+    def _strip_hyphenated_id(m):
+        tok = m.group(0)
+        if re.search(r"[A-Za-z]", tok) and re.search(r"\d", tok):
+            if re.match(r"^[A-Za-z_]", tok) or re.search(r"\d[A-Za-z_]|[A-Za-z_]\d", tok):
+                return ""
+        return tok
+
+    joined = re.sub(r"\b[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+\b", _strip_hyphenated_id, joined)
     return set(
         re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
     )

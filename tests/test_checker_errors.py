@@ -128,8 +128,13 @@ class CheckerErrorTests(unittest.TestCase):
         )
         self.assertEqual(mod.extract_numbers(mixed), {"120", "42.5", "64"})
 
-        # Dates and numeric ranges stay extracted.
+        # Dates, numeric ranges, and compound numeric modifiers stay extracted.
         self.assertEqual(mod.extract_numbers("On 2026-12-03, values are 10-20.\n"), {"2026", "12", "03", "10", "20"})
+        self.assertEqual(
+            mod.extract_numbers("A 30-minute timeout and a 5-day limit with a 10-second retry.\n"),
+            {"30", "5", "10"},
+        )
+        self.assertEqual(mod.extract_numbers("ID 550e8400-e29b-41d4-a716-446655440000 and api-v2-123.\n"), set())
 
 
 if __name__ == "__main__":
