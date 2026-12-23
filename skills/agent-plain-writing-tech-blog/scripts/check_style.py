@@ -397,28 +397,32 @@ def api_design_issues(raw, prof):
     dto_sec = sections.get(want[1], []) if len(want) > 1 else []
     dto_cols = rules.get("dto_columns") or []
     if dto_sec and dto_cols:
-        header_seen = False
+        in_table = False
+        cols_ok = False
         allowed_dir = [x.lower() for x in (rules.get("dto_direction") or [])]
         allowed_req = [x.lower() for x in (rules.get("dto_required") or [])]
         cond_prefix = (rules.get("conditional_prefix") or "").lower()
         for lineno, line in dto_sec:
             s = line.strip()
             if not s.startswith("|"):
+                in_table = False
+                cols_ok = False
                 continue
             cells = _split_md_row(s)
             if _is_sep_row(cells):
                 continue
-            if not header_seen:
-                header_seen = True
+            if not in_table:
+                in_table = True
                 got_low = [c.lower() for c in cells]
                 want_low = [c.lower() for c in dto_cols]
-                if got_low != want_low:
+                cols_ok = got_low == want_low
+                if not cols_ok:
                     issues.append(
                         f'DTO table columns mismatch (line {lineno}): expected {" | ".join(dto_cols)}'
                     )
                 continue
-            if len(cells) >= 5:
-                if allowed_dir and not _is_allowed_dto_val(cells[1], allowed_dir, cond_prefix):
+            if cols_ok and len(cells) >= 5:
+                if allowed_dir and not _is_allowed_dto_val(cells[1], allowed_dir, ""):
                     issues.append(
                         f'Invalid DTO Direction "{cells[1]}" (line {lineno}): '
                         f'use {", ".join(rules["dto_direction"])} or TBD-n'
@@ -460,14 +464,15 @@ def api_design_issues(raw, prof):
     side_sec = sections.get(want[5], []) if len(want) > 5 else []
     none_label = rules.get("side_effects_none") or ""
     if side_sec and none_label:
-        body = " ".join(line.strip() for _, line in side_sec if line.strip())
-        bare = body.strip("`").strip().rstrip(".。").strip()
-        if bare and bare.lower() != none_label.lower():
-            pat = phrase_pattern(none_label.lower(), boundary, end_boundary=boundary)
-            if re.search(pat, bare.lower()):
-                issues.append(
-                    f'Side effects adds prose around "{none_label}"; write only "{none_label}" when there are none'
-                )
+        non_empty = [line.strip() for _, line in side_sec if line.strip()]
+        if len(non_empty) == 1:
+            bare = non_empty[0].strip("`").strip().rstrip(".。").strip()
+            if bare and bare.lower() != none_label.lower():
+                pat = phrase_pattern(none_label.lower(), boundary, end_boundary=boundary)
+                if re.search(pat, bare.lower()):
+                    issues.append(
+                        f'Side effects adds prose around "{none_label}"; write only "{none_label}" when there are none'
+                    )
 
     _, no_question, in_code, duplicates = tbd_stats(raw)
     if no_question:
@@ -947,7 +952,7 @@ _SCAFFOLD_TEXT = {
 
 def format_scaffold(lang, doc_type, prof):
     """Return a localized Markdown skeleton for api-design or user-guide."""
-    s = _SCAFFOLD_TEXT[lang]
+    s = _SCAFFOLD_TEXT.get(lang, _SCAFFOLD_TEXT["en"])
     if doc_type == "api-design":
         secs = prof["api_sections"]
         rules = prof.get("api_rules") or {}

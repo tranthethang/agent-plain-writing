@@ -86,6 +86,17 @@ class ApiDesignTests(unittest.TestCase):
         )
         self.assert_issue(bad_val, "Invalid DTO Direction")
         self.assert_issue(bad_val, "Invalid DTO Required")
+        bad_dir_cond = spec(titles=t).replace(
+            f"## {t[1]}\n\nX",
+            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| x | Conditional | string | Yes | None |",
+        )
+        self.assert_issue(bad_dir_cond, "Invalid DTO Direction")
+        two_tables = spec(titles=t).replace(
+            f"## {t[1]}\n\nX",
+            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| a | Request | string | Yes | None |\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| b | Response | string | Yes | None |",
+        )
+        r_two = run(two_tables, "api-design")
+        self.assertEqual(r_two.returncode, 0, r_two.stdout)
 
     def test_rfc_forbidden_and_processing_and_side_effects(self):
         self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
@@ -96,6 +107,12 @@ class ApiDesignTests(unittest.TestCase):
         t = sections("en")
         side_prose = spec(titles=t).replace(f"## {t[5]}\n\nX", f"## {t[5]}\n\nThere are none documented.")
         self.assert_issue(side_prose, "Side effects adds prose")
+        side_multi = spec(titles=t).replace(
+            f"## {t[5]}\n\nX",
+            f"## {t[5]}\n\n- Publishes order.created event.\n- Cache invalidation: none.",
+        )
+        r_side = run(side_multi, "api-design")
+        self.assertEqual(r_side.returncode, 0, r_side.stdout)
         rep = spec(processing="- The system must a.\n- The system must b.\n- The system must c. TBD-1\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```")
         r = run(rep, "api-design")
         self.assertEqual(r.returncode, 0, r.stdout)
@@ -139,6 +156,13 @@ class ApiDesignTests(unittest.TestCase):
             for heading in sections(lang):
                 self.assertIn(f"## {heading}", r_sc.stdout)
             self.assertEqual(run(r_sc.stdout, "api-design", lang).returncode, 0)
+
+            r_ug = subprocess.run(
+                [sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", "user-guide"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(r_ug.returncode, 0, r_ug.stderr)
+            self.assertEqual(run(r_ug.stdout, "user-guide", lang).returncode, 0)
 
     def test_profile_api_rules_schema_parity(self):
         keys = []
