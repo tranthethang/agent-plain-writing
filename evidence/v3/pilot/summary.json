@@ -1,0 +1,71 @@
+{
+  "baseline": "none",
+  "candidate": "skills",
+  "groups": {
+    "common-rewrite": {
+      "pairs": 1,
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "api-design": {
+      "pairs": 1,
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "essay": {
+      "pairs": 1,
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "tech-blog": {
+      "pairs": 1,
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    }
+  },
+  "excluded_pairs": []
+}
