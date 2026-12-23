@@ -7,10 +7,12 @@
 
 ![agent-plain-writing banner](assets/screenshot.jpg)
 
-|      |                                                                                          |
-| ---- | ---------------------------------------------------------------------------------------- |
-| Bad  | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
-| Good | The system saves results it has already computed. Next time, it answers faster.          |
+**Example: default AI output vs. `agent-plain-writing`**
+
+| Version | Example                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------- |
+| Bad     | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
+| Good    | The system saves results it has already computed. Next time, it answers faster.          |
 
 ## Overview
 
