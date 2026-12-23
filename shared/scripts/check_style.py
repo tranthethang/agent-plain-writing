@@ -853,6 +853,84 @@ def format_scaffold(lang, doc_type, prof):
     return None
 
 
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF]"
+)
+_EN_SMALL_WORDS = {
+    "a", "an", "the", "and", "but", "or", "for", "nor",
+    "on", "at", "to", "by", "of", "in", "with", "from", "as", "vs",
+}
+
+
+def _is_title_case_en(heading_text):
+    """Return True if an English heading looks like Title Case instead of sentence case."""
+    cleaned = re.sub(r"`[^`]*`", "", heading_text)
+    cleaned = re.sub(r"^\d+(?:\.\d+)*[.)]?\s+", "", cleaned).strip()
+    words = re.findall(r"[A-Za-z][A-Za-z'-]*", cleaned)
+    if len(words) < 3:
+        return False
+    after_first = [
+        w for w in words[1:]
+        if w.lower() not in _EN_SMALL_WORDS and not w.isupper()
+    ]
+    if len(after_first) < 2:
+        return False
+    cap_count = sum(1 for w in after_first if w[0].isupper())
+    return cap_count / len(after_first) >= 0.75
+
+
+def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg):
+    """Check mechanical formatting and type-specific prose structure outside code fences."""
+    issues, warnings = [], []
+    h2_count = 0
+    for lineno, line in lines_outside_fences(raw):
+        if doc_type in ("tech-blog", "essay"):
+            found = EMOJI_RE.findall(line)
+            if found:
+                issues.append(f'Emoji not allowed in {doc_type} (line {lineno}): "{"".join(dict.fromkeys(found))}"')
+        hm = re.match(r"^(#{1,6})\s+(.+?)\s*#*$", line)
+        if hm:
+            hashes, htext = hm.group(1), hm.group(2)
+            if re.search(r"\*\*[^*]+\*\*", htext):
+                issues.append(f'Bold markup in heading (line {lineno}): "{line.strip()[:60]}"')
+            if lang == "en" and _is_title_case_en(htext):
+                warnings.append(f'Title Case heading (line {lineno}): use sentence case for "{htext[:60]}"')
+            if doc_type == "essay" and len(hashes) in (2, 3):
+                issues.append(f'Section heading not allowed in essay (line {lineno}): "{line.strip()[:60]}"')
+            if doc_type == "tech-blog" and len(hashes) == 2:
+                h2_count += 1
+
+    if doc_type == "common":
+        seen_first_para = False
+        staccato_run = 0
+        for kind, body in blocks:
+            if kind != "para":
+                if staccato_run >= 3:
+                    warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+                staccato_run = 0
+                continue
+            p_sents = len(split_sentences(body, prof["sentence_split"]))
+            if not seen_first_para:
+                seen_first_para = True
+                if p_sents > 2:
+                    issues.append(f"Opening paragraph in common has {p_sents} sentences (max 2)")
+            if p_sents == 1:
+                staccato_run += 1
+            else:
+                if staccato_run >= 3:
+                    warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+                staccato_run = 0
+        if staccato_run >= 3:
+            warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+
+    if doc_type == "tech-blog":
+        rng = cfg.get("length")
+        if rng and length >= rng[0] and not (3 <= h2_count <= 5):
+            warnings.append(f"tech-blog has {h2_count} ## sections (expected 3-5)")
+
+    return issues, warnings
+
+
 def main():
     langs = available_langs()
     ap = argparse.ArgumentParser(description="Plain-writing checker")
@@ -1028,6 +1106,10 @@ def main():
     lw = length_warning(prof, length_range(cfg, args.short_brief), length)
     if lw:
         warnings.append(lw)
+
+    fmt_issues, fmt_warnings = formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg)
+    issues += fmt_issues
+    warnings += fmt_warnings
 
     avg = total / n_sent if n_sent else 0
     print(f"lang={lang} type={doc_type} | {total} {label} "
