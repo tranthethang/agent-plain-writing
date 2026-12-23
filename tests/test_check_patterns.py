@@ -77,6 +77,25 @@ class PatternCheckTests(unittest.TestCase):
                 r = run_checker(one_dash, "en", doc_type)
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
+    def test_vi_tone_mark_and_whitespace_normalization(self):
+        for label, text, expected in (
+            ("old_tone", "Hệ thống cần tối ưu hoá ngay.", 'Banned phrase "tối ưu hóa"'),
+            ("newline_split", "Đây là giải pháp toàn\ndiện cho nhóm.", 'Banned phrase "toàn diện"'),
+            ("double_space", "Đây là giải pháp toàn  diện cho nhóm.", 'Banned phrase "toàn diện"'),
+        ):
+            with self.subTest(case=label):
+                r = run_checker(text, "vi")
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn(expected, r.stdout)
+
+        r_ok = run_checker("Khách hàng quý mến.", "vi")
+        self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
+
+    def test_vi_an_toan_is_warn_only_in_api_design(self):
+        r = run_checker("Khóa an toàn đã hết hạn.", "vi", "api-design")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('Ambiguous phrase "an toàn"', r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

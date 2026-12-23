@@ -64,6 +64,13 @@ class CheckerErrorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("Banned phrase", result.stdout)
 
+    def test_empty_and_whitespace_only_files_fail(self):
+        for label, content in (("empty", ""), ("spaces", "   \n\t  \n"), ("code_only", "```\nfoo\n```\n")):
+            with self.subTest(case=label):
+                result = self.check(content)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("Empty document", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

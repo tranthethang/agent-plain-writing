@@ -458,6 +458,29 @@ def split_sentences(s, pattern):
     return [x.replace("\x00", ".").strip() for x in re.split(pattern, protected) if x.strip()]
 
 
+_VI_TONE_MAP = {
+    "oà": "òa", "oá": "óa", "oả": "ỏa", "oã": "õa", "oạ": "ọa",
+    "oè": "òe", "oé": "óe", "oẻ": "ỏe", "oẽ": "õe", "oẹ": "ọe",
+    "uỳ": "ùy", "uý": "úy", "uỷ": "ủy", "uỹ": "ũy", "uỵ": "ụy",
+}
+_VI_TONE_RE = re.compile(
+    r"(?<!q)(?:u[ỳýỷỹỵ])(?!\w)|o[àáảãạèéẻẽẹ](?!\w)"
+)
+
+
+def normalize_vi_tones(text):
+    """Normalize old-style Vietnamese tone placement to new-style at syllable end."""
+    return _VI_TONE_RE.sub(lambda m: _VI_TONE_MAP[m.group(0)], text)
+
+
+def normalize_for_match(text, lang):
+    """Normalize text or a phrase for substring matching."""
+    text = unicodedata.normalize("NFC", text).lower()
+    if lang == "vi":
+        text = normalize_vi_tones(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def phrase_pattern(phrase, boundary, end_boundary=False):
     p = re.escape(phrase)
     if boundary:
@@ -686,16 +709,25 @@ def main():
     if rw:
         warnings.append(rw)
 
-    lower = text.lower()
+    if not text.strip():
+        issues.append("Empty document: no countable units found")
+
+    lower = normalize_for_match(text, lang)
     banned_phrases, warn_phrases = load_banned(lang, doc_type)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
     for phrase in dict.fromkeys(banned_phrases + extra_banned):
-        c = len(re.findall(phrase_pattern(phrase, boundary), lower))
+        norm_phrase = normalize_for_match(phrase, lang)
+        if not norm_phrase:
+            continue
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
             issues.append(f'Banned phrase "{phrase}": {c}x')
 
     for phrase in warn_phrases:
-        c = len(re.findall(phrase_pattern(phrase, boundary), lower))
+        norm_phrase = normalize_for_match(phrase, lang)
+        if not norm_phrase:
+            continue
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
             warnings.append(f'Ambiguous phrase "{phrase}": {c}x')
 
@@ -703,7 +735,7 @@ def main():
         extra_terms = [str(t).strip().lower() for t in (proj.get("terms") or []) if str(t).strip()]
         all_terms = list(dict.fromkeys(load_terms(lang) + extra_terms))
         found = [t for t in all_terms
-                 if re.search(phrase_pattern(t, boundary, end_boundary=True), lower)]
+                 if re.search(phrase_pattern(normalize_for_match(t, lang), boundary, end_boundary=True), lower)]
         if len(found) > cfg["terms"]:
             issues.append(f'Jargon: {len(found)} terms (max {cfg["terms"]}): {", ".join(found)}')
 

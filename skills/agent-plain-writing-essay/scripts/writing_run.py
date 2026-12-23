@@ -37,44 +37,49 @@ PITCH_TEMPLATES = {
     "api-design": PITCH_SPEC,
 }
 
-REVIEW_LENSES = {
-    "essay": (
-        "- [ ] Showing over telling: every scene shows action and sensory detail instead of naming an emotion or summarizing a main point.\n"
-        "- [ ] No explained or moralizing ending: closes on one image or action rather than a lesson, label closing, or restated feeling.\n"
-        "- [ ] Open inner voice: any added narrator thoughts (at most two, when the brief gives none) are open doubts or memories reported outside the text.\n"
-        "- [ ] Varied sentence cadence: longer descriptive sentences mix naturally with short landing sentences.\n"
-    ),
-    "tech-blog": (
-        "- [ ] No meta-report opening: starts directly in one concrete event or conclusion without throat-clearing.\n"
-        "- [ ] No repeated opening numbers: facts, metrics, and mechanisms are stated once, not echoed across body sections or in a closing recap.\n"
-        "- [ ] Clear cause-change-result links: every fix keeps the link between cause, change, and result.\n"
-        "- [ ] Consistent person: the narrator stays in the same person from the first line to the last.\n"
-    ),
-    "common": (
-        "- [ ] No telegram-style staccato: related facts (such as downtime window and connection impact) are grouped into natural paragraphs.\n"
-        "- [ ] No stiff connectors: cut mechanical transitions (Therefore, In addition, Furthermore) and let facts sit side by side.\n"
-        "- [ ] No opening recap: the opening states the main fact directly in at most 2 sentences without greeting or context-setting.\n"
-        "- [ ] No closing summary or thanks: stops as soon as the content ends, with no wrap-up or sign-off.\n"
-    ),
-    "api-design": (
-        "- [ ] No \"The system must...\" boilerplate: Processing varies phrasing by action type (Default, Generates, Execution order, Error precedence).\n"
-        "- [ ] No TBD-n inflation: every TBD-n is a real blocking gap or conflict from the brief, with non-blocking or inferable items omitted.\n"
-        "- [ ] No cross-section fact duplication: each fact has one owner (success status in Endpoint, defaults/generated values in Processing, input limits in DTO).\n"
-        "- [ ] No leaked checks: all role rules live in Identity only and all validation/role error rows live in Errors only.\n"
-    ),
-    "user-guide": (
-        "- [ ] No internal-mechanism leaks: states only what the user sees and gets, dropping backend or system internals.\n"
-        "- [ ] One action per step: each numbered step contains a single action (verb + object + where to click).\n"
-        "- [ ] Exact bolded UI labels: button and menu names match the screen labels exactly and appear in bold.\n"
-        "- [ ] Troubleshooting table present: ends with an \"If something goes wrong\" table mapping what the user sees to what to do.\n"
-    ),
-}
+SCRIPT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _extract_review_lens(md_text):
+    """Extract checklist bullets from a markdown file's `## Review lens` section."""
+    m = re.search(r"^##\s+Review lens\s*\n(.*?)(?=^##\s|\Z)", md_text, flags=re.I | re.M | re.S)
+    if not m:
+        return ""
+    items = []
+    for line in m.group(1).splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("- "):
+            continue
+        m_bold = re.match(r"^\-\s+\*\*(.+?)\*\*\s*(.*)", stripped)
+        if m_bold:
+            label = m_bold.group(1).replace("`", "")
+            item = f"- [ ] {label} {m_bold.group(2)}".rstrip()
+        else:
+            item = "- [ ] " + stripped[2:]
+        items.append(item)
+    return ("\n".join(items) + "\n") if items else ""
+
+
+def load_review_lens(doc_type):
+    """Load the `## Review lens` checklist for doc_type from doc-types/ or SKILL.md."""
+    candidates = [
+        SCRIPT_ROOT / "doc-types" / f"{doc_type}.md",
+        SCRIPT_ROOT.parent / f"agent-plain-writing-{doc_type}" / "SKILL.md",
+        SCRIPT_ROOT / "SKILL.md",
+    ]
+    for path in candidates:
+        if path.is_file():
+            lens = _extract_review_lens(path.read_text(encoding="utf-8"))
+            if lens:
+                return lens
+    return ""
+
 
 STAGE_TEMPLATES = {
     "00-brief.md": "# Brief\n\n- Audience:\n- Goal:\n- Facts and constraints:\n",
     "10-pitch.md": PITCH_TEMPLATES["common"],
     "20-draft.md": "",
-    "30-edit-review.md": f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES['common']}\n## Editorial Notes\n\n",
+    "30-edit-review.md": "# Editorial Self-Review\n\n## Review Lens\n\n\n## Editorial Notes\n\n",
     "40-final.md": "",
 }
 
@@ -83,13 +88,14 @@ def get_stage_templates(doc_type):
     """Return stage file templates tailored to doc_type."""
     templates = dict(STAGE_TEMPLATES)
     templates["10-pitch.md"] = PITCH_TEMPLATES[doc_type]
+    lens = load_review_lens(doc_type)
     templates["30-edit-review.md"] = (
-        f"# Editorial Self-Review\n\n## Review Lens\n\n{REVIEW_LENSES[doc_type]}\n## Editorial Notes\n\n"
+        f"# Editorial Self-Review\n\n## Review Lens\n\n{lens}\n## Editorial Notes\n\n"
     )
     return templates
 
 
-LANG_DIR = Path(__file__).resolve().parent.parent / "languages"
+LANG_DIR = SCRIPT_ROOT / "languages"
 WORK_REL = Path(".plain-writing")
 RUNS_REL = WORK_REL / "runs"
 

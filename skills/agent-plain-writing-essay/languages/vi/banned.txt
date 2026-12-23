@@ -53,6 +53,7 @@ kiến tạo
 khai phá
 hiện thực hóa
 góp phần
+an toàn
 [api-design]
 phù hợp
 thích hợp
@@ -62,7 +63,6 @@ nhanh chóng
 dễ dàng
 linh hoạt
 hiệu quả
-an toàn
 [user-guide]
 thực hiện
 cấu hình

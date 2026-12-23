@@ -83,6 +83,17 @@ class WritingRunTests(unittest.TestCase):
                 self.assertIn(lens_marker, review_text, doc_type)
                 self.assertIn("## Editorial Notes", review_text, doc_type)
 
+    def test_review_lens_loaded_from_doc_types_not_hardcoded(self):
+        source = CLI.read_text(encoding="utf-8")
+        self.assertNotIn("REVIEW_LENSES", source)
+        with tempfile.TemporaryDirectory() as d:
+            r = run_cli("new", "--slug", "lens-check", "--lang", "en", "--type", "api-design", "--root", d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            run_dir = Path(r.stdout.strip())
+            review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
+            self.assertIn("- [ ] No TBD-n inflation:", review_text)
+            self.assertIn("- [ ] No leaked checks:", review_text)
+
 
 class EnforcedCheckTests(unittest.TestCase):
     def setUp(self):

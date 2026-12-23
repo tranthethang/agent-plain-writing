@@ -25,6 +25,8 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 - Pattern checks configured in `profile.json`: em and en dashes, middle dots, curly quotes (enabled for `en` only), count openings at paragraph start, negative parallelism, and consecutive question sentences.
 - For `api-design`: the template sections and their order, bare `TBD` marks, empty table cells, and that each `TBD-n` has one question. A text with no template heading gets a warning, and its structure is not checked.
 - For `user-guide`: the step count of each procedure (`steps` in `profile.json`) and a troubleshooting table after the steps.
+- Empty or whitespace-only files (zero remaining text after removing code blocks and frontmatter) are reported as violations (exit `1`).
+- Before matching banned phrases, warnings, and jargon terms, runs of whitespace and line breaks collapse to a single space. For `vi`, old-style syllable-end tone placements (such as `oá` and `uỳ`) normalize to the canonical form in `banned.txt`.
 
 It skips code blocks, tables and headings. For `api-design`, it checks each table cell for sentence length. It checks list items for sentence length, but not for paragraph length.
 

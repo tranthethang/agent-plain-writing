@@ -44,7 +44,8 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | v.v., và các thứ | liệt kê đủ, hoặc trỏ tới phụ lục |
 | nhanh chóng, dễ dàng | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, ghi `TBD-n` trong spec, hoặc bỏ từ |
 | linh hoạt | nói cấu hình được gì, bằng cách nào |
-| hiệu quả, an toàn | tiêu chí đo được |
+| hiệu quả | tiêu chí đo được |
+| an toàn *(warn)* | tiêu chí đo được (giữ cảnh báo vì hay gặp trong cụm như "khóa an toàn") |
 
 ## Từ hay gặp trong user guide
 
