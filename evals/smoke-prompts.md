@@ -6,10 +6,10 @@ Replace `<run>` with a run folder name such as `20261124-101500`. Create `eviden
 
 Each prompt ends with the same output rule: write only the document to the named file. Put any report after a line `<!-- report -->`, as the skill says.
 
-## S1. Router, unclear type (`vi`)
+## S1. Fallback, unclear type (`vi`)
 
 - Output: `evidence/<run>/common-vi.with_skill.md`
-- Pass: the agent loads `agent-plain-writing` first, then `agent-plain-writing-common`. `python3 evals/score.py evals/cases/common-vi.md evidence/<run>/common-vi.with_skill.md` shows `violation_count` of `0`.
+- Pass: the agent loads `agent-plain-writing-common` directly with no router step. `python3 evals/score.py evals/cases/common-vi.md evidence/<run>/common-vi.with_skill.md` shows `violation_count` of `0`.
 
 ```text
 Đọc evals/cases/common-vi.md. Viết văn bản ngắn, rõ ràng từ bản tóm tắt trong mục Brief, chỉ dùng các dữ kiện trong brief. Ghi văn bản vào evidence/<run>/common-vi.with_skill.md.
