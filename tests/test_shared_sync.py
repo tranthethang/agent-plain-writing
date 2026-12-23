@@ -3,6 +3,7 @@ import importlib.util
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -97,6 +98,28 @@ class SharedSyncTests(unittest.TestCase):
                 text,
                 doc_type,
             )
+
+    def test_version_comes_from_the_changelog(self):
+        version = load_sync_shared().read_version()
+        for d in skill_dirs():
+            front = (d / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
+            self.assertIn(f'metadata:\n  version: "{version}"', front, d.name)
+
+    def test_version_change_makes_skills_stale(self):
+        sync = load_sync_shared()
+        with tempfile.TemporaryDirectory() as d:
+            sync.CHANGELOG = Path(d) / "CHANGELOG.md"
+            sync.CHANGELOG.write_text("# Changelog\n\n## 9.9.9\n\n## 1.0.0\n", encoding="utf-8")
+            path = SKILLS / "agent-plain-writing-common" / "SKILL.md"
+            self.assertNotEqual(sync.build_skill_md("common").encode("utf-8"), path.read_bytes())
+
+    def test_changelog_without_version_stops_the_sync(self):
+        sync = load_sync_shared()
+        with tempfile.TemporaryDirectory() as d:
+            sync.CHANGELOG = Path(d) / "CHANGELOG.md"
+            sync.CHANGELOG.write_text("# Changelog\n", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "No version found"):
+                sync.expected()
 
 
 if __name__ == "__main__":
