@@ -142,7 +142,7 @@ Use when you write the design of one API endpoint: purpose, fields, processing a
 
 ## Overrides to the core rules
 
-- Sentence limit is a little looser (see profile).
+- Sentence limit is tighter than in `tech-blog` (see profile).
 - Jargon is allowed without limit, but **one concept gets one name**.
 - No long prose. Use tables, bullets and numbered steps.
 - **Use the fixed template below.** Do not add sections, do not remove sections, do not reorder them.

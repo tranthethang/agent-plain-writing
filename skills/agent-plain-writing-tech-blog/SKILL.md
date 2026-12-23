@@ -177,7 +177,7 @@ When reviewing a `tech-blog` draft before you finish, check:
 
 ## Brief the AI needs
 
-Give these five. Whatever is missing, the AI will guess.
+Give these five. The AI leaves a missing fact out, or asks when the piece cannot work without it.
 
 1. Summary of the content (3 to 5 lines).
 2. Main points to stress (at most 3).

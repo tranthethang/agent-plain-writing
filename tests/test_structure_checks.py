@@ -294,6 +294,28 @@ class ConfigTests(unittest.TestCase):
         r = run("Short text.\n", "common", config=cfg)
         self.assertEqual((r.returncode, r.stderr), (0, ""))
 
+def example(lang, doc_type):
+    return (SHARED / "languages" / lang / "examples" / f"{doc_type}.md").read_text(encoding="utf-8")
+
+
+def scaffold(lang, doc_type):
+    return subprocess.run([sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", doc_type],
+                          capture_output=True, text=True, check=True).stdout
+
+
+class ExampleMatchesScaffoldTests(unittest.TestCase):
+    def test_errors_header(self):
+        for lang in LANGS:
+            title = sections(lang)[4]
+            header = re.compile(rf"^## {re.escape(title)}\n+(\|.*\|)$", re.M)
+            self.assertEqual(header.search(example(lang, "api-design")).group(1),
+                             header.search(scaffold(lang, "api-design")).group(1), lang)
+
+    def test_user_guide_closing_heading(self):
+        for lang in LANGS:
+            last = [l for l in scaffold(lang, "user-guide").splitlines() if l.startswith("## ")][-1]
+            self.assertIn(last, example(lang, "user-guide").splitlines(), lang)
+
 
 if __name__ == "__main__":
     unittest.main()

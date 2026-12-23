@@ -997,7 +997,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "Procedure title",
         "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
-        "guide_trouble": "Troubleshooting",
+        "guide_trouble": "If something goes wrong",
         "guide_cols": ("You see", "What to do"),
     },
     "vi": {
@@ -1008,7 +1008,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "Tiêu đề thao tác",
         "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
-        "guide_trouble": "Xử lý lỗi thường gặp",
+        "guide_trouble": "Nếu gặp lỗi",
         "guide_cols": ("Bạn thấy", "Cách xử lý"),
     },
     "ja": {
@@ -1019,7 +1019,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "手順タイトル",
         "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
-        "guide_trouble": "トラブルシューティング",
+        "guide_trouble": "うまくいかないとき",
         "guide_cols": ("表示内容", "対処方法"),
     },
 }
