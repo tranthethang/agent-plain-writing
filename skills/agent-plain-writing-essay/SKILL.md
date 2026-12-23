@@ -122,7 +122,7 @@ python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type essay --non
 
 ## Voice family
 
-Numeric limits are per language and type. They live only in `languages/<lang>/profile.json`. The type section may relax or tighten a rule. See "Who owns what" for which part wins.
+Numeric limits are per language and type. They live only in `languages/<lang>/profile.json`. The type section may relax or tighten a rule. See the Precedence note above for which part wins.
 
 ### `creative` (`essay`)
 
