@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-common
-description: "Write, rewrite or shorten a notice, announcement, release note or short internal message, or deslopify an agent reply, in plain concrete Vietnamese (vi), English (en) or Japanese (ja). Use when the user names one of these, or says an agent reply is wordy, vague or hard to follow. Do not use for a tech blog, essay, API spec or user guide, or when the document type is unclear (use agent-plain-writing). Do not use for pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo, tin nhắn nội bộ, viết lại câu trả lời của AI. お知らせ・社内連絡の作成・書き直し・簡潔化、AIの回答の書き直し。"
+description: "Write, rewrite or shorten a short notice, announcement, release note, changelog, internal incident or status update, or remove AI-sounding fluff from an agent reply or pasted text in plain Vietnamese (vi), English (en) or Japanese (ja). Use whenever the user asks to deslopify, make text less wordy or AI-sounding, or draft a short internal message. Do not use for a tech blog, personal essay, API endpoint spec or end-user guide. Do not use for pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo, ghi chú phát hành, cập nhật sự cố, tin nhắn nội bộ, hoặc bỏ giọng AI trong câu trả lời. お知らせ・リリースノート・障害連絡・社内メッセージの作成・簡潔化、AIっぽい文章や回答の書き直し。"
 ---
 
 # Common

@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-essay
-description: "Write, rewrite or shorten a personal, reflective essay in plain concrete language with countable limits, in Vietnamese (vi), English (en) or Japanese (ja). Use for a tản văn, a personal essay or a reflective piece built on a real moment, or when an essay is wordy or abstract. Do not use for pure translation, fiction or short stories, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn tản văn, tiểu luận cá nhân tiếng Việt, Anh, Nhật. エッセイの作成・書き直し・簡潔化。"
+description: "Write, rewrite or shorten a personal, reflective essay in plain, concrete Vietnamese (vi), English (en) or Japanese (ja). Use whenever the user asks for a personal essay, tản văn, reflective piece, memoir vignette or narrative built on a real moment or memory, or wants to cut abstract, flowery prose from an essay. Do not use for technical write-ups or dev blogs (use agent-plain-writing-tech-blog), fiction, short stories, poetry, pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn tản văn, tiểu luận, bài chia sẻ cảm nhận hoặc câu chuyện cá nhân. エッセイ・随筆・体験記・個人コラムの執筆・書き直し・簡潔化。"
 ---
 
 # Essay (personal, reflective)
