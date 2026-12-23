@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = sorted((ROOT / "evals" / "cases").glob("*.md"))
+TYPES = ("tech-blog", "essay", "api-design", "user-guide", "common")
 
 sys.path.insert(0, str(ROOT / "shared" / "scripts"))
 from check_style import extract_numbers, list_counts  # noqa: E402
@@ -34,6 +35,28 @@ class TestCaseFacts(unittest.TestCase):
             with self.subTest(case=path.stem):
                 text = path.read_text(encoding="utf-8")
                 self.assertEqual(unsourced_numbers(text), set())
+
+    def test_case_set_is_parallel_and_well_formed(self):
+        self.assertEqual(len(CASES), 36)
+        langs = {}
+        for path in CASES:
+            with self.subTest(case=path.stem):
+                text = path.read_text(encoding="utf-8")
+                front = re.match(r"\A---\n(.*?)\n---\n", text, flags=re.S)
+                self.assertIsNotNone(front)
+                meta = dict(line.split(": ", 1) for line in front.group(1).splitlines())
+                name, lang = path.stem.rsplit("-", 1)
+                langs.setdefault(name, set()).add(lang)
+                self.assertEqual(meta["lang"], lang)
+                self.assertTrue(name.startswith(meta["type"]))
+                self.assertIn(meta["type"], TYPES)
+                self.assertIn(meta["non_tech"], ("true", "false"))
+                self.assertEqual(meta.get("mode"), "rewrite" if name.endswith("-rewrite") else None)
+                section(text, "Audience")
+                if name.endswith(("-messy", "-rewrite")):
+                    self.assertIn("\n### Traps\n", section(text, "Facts"))
+        for name, found in langs.items():
+            self.assertEqual(found, {"vi", "en", "ja"}, name)
 
     def test_number_only_in_facts_is_reported(self):
         text = "## Brief\n\nOne desk fan.\n\n## Facts\n- Fan: 1 desk fan\n- Delay: 73 seconds\n"

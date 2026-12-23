@@ -49,7 +49,7 @@ class TestCaseSelectionAndPrompts(unittest.TestCase):
 
     def test_all_selection_returns_eighteen_cases(self):
         cases = gb.load_cases(include_all=True)
-        self.assertEqual(len(cases), 18)
+        self.assertEqual(len(cases), 36)
         self.assertEqual([p.stem for p in cases], sorted(p.stem for p in cases))
 
     def test_prompts_only_writes_pack_without_api_key_and_matches_api_prompt(self):
@@ -91,7 +91,7 @@ class TestCaseSelectionAndPrompts(unittest.TestCase):
                 rc = gb.main(["--run", "r-all", "--prompts-only", "--all"])
             self.assertEqual(rc, 0)
             prompts_md = (tmp_path / "r-all" / "prompts.md").read_text(encoding="utf-8")
-            self.assertEqual(prompts_md.count("Write the output to "), 18)
+            self.assertEqual(prompts_md.count("Write the output to "), 36)
 
 
 class TestGeminiBaselineRunner(unittest.TestCase):
