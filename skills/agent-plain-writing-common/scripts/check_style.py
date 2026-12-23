@@ -784,6 +784,24 @@ def rhythm_variance_warning(sent_lengths, prof):
     return None
 
 
+# Groups of three digits. A leading zero (`0.125`) and dotted chains such as versions do not match.
+GROUPED_RES = [
+    re.compile(r"(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?!\d)"),
+    re.compile(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d|\.\d)"),
+]
+DECIMAL_COMMA_RE = re.compile(r"(?<![\d.,])(\d+),(\d{1,2})(?!\d|[.,]\d)")
+
+
+def normalize_numbers(text):
+    """Write equal numbers one way: `10,000` and `10.000` become `10000`, `1,5` becomes `1.5`.
+
+    `1.234` may be a decimal or a thousands value. The draft and the source are normalized alike,
+    so that ambiguity is accepted."""
+    for pattern in GROUPED_RES:
+        text = pattern.sub(lambda m: re.sub(r"[.,]", "", m.group(0)), text)
+    return DECIMAL_COMMA_RE.sub(r"\1.\2", text)
+
+
 def extract_numbers(text):
     """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
     cleaned = clean(text)
@@ -817,6 +835,7 @@ def extract_numbers(text):
         return tok
 
     joined = re.sub(r"\b[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+\b", _strip_hyphenated_id, joined)
+    joined = normalize_numbers(joined)
     return set(
         re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
     )
