@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
-"""Shared eval case loader and prompt renderer for baseline generation.
+"""Generate Gemini HTTP API baseline outputs and shared manual eval prompts.
 
 This module uses Python standard library modules only.
 """
 import argparse
+from datetime import datetime, timezone
+import json
+import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVALS_DIR = Path(__file__).resolve().parent
 CASES_DIR = EVALS_DIR / "cases"
 EVIDENCE_DIR = ROOT / "evidence"
+ENV_FILE = EVALS_DIR / ".env"
+
+DEFAULT_MODEL = "gemini-4-helium"
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+HARNESS_NAME = "gemini-http-api"
+MAX_RETRIES = 3
+RETRY_BACKOFF_BASE = 2.0
+RETRY_BACKOFF_MAX = 30.0
+RETRY_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
 
 SMOKE_CASES = (
     "common-vi",
@@ -119,14 +134,173 @@ def render_manual_prompt(case_path, run_name):
     return f"{prompt}\n\nWrite the output to `{target}`.\n"
 
 
+def load_dotenv(env_path=ENV_FILE):
+    """Parse KEY=VALUE pairs from a dotenv file without mutating os.environ."""
+    values = {}
+    path = Path(env_path)
+    if not path.is_file():
+        return values
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if key:
+            values[key] = value
+    return values
+
+
+def resolve_config(model_override=None, env=None, env_path=ENV_FILE):
+    """Resolve Gemini API key and model from environment variables or evals/.env."""
+    environ = os.environ if env is None else env
+    dotenv = load_dotenv(env_path)
+    api_key = environ.get("GEMINI_API_KEY") or dotenv.get("GEMINI_API_KEY") or ""
+    model = (
+        model_override
+        or environ.get("GEMINI_API_MODEL")
+        or dotenv.get("GEMINI_API_MODEL")
+        or DEFAULT_MODEL
+    )
+    return api_key.strip(), model.strip()
+
+
+def redact_secret(text, secret):
+    """Replace any occurrence of secret in text with [REDACTED]."""
+    message = str(text)
+    if secret:
+        return message.replace(secret, "[REDACTED]")
+    return message
+
+
+def extract_gemini_text(response_json):
+    """Extract generated text from a Gemini response, failing loudly on bad states."""
+    candidates = response_json.get("candidates")
+    if not candidates or not isinstance(candidates, list):
+        raise RuntimeError("Gemini API response contained no candidates.")
+    candidate = candidates[0]
+    finish_reason = candidate.get("finishReason")
+    if finish_reason is not None and finish_reason != "STOP":
+        raise RuntimeError(
+            f"Gemini API stopped with non-STOP finishReason: {finish_reason}"
+        )
+    content = candidate.get("content") or {}
+    parts = content.get("parts") or []
+    chunks = [
+        part.get("text", "")
+        for part in parts
+        if isinstance(part, dict) and isinstance(part.get("text"), str)
+    ]
+    text = "".join(chunks).strip()
+    if not text:
+        raise RuntimeError("Gemini API returned empty text output.")
+    return text + "\n"
+
+
+def call_gemini_api(
+    case_path,
+    api_key,
+    model,
+    temperature=None,
+    timeout=120,
+    max_retries=MAX_RETRIES,
+    sleep_fn=time.sleep,
+):
+    """Call the Gemini generateContent endpoint with bounded retries."""
+    url = f"{GEMINI_API_BASE}/{model}:generateContent"
+    body = json.dumps(build_api_payload(case_path, temperature=temperature)).encode(
+        "utf-8"
+    )
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key,
+    }
+    last_error = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+            data = json.loads(raw)
+            return extract_gemini_text(data)
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                err_body = ""
+            detail = redact_secret(err_body or exc.reason, api_key)
+            last_error = RuntimeError(f"Gemini API HTTP {exc.code}: {detail}")
+            if exc.code in RETRY_HTTP_CODES and attempt < max_retries:
+                delay = min(RETRY_BACKOFF_BASE * (2 ** attempt), RETRY_BACKOFF_MAX)
+                sleep_fn(delay)
+                continue
+            raise last_error from None
+        except urllib.error.URLError as exc:
+            detail = redact_secret(exc.reason, api_key)
+            last_error = RuntimeError(f"Gemini API network error: {detail}")
+            if attempt < max_retries:
+                delay = min(RETRY_BACKOFF_BASE * (2 ** attempt), RETRY_BACKOFF_MAX)
+                sleep_fn(delay)
+                continue
+            raise last_error from None
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"Gemini API returned invalid JSON: {exc}") from None
+    raise last_error or RuntimeError("Gemini API request failed.")
+
+
+def default_run_name():
+    """Return a UTC timestamp folder name for a new eval run."""
+    return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+
+
+def write_baseline_meta(run_dir, meta):
+    """Write baseline-meta.json into the run directory."""
+    meta_path = Path(run_dir) / "baseline-meta.json"
+    meta_path.write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return meta_path
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
-        description="Load eval cases and render shared baseline prompts."
+        description="Generate Gemini HTTP API baseline outputs and shared prompts."
     )
     parser.add_argument(
         "--all",
         action="store_true",
         help="Select all cases in evals/cases/ instead of the 5 smoke cases.",
+    )
+    parser.add_argument(
+        "--run",
+        default=None,
+        help="Run directory name under evidence/ (default: UTC timestamp).",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help=f"Gemini model name (default: GEMINI_API_MODEL or {DEFAULT_MODEL}).",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="Optional sampling temperature sent in generationConfig.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing .without_skill.md outputs instead of skipping them.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print selected cases, target paths, and model without network calls.",
     )
     return parser.parse_args(argv)
 
@@ -134,9 +308,64 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     cases = load_cases(include_all=args.all)
-    for path in cases:
-        print(path.stem)
-    return 0
+    scope = "all" if args.all else "smoke"
+    run_name = args.run or default_run_name()
+    run_dir = EVIDENCE_DIR / run_name
+    api_key, model = resolve_config(model_override=args.model)
+
+    if args.dry_run:
+        print(f"model: {model}")
+        print(f"scope: {scope} ({len(cases)} cases)")
+        print(f"run: {run_name}")
+        for case_path in cases:
+            print(f"  {case_path.stem} -> evidence/{run_name}/{case_path.stem}.without_skill.md")
+        return 0
+
+    if not api_key:
+        print(
+            "Error: Missing GEMINI_API_KEY. Set GEMINI_API_KEY in your environment "
+            "or in evals/.env before running baseline generation.",
+            file=sys.stderr,
+        )
+        return 2
+
+    run_dir.mkdir(parents=True, exist_ok=True)
+    meta = {
+        "model": model,
+        "temperature": args.temperature,
+        "harness": HARNESS_NAME,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "scope": scope,
+        "cases": {},
+    }
+
+    exit_code = 0
+    for case_path in cases:
+        name = case_path.stem
+        out_path = run_dir / f"{name}.without_skill.md"
+        if out_path.exists() and not args.force:
+            print(f"skip: {name} (exists: {out_path.relative_to(ROOT)})")
+            meta["cases"][name] = {"status": "skipped", "output": str(out_path.relative_to(ROOT))}
+            continue
+        try:
+            text = call_gemini_api(
+                case_path,
+                api_key=api_key,
+                model=model,
+                temperature=args.temperature,
+            )
+            out_path.write_text(text, encoding="utf-8")
+            print(f"ok: {name} -> {out_path.relative_to(ROOT)}")
+            meta["cases"][name] = {"status": "written", "output": str(out_path.relative_to(ROOT))}
+        except Exception as exc:
+            message = redact_secret(exc, api_key)
+            print(f"error: {name}: {message}", file=sys.stderr)
+            meta["cases"][name] = {"status": "error", "error": message}
+            exit_code = 1
+            break
+
+    write_baseline_meta(run_dir, meta)
+    return exit_code
 
 
 if __name__ == "__main__":
