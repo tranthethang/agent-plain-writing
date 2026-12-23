@@ -33,15 +33,16 @@ Dùng trong bảng trường của API. Nhãn theo ngôn ngữ của tài liệu
 
 | Mức | Nhãn |
 |---|---|
-| Bắt buộc | Có |
+| Bắt buộc (hoặc trường Phản hồi luôn trả về) | Có |
 | Không bắt buộc | Không |
+| Dòng giữ chỗ Phản hồi chưa rõ schema (`TBD-n`) | Không áp dụng |
 | Theo điều kiện | Có điều kiện (<quy tắc>) |
 
 Nhãn cột Hướng: `Yêu cầu`, `Phản hồi`.
 
 Nhãn ô trống trong bảng: `Không`.
 
-Nhãn cho mục Tác động kèm theo khi không có tác động: `Không có`.
+Nhãn cho mục Tác dụng phụ khi không có tác động: `Không có`.
 
 ## Tên mục của mẫu API (tiếng Việt)
 
@@ -52,8 +53,8 @@ Nhãn cho mục Tác động kèm theo khi không có tác động: `Không có`
 | Endpoint | Endpoint |
 | Processing | Xử lý |
 | Errors | Lỗi |
-| Side effects | Tác động kèm theo |
-| Open items | Mục còn mở |
+| Side effects | Tác dụng phụ |
+| Open items | Vấn đề còn mở |
 
 ## Thuật ngữ
 

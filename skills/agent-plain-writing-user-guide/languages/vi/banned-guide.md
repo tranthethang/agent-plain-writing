@@ -25,7 +25,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | như chúng ta đã biết | (bỏ) | |
 | bên cạnh đó, ngoài ra *(warn)* | (bỏ) hoặc dùng tiêu đề mục | Tránh mở đầu câu liên tục |
 | hạng mục | việc, mục | |
-| brief không, brief chưa, trong brief, theo brief | nói thẳng sự việc; trong spec thì ghi `TBD-n` kèm câu hỏi; nếu không thì bỏ ý đó. Người đọc chưa từng thấy brief | "Chưa nêu trong brief." ở mục Tác động kèm theo → `Không có` |
+| brief không, brief chưa, trong brief, theo brief | nói thẳng sự việc; trong spec thì ghi `TBD-n` kèm câu hỏi; nếu không thì bỏ ý đó. Người đọc chưa từng thấy brief | "Chưa nêu trong brief." ở mục Tác dụng phụ → `Không có` |
 | then chốt, vượt trội, đột phá, đáng kinh ngạc | số liệu hoặc chi tiết cụ thể từ nguồn, hoặc bỏ | |
 | minh chứng cho, không thể phủ nhận | nói thẳng sự việc | |
 | thực sự, cực kỳ | bỏ, hoặc dùng con số từ nguồn | |

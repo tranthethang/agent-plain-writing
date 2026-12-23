@@ -9,7 +9,7 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 ### 1. Hiệu năng mơ hồ
 
 **Bad:** API trả kết quả một cách nhanh chóng.
-**Good:** API phải trả lời trong ≤ 500 ms ở P95. (Nếu chưa có số: ghi `TBD-1` và thêm `- TBD-1: ngưỡng P95 cho API này?` vào mục còn mở)
+**Good:** API phải trả lời trong ≤ 500 ms ở P95. (Nếu chưa có số: ghi `TBD-1` và thêm `- TBD-1: ngưỡng P95 cho API này?` vào vấn đề còn mở)
 
 ### 2. Xử lý lỗi mơ hồ
 
@@ -39,7 +39,7 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 
 **Bad:** Nếu cần thì hệ thống sẽ thử lại.
 **Good:** Khi gọi dịch vụ thanh toán thất bại, hệ thống thử lại tối đa 3 lần, cách nhau 2 giây. Quá 3 lần, hệ thống trả 503.
-(Nếu nguồn không nêu số lần: ghi `TBD-1` và thêm `- TBD-1: số lần và khoảng cách thử lại?` vào mục còn mở)
+(Nếu nguồn không nêu số lần: ghi `TBD-1` và thêm `- TBD-1: số lần và khoảng cách thử lại?` vào vấn đề còn mở)
 
 ### 7. Đầu vào bằng văn xuôi
 
@@ -55,7 +55,7 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 ### 8. "v.v."
 
 **Bad:** Trạng thái đơn hàng gồm PENDING, PAID, v.v.
-**Good:** Trạng thái đơn hàng gồm `PENDING`, `PAID`, `SHIPPED`, `CANCELLED`. Nếu nguồn chưa đủ: ghi `TBD-1` và thêm `- TBD-1: danh sách đầy đủ trạng thái?` vào mục còn mở.
+**Good:** Trạng thái đơn hàng gồm `PENDING`, `PAID`, `SHIPPED`, `CANCELLED`. Nếu nguồn chưa đủ: ghi `TBD-1` và thêm `- TBD-1: danh sách đầy đủ trạng thái?` vào vấn đề còn mở.
 
 ### 9. Thuật ngữ không nhất quán
 
@@ -85,16 +85,16 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 ### 13. "Giống các API cùng nhóm"
 
 **Bad:** Lỗi: giống các endpoint phòng họp khác.
-**Good:** Liệt kê mọi lỗi của endpoint này trong bảng riêng. Nếu nguồn thiếu, ghi `TBD-1` trong bảng và đưa `- TBD-1: <câu hỏi>` vào mục còn mở.
+**Good:** Liệt kê mọi lỗi của endpoint này trong bảng riêng. Nếu nguồn thiếu, ghi `TBD-1` trong bảng và đưa `- TBD-1: <câu hỏi>` vào vấn đề còn mở.
 **Fault:** Người đọc không thể kiểm tra endpoint một mình.
-**Fix:** Ghi quy tắc ngay tại đây, hoặc ghi `TBD-1` rồi đưa `- TBD-1: <câu hỏi>` vào mục còn mở.
+**Fix:** Ghi quy tắc ngay tại đây, hoặc ghi `TBD-1` rồi đưa `- TBD-1: <câu hỏi>` vào vấn đề còn mở.
 
 ### 14. Quy tắc nghiệp vụ không có thứ tự bước
 
 **Bad:** Hệ thống kiểm tra trùng lịch, giờ mở cửa và hạn mức khi tạo lượt đặt.
 **Good:** Thứ tự kiểm tra: giờ mở cửa, trùng lịch, hạn mức trong ngày. Khi hai phép kiểm tra cùng thất bại, phép đầu tiên theo thứ tự này quyết định lỗi.
 **Fault:** Người đọc không biết lỗi nào trả trước khi hai bước cùng thất bại.
-**Fix:** Ghi một dòng thứ tự và một dòng ưu tiên lỗi trong Xử lý. Khi brief chưa nêu thứ tự, ghi `TBD-1` kèm `- TBD-1: thứ tự kiểm tra và lỗi ưu tiên khi hai bước cùng lỗi?` ở mục còn mở.
+**Fix:** Ghi một dòng thứ tự và một dòng ưu tiên lỗi trong Xử lý. Khi brief chưa nêu thứ tự, ghi `TBD-1` kèm `- TBD-1: thứ tự kiểm tra và lỗi ưu tiên khi hai bước cùng lỗi?` ở vấn đề còn mở.
 
 ### 15. Danh sách rỗng không có quy tắc
 
@@ -153,9 +153,9 @@ sequenceDiagram
 **Fault:** Câu hỏi lặp lại quy tắc đã nêu và bỏ qua quyết định brief còn thiếu.
 **Fix:** `TBD-n` hỏi quyết định còn thiếu, ở đây là lỗi khi thiếu `date`.
 
-### 19. Tác động kèm theo viết thành câu thay vì nhãn
+### 19. Tác dụng phụ viết thành câu thay vì nhãn
 
-(Brief không nêu tác động kèm theo nào.)
+(Brief không nêu tác dụng phụ nào.)
 
 **Bad:** "Chưa nêu trong brief."
 **Good:** `Không có`
@@ -167,7 +167,7 @@ sequenceDiagram
 (Nguồn chỉ nói API trả kết quả nhanh, không nêu thời hạn.)
 
 **Bad:** API phải trả lời trong ≤ 500 ms ở P95.
-**Good:** API phải trả lời trong thời hạn TBD-n. Mục còn mở: `- TBD-n: thời hạn trả lời của API là bao lâu?`
+**Good:** API phải trả lời trong thời hạn TBD-n. Vấn đề còn mở: `- TBD-n: thời hạn trả lời của API là bao lâu?`
 **Fault:** Con số 500 ms không có trong nguồn.
 **Fix:** Ghi `TBD-n` kèm câu hỏi về thời hạn. Đánh số các dấu `TBD-1`, `TBD-2`, v.v.
 
@@ -192,19 +192,23 @@ Khuôn tham khảo. Cấu trúc nằm trong phần `api-design` của `SKILL.md`
 | `starts_at` | Yêu cầu | datetime | Có | Giờ bắt đầu phải ở tương lai; đặt trước tối đa `TBD-1` ngày |
 | `minutes` | Yêu cầu | integer | Có | 30 đến 240, bước 30 |
 | `note` | Yêu cầu | string | Không | ≤ 200 ký tự |
-| `reservation_id` | Phản hồi | uuid | Không | Không |
-| `status` | Phản hồi | string | Không | Không |
-| `ends_at` | Phản hồi | datetime | Không | Không |
+| `reservation_id` | Phản hồi | uuid | Có | Không |
+| `status` | Phản hồi | string | Có | Không |
+| `ends_at` | Phản hồi | datetime | Có | Không |
 
 ## Endpoint
 
 Yêu cầu:
 
-    {"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+```json
+{"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+```
 
 Phản hồi, status 201:
 
-    {"reservation_id": "rv-88", "status": "CONFIRMED", "ends_at": "2026-12-01T10:00:00Z"}
+```json
+{"reservation_id": "rv-88", "status": "CONFIRMED", "ends_at": "2026-12-01T10:00:00Z"}
+```
 
 ## Xử lý
 
@@ -222,11 +226,11 @@ Thứ tự kiểm tra: giờ mở cửa, rồi trùng lịch. Khi hai phép ki�
 | 403 | `FORBIDDEN` | Người gọi có role khác |
 | 409 | `ROOM_TAKEN` | Một lượt đặt khác trùng khung giờ |
 
-## Tác động kèm theo
+## Tác dụng phụ
 
 Hệ thống ghi một bản ghi audit cho mỗi lượt đặt được lưu.
 
-## Mục còn mở
+## Vấn đề còn mở
 
 - `TBD-1`: người gọi được đặt trước tối đa bao nhiêu ngày?
 ````

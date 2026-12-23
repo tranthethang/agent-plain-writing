@@ -150,7 +150,7 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 - Ground scenes in concrete sensory details (sight, sound, smell, touch, taste) where the moment calls for it.
 - The "No invention" rule, essay reading. The facts stay fixed: do not add an event, a person, a place, a number or an outcome that is not in the brief. The texture may grow:
   - A small sensory detail that the scene already implies, for example the hum of a fan that the brief turns on, the light in a room the brief names, or the tape on a box the brief packs.
-  - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open thought or a doubt (for example, "I still do not know if that was all he had to say."), never as a lesson or a conclusion. Report each added thought outside the text (the "Report" step of the workflow in `SKILL.md`).
+  - The narrator's inner voice. Use the thoughts, memories and doubts that the brief gives first. When the brief gives none, add at most two sentences of thought that the scene prompts. Write each as an open question or doubt tied to the scene, never as a lesson or a conclusion. Report every added thought after `<!-- report -->` outside the document body (the "Report" step of the workflow in `SKILL.md`).
 - Zero sentences that explain an emotion after the action already showed it. An open thought is not an explanation: it asks or remembers, and it does not conclude.
 - Evaluative adjectives are allowed only when paired with a visible detail.
 

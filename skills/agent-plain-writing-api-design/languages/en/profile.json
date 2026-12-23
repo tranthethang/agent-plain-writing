@@ -33,7 +33,7 @@
   "api_rules": {
     "dto_columns": ["Field", "Direction", "Type", "Required", "Constraint"],
     "dto_direction": ["Request", "Response"],
-    "dto_required": ["Yes", "No", "None"],
+    "dto_required": ["Yes", "No", "N/A", "None"],
     "conditional_prefix": "Conditional",
     "rfc_forbidden": ["shall", "needs to", "is required to"],
     "processing_prefix": "the system must",

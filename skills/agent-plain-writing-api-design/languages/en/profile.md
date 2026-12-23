@@ -32,8 +32,9 @@ Use in the field table of an API. The labels follow the document language.
 
 | Level | Label |
 |---|---|
-| Required | Yes |
+| Required (or Response field always returned) | Yes |
 | Not required | No |
+| Unknown-schema Response placeholder row (`TBD-n`) | N/A |
 | Depends on a rule | Conditional (<rule>) |
 
 Direction labels (the Direction column): `Request`, `Response`.

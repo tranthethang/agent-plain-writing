@@ -98,6 +98,35 @@ class ApiDesignTests(unittest.TestCase):
         r_two = run(two_tables, "api-design")
         self.assertEqual(r_two.returncode, 0, r_two.stdout)
 
+        # Renamed Vietnamese api_sections are active.
+        vi_titles = sections("vi")
+        self.assertEqual(vi_titles[5], "Tác dụng phụ")
+        self.assertEqual(vi_titles[6], "Vấn đề còn mở")
+
+        # Response Required N/A labels pass in en/ja/vi, while invalid labels are rejected.
+        na_labels = {"en": ("Request", "Response", "Yes", "N/A", "None"),
+                     "ja": ("リクエスト", "レスポンス", "必須", "該当なし", "なし"),
+                     "vi": ("Yêu cầu", "Phản hồi", "Có", "Không áp dụng", "Không")}
+        for lang, (d_req, d_res, r_yes, r_na, empty) in na_labels.items():
+            lt = sections(lang)
+            prof = json.loads((SHARED / "languages" / lang / "profile.json").read_text(encoding="utf-8"))
+            cols = " | ".join(prof["api_rules"]["dto_columns"])
+            sep = " | ".join(["---"] * 5)
+            dto_tbl = (
+                f"| {cols} |\n| {sep} |\n"
+                f"| `id` | {d_res} | string | {r_yes} | {empty} |\n"
+                f"| `TBD-1` | {d_res} | TBD-1 | {r_na} | {empty} |"
+            )
+            doc = spec(lang, titles=lt).replace(f"## {lt[1]}\n\nX", f"## {lt[1]}\n\n{dto_tbl}")
+            r_na_ok = run(doc, "api-design", lang)
+            self.assertEqual(r_na_ok.returncode, 0, f"{lang}: {r_na_ok.stdout}")
+
+            bad_dash_tbl = dto_tbl.replace(r_na, "—")
+            bad_doc = spec(lang, titles=lt).replace(f"## {lt[1]}\n\nX", f"## {lt[1]}\n\n{bad_dash_tbl}")
+            r_dash = run(bad_doc, "api-design", lang)
+            self.assertEqual(r_dash.returncode, 1, f"{lang}: {r_dash.stdout}")
+            self.assertIn("Invalid DTO Required", r_dash.stdout)
+
     def test_rfc_forbidden_and_processing_and_side_effects(self):
         self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
         self.assert_issue(

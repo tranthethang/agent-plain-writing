@@ -29,11 +29,11 @@
     "count_opening": "^(?:\\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\\s+(?:điều|cách|lý do|bước|lưu ý|điểm|bài học|mẹo)\\b",
     "negative_parallel": "\\bkhông\\s+(?:chỉ|đơn thuần)\\b[^.!?;\\n]{1,80}\\bmà\\s+(?:còn|là)\\b"
   },
-  "api_sections": ["Thông tin chung", "DTO và ánh xạ trường", "Endpoint", "Xử lý", "Lỗi", "Tác động kèm theo", "Mục còn mở"],
+  "api_sections": ["Thông tin chung", "DTO và ánh xạ trường", "Endpoint", "Xử lý", "Lỗi", "Tác dụng phụ", "Vấn đề còn mở"],
   "api_rules": {
     "dto_columns": ["Trường", "Hướng", "Kiểu", "Bắt buộc", "Ràng buộc"],
     "dto_direction": ["Yêu cầu", "Phản hồi"],
-    "dto_required": ["Có", "Không"],
+    "dto_required": ["Có", "Không", "Không áp dụng"],
     "conditional_prefix": "Có điều kiện",
     "rfc_forbidden": ["cần phải", "sẽ phải", "được yêu cầu"],
     "processing_prefix": "hệ thống phải",
