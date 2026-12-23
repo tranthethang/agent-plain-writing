@@ -1,19 +1,49 @@
 # agent-plain-writing
 
-AI models often write padded, abstract prose by default. I built five skills so AI writes short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`).
+> Five agent skills that help AI write short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`)—backed by countable limits and a mechanical style checker.
+
+[![Tests](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml/badge.svg)](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
+![agent-plain-writing banner](assets/screenshot.jpg)
 
 |      |                                                                                          |
 | ---- | ---------------------------------------------------------------------------------------- |
 | Bad  | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
 | Good | The system saves results it has already computed. Next time, it answers faster.          |
 
-![agent-plain-writing banner](assets/screenshot.jpg)
+## Overview
 
-## Quick start
+AI models default to long sentences, padded phrases, and abstract prose. Telling a model to be "clear" or "friendly" rarely fixes that. `agent-plain-writing` replaces vague prompt advice with countable limits, concrete bad-to-good examples, and a draft-check-fix loop enforced by a Python checker script.
 
-Five sub-skills (`agent-plain-writing-<type>`) enforce countable limits per language and type, with `agent-plain-writing-common` acting as the fallback for unclear requests. Each skill ships bad-to-good examples and a Python script that checks your draft against those limits.
+**Key features**
 
-1. Install all five skills together (requires Node.js; manual steps are in [docs/01-install.en.md](docs/01-install.en.md)):
+- **Five document-type skills** (`agent-plain-writing-<type>`): `tech-blog`, `essay`, `api-design`, `user-guide`, and `common` (the fallback for notices, reply rewrites, and unclear requests).
+- **Two voice families:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`).
+- **Three full languages:** Vietnamese (`vi`), English (`en`), and Japanese (`ja`) with parallel rules, banned phrases, jargon lists, and examples.
+- **Two-layer mechanical checker (`check_style.py`):** Hard rules block fabrication, slop phrases, and inconsistencies; `sentence` and `paragraph` limits act as soft targets (warning above the soft target or on monotonous cadence, failing only above the `1.5x` hard ceiling).
+- **Inline fix hints:** Banned-phrase violations print `-> use:` replacements from `banned-guide.md`.
+- **Optional staged runs (`writing_run.py`):** Save brief, outline, draft, review, and final files in `.plain-writing/runs/` when you want an auditable log.
+
+**Who it is for**
+
+- Developers, technical writers, and product teams who want AI drafts to read directly in `vi`, `en`, or `ja` without heavy editing.
+
+**When not to use it**
+
+- You want creative fiction, poetry, or UI screen design (`prose`, `poetry`, and `screen-design` are out of scope for now).
+- You need an automated judge of tone, humor, or voice—`check_style.py` is strictly mechanical.
+
+## Quick Start
+
+### Prerequisites
+
+- **Node.js** (to install skills via `npx`)
+- **Python 3.15+** (standard library only; no external packages required for `check_style.py` or `writing_run.py`)
+
+### Installation
+
+Install all five skills together (manual installation steps are in [docs/01-install.en.md](docs/01-install.en.md)):
 
 ```bash
 npx skills add tranthethang/agent-plain-writing -g
@@ -21,12 +51,47 @@ npx skills add tranthethang/agent-plain-writing -g
 
 > **Antigravity IDE:** Run `npx skills add tranthethang/agent-plain-writing -a antigravity -g`. Confirm all five skills sit in `~/.gemini/config/skills/` (global) or `.agents/skills/` (project), then reload the IDE or open a new chat.
 
-2. Prompt a skill directly (or use `agent-plain-writing-common` when the type is unclear):
-   - `Use agent-plain-writing-common to shorten this text: ...` (fallback for notices or unclear requests)
-   - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
-   - `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
+### Run your first example
 
-3. Run the style checker on your draft (Python 3.15+, standard library only):
+Verify the checker and inspect the active rules for a language and document type:
+
+```bash
+python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang en --type user-guide
+```
+
+Expected output (truncated):
+
+```text
+rules lang=en type=user-guide unit=word
+limits: sentence=12 words (hard_max=18), paragraph=3 sentences (hard_max=5), terms_max=3, steps_max=7
+banned (44):
+- in order to -> to
+- delve -> look at
+...
+warn (4):
+- not only -> two sentences
+- not just -> two sentences
+- furthermore -> (delete), or use a heading
+- moreover -> (delete), or use a heading
+```
+
+Now run a skill directly in your AI tool:
+
+```text
+Use agent-plain-writing-common to shorten this text: ...
+```
+
+## Usage
+
+### Prompt a skill directly
+
+Pick the skill that matches your document type, or use `agent-plain-writing-common` when the request is unclear:
+
+- `Use agent-plain-writing-common to shorten this text: ...` (fallback for notices or unclear requests)
+- `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
+- `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
+
+### Run the style checker
 
 ```bash
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
@@ -36,11 +101,19 @@ python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --l
 python3 skills/agent-plain-writing-api-design/scripts/check_style.py --scaffold --lang vi --type api-design
 ```
 
-Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage, config, or checker error. On exit `2`, fix the command or the config, not the text. Banned-phrase violations print inline `-> use:` replacement hints from `banned-guide.md`.
+Exit codes for `check_style.py`:
+
+| Code | Meaning                                                               |
+| ---- | --------------------------------------------------------------------- |
+| `0`  | Clean (no violations)                                                 |
+| `1`  | Style or rule violations found in the draft                           |
+| `2`  | Usage, config, or checker error (fix the command or config, not text) |
+
+Other flags include `--non-tech`, `--config CONFIG`, and `--short-brief`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
 
 ### Optional: staged run
 
-By default, the skills write one draft, check it, and fix it. Ask for a run or a log when you want to keep each stage. `writing_run.py` then saves the brief, outline, draft, review, and final text in `.plain-writing/runs/`, which git ignores:
+By default, each skill writes one draft, checks it, and fixes it. When you want to keep every stage, use `writing_run.py` to save the brief, outline, draft, review, and final text in `.plain-writing/runs/` (ignored by git):
 
 ```bash
 python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py new --slug my-post --lang en --type tech-blog
@@ -48,9 +121,11 @@ python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py stage <run> 
 python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py done <run>
 ```
 
-`review` and `done` return the checker's exit code. `done` closes the run only when `40-final.md` is clean. `stage <run> review --no-run --file draft.md --lang en --type tech-blog` checks the file but writes no file and no log.
+`review` and `done` return the checker's exit code. `done` closes the run only when `40-final.md` is clean. Run `stage <run> review --no-run --file draft.md --lang en --type tech-blog` to check a file without writing logs.
 
-## Units
+### Configuration and Units
+
+Place a `PLAIN-WRITING.md` file in your project root (or a parent folder) to override limits or add project-specific banned phrases. See `shared/templates/PLAIN-WRITING.example.md` and [docs/04-customize.en.md](docs/04-customize.en.md).
 
 This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lang>/profile.json`:
 
@@ -62,46 +137,86 @@ This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lan
 
 For `tech-blog`, the length ceiling (`length` / `length_short`) is 600–800 / 300–500 words for `vi` and `en`. For `ja`, it is 1500–2000 / 750–1250 字; other types have no length range.
 
-## Status and evidence
-
-The five types sit in two voice families: `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`). `prose`, `poetry`, and `screen-design` are out of scope for now.
-
-Two things to know before you rely on the numbers:
-
-- **Breaking change:** `--type blog` is now `--type tech-blog`, and the default `--type` is `common`.
-- **Two-layer rules and soft-ceiling rhythm checks:** Hard rules block fabrication, slop phrases, and inconsistencies; `sentence` and `paragraph` limits act as soft targets (warning above the soft target or on monotonous cadence, failing only above the `1.5x` hard ceiling). Pattern checks (`dash`, `negative_parallel`, `question_run`) allow controlled use in `tech-blog` and `essay`, while staying strict in `api-design`, `user-guide`, and `common`. The script does not judge voice. It warns only above the upper length limit, never asks for padding, and never fails a run on length alone.
-
-Our numeric limits are starting estimates, not verified standards. Each folder in [evidence/](evidence/README.md) holds raw outputs and scores from simulated cases (see [evals/README.md](evals/README.md)):
-
-- **`evidence/v2/`** (`with_skill` run after v2 eval audit fixes): **18/18 PASS** in `evals/score.py` (`0` violations, `0` warnings, `0` `invented_numbers`, `0` TBD issues). Reuses `evidence/v1/` baselines and records full run metadata in [evidence/v2/with-skill-meta.json](evidence/v2/with-skill-meta.json) (`Gemini Helium (Medium)` / `antigravity`, one isolated subagent per case) and scores in [evidence/v2/results.json](evidence/v2/results.json).
-- Verified fixes over `v1`: Vietnamese `api_sections` (`Tác dụng phụ`, `Vấn đề còn mở`), standardized Response `Required` labels (`N/A` / `該当なし` / `Không áp dụng` without `—`), `essay` samples no longer echo the example thought and include `<!-- report -->` (3/3), `tech-blog` closings avoid forced imperative CTAs, `api-design-en` no longer echoes request JSON for `TBD` responses, `api-design-en`/`ja` flag `date` type as `TBD` with full-width `？` in `ja`, and `api-design-speed-ja` marks `status` as `enum`.
-
-These runs use mechanical checks and targeted audit review on one model/harness and simulated briefs without human review. Treat them as small samples, not proof.
-
-Automated tests check `evals/score.py` stats, document types, default type, `--short-brief`, table cells, and report labels. They also check time/date counts, `PLAIN-WRITING.md` lookup, length warnings, `doc-types/`, Units table, `examples/`, and `shared/` parity.
-
-GitHub Actions runs `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check` on Python 3.15.2. See `AGENTS.md` for manual checks.
-
-## Documentation
+### Full documentation
 
 Documentation is maintained in English under `docs/`:
 
-| #   | Topic       | File                                          |
-| --- | ----------- | --------------------------------------------- |
-| 00  | Overview    | [00-overview.en.md](docs/00-overview.en.md)   |
-| 01  | Install     | [01-install.en.md](docs/01-install.en.md)     |
-| 02  | Usage       | [02-usage.en.md](docs/02-usage.en.md)         |
-| 03  | Checker     | [03-checker.en.md](docs/03-checker.en.md)     |
-| 04  | Customize   | [04-customize.en.md](docs/04-customize.en.md) |
-| 05  | Evals       | [05-evals.en.md](docs/05-evals.en.md)         |
+| #   | Topic       | File                                            |
+| --- | ----------- | ----------------------------------------------- |
+| 00  | Overview    | [00-overview.en.md](docs/00-overview.en.md)     |
+| 01  | Install     | [01-install.en.md](docs/01-install.en.md)       |
+| 02  | Usage       | [02-usage.en.md](docs/02-usage.en.md)           |
+| 03  | Checker     | [03-checker.en.md](docs/03-checker.en.md)       |
+| 04  | Customize   | [04-customize.en.md](docs/04-customize.en.md)   |
+| 05  | Evals       | [05-evals.en.md](docs/05-evals.en.md)           |
 | 06  | Limitations | [06-limitations.en.md](docs/06-limitations.en.md) |
 
-## Contributing and license
+## Project Structure
 
-Read [AGENTS.md](AGENTS.md) before you edit anything so the three language folders in `shared/languages/` stay parallel. Enable the `pre-commit` hook once after cloning so commits cannot leave `skills/` out of sync with `shared/`:
+Edit skill content **only** in `shared/`. The `skills/` folders are generated from `shared/` by `scripts/sync_shared.py`.
+
+```text
+.
+├── shared/                   # Single source of truth for rules, languages, scripts, templates
+│   ├── skill-core.md         # Shared workflow and core rules
+│   ├── families/             # plain.md, creative.md
+│   ├── doc-types/            # tech-blog, essay, api-design, user-guide, common
+│   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md, terms.txt, examples/
+│   ├── references/           # staged-run.md, extend.md
+│   ├── templates/            # PLAIN-WRITING.example.md
+│   └── scripts/              # check_style.py, writing_run.py
+├── scripts/sync_shared.py    # Builds skills/ from shared/ (--check verifies parity)
+├── skills/                   # Generated sub-skills (do not edit by hand)
+├── docs/                     # Full English documentation
+├── evals/                    # Cases, smoke prompts, scorer, judge prompt
+├── evidence/                 # Raw outputs and results.json from simulated runs
+├── tests/                    # Automated unittest suite (standard library only)
+└── AGENTS.md                 # Repository editing rules for contributors and AI agents
+```
+
+## Development
+
+Enable the `pre-commit` hook once after cloning so commits cannot leave `skills/` out of sync with `shared/`:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-Licensed under GNU GPL v3; see [LICENSE](LICENSE).
+After editing files in `shared/`, regenerate `skills/` and run the test suite:
+
+```bash
+python3 scripts/sync_shared.py
+python3 -m unittest discover -s tests
+python3 scripts/sync_shared.py --check
+```
+
+GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.15.2 for pushes and pull requests to `main`.
+
+For the single-source-of-truth owner table, parallel language rules, and manual verification steps, read [AGENTS.md](AGENTS.md).
+
+## Troubleshooting
+
+| Problem                                         | Solution                                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `check_style.py` exits with code `2`            | Fix your CLI flags, language/type name, or `PLAIN-WRITING.md` config—do not edit the draft to silence exit `2`. |
+| `--type blog` is rejected                       | Use `--type tech-blog` instead (the default `--type` is now `common`).                                         |
+| `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
+| Antigravity IDE does not list the five skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
+| Checker warns about `tech-blog` length          | Warnings fire only above the upper ceiling. Trim excess text; the script never asks for padding or fails on length alone. |
+
+## Status, Roadmap & Known Issues
+
+- **Breaking change:** `--type blog` is now `--type tech-blog`, and the default `--type` is `common`.
+- **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`, while staying strict in `api-design`, `user-guide`, and `common`.
+- **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
+- **Simulated evidence:** Each folder in [evidence/](evidence/README.md) holds raw outputs and scores from simulated cases (see [evals/README.md](evals/README.md)). **`evidence/v2/`** (`with_skill` run after v2 eval audit fixes) scored **18/18 PASS** in `evals/score.py` (`0` violations, `0` warnings, `0` `invented_numbers`, `0` TBD issues), with metadata in [evidence/v2/with-skill-meta.json](evidence/v2/with-skill-meta.json) (`Gemini Helium (Medium)` / `antigravity`, one isolated subagent per case) and scores in [evidence/v2/results.json](evidence/v2/results.json). These verified fixes over `v1` include Vietnamese `api_sections` (`Tác dụng phụ`, `Vấn đề còn mở`), standardized Response `Required` labels (`N/A` / `該当なし` / `Không áp dụng` without `—`), `essay` samples with `<!-- report -->` (3/3), `tech-blog` closings without forced imperative CTAs, `api-design-en` not echoing request JSON for `TBD` responses, `api-design-en`/`ja` flagging `date` type as `TBD` (with full-width `？` in `ja`), and `api-design-speed-ja` marking `status` as `enum`. Treat these runs as small samples on one model/harness, not proof.
+- **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
+
+## Contributing & Support
+
+- **Contributing:** Read [AGENTS.md](AGENTS.md) before editing so `shared/languages/vi`, `en`, and `ja` stay parallel and generated files stay in sync.
+- **Issues & questions:** Report bugs, share real failure examples, or propose changes on [GitHub Issues](https://github.com/tranthethang/agent-plain-writing/issues).
+
+## License
+
+Licensed under GNU GPL v3. See [LICENSE](LICENSE).
