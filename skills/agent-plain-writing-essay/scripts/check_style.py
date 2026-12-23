@@ -45,10 +45,13 @@ def load_banned(lang, doc_type):
         if m:
             section = [s.strip() for s in m.group(1).split(",")]
             continue
-        if "all" in section or doc_type in section:
+        if "warn" in section:
+            # `[warn]` warns for every type; `[warn,api-design]` only for the named types.
+            types = [s for s in section if s != "warn"]
+            if not types or doc_type in types:
+                warns.append(line.lower())
+        elif "all" in section or doc_type in section:
             out.append(line.lower())
-        elif "warn" in section:
-            warns.append(line.lower())
     return out, warns
 
 
@@ -532,7 +535,12 @@ def load_terms(lang):
     ]
 
 
-def clean(text):
+QUOTED_RE = re.compile(r'"[^"\n]*"|“[^”\n]*”|「[^」\n]*」|『[^』\n]*』')
+BOLD_RE = re.compile(r"\*\*(?=\S)[^\n]*?(?<=\S)\*\*")
+
+
+def clean(text, mask_for=None):
+    """Strip markup. With `mask_for` (a doc type), also hide text that phrase matching must skip."""
     text = unicodedata.normalize("NFC", text).replace("’", "'")
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
     text = re.sub(r"```.*?```", "", text, flags=re.S)
@@ -540,6 +548,11 @@ def clean(text):
     text = re.sub(r"https?://\S+?(?=[.,!?;:)\]]*(?:\s|$))", "URL", text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"<[^>]+>", "", text)
+    if mask_for:
+        # A user guide must bold exact screen labels. Elsewhere bold often carries slop, so it stays.
+        if mask_for == "user-guide":
+            text = BOLD_RE.sub(" X ", text)
+        text = QUOTED_RE.sub(" X ", text)
     # Turn `*` bullets into `-` before the emphasis marks go. A `* * *` rule stays as it is.
     text = re.sub(r"(?m)^([ \t]*)\*[ \t]+(?!\*[ \t]+\*)", r"\1- ", text)
     text = re.sub(r"\*{1,3}", "", text)
@@ -1276,6 +1289,7 @@ def main():
         issues.append("Empty document: no countable units found")
 
     lower = normalize_for_match(text, lang)
+    phrase_text = normalize_for_match(clean(raw, mask_for=doc_type), lang)
     banned_phrases, warn_phrases = load_banned(lang, doc_type)
     hints = load_banned_hints(lang)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
@@ -1283,7 +1297,7 @@ def main():
         norm_phrase = normalize_for_match(phrase, lang)
         if not norm_phrase:
             continue
-        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), phrase_text))
         if c:
             hint = lookup_hint(phrase, hints, lang)
             suffix = f" -> use: {hint}" if hint else ""
@@ -1293,7 +1307,7 @@ def main():
         norm_phrase = normalize_for_match(phrase, lang)
         if not norm_phrase:
             continue
-        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), phrase_text))
         if c:
             hint = lookup_hint(phrase, hints, lang)
             suffix = f" -> use: {hint}" if hint else ""

@@ -24,7 +24,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | thông qua việc | bằng cách, bằng | |
 | như chúng ta đã biết | (bỏ) | |
 | bên cạnh đó, ngoài ra *(warn)* | (bỏ) hoặc dùng tiêu đề mục | Tránh mở đầu câu liên tục |
-| hạng mục | việc, mục | |
+| hạng mục *(warn)* | việc, mục | |
 | brief không, brief chưa, trong brief, theo brief | nói thẳng sự việc; trong spec thì ghi `TBD-n` kèm câu hỏi; nếu không thì bỏ ý đó. Người đọc chưa từng thấy brief | "Chưa nêu trong brief." ở mục Tác dụng phụ → `Không có` |
 | then chốt, vượt trội, đột phá, đáng kinh ngạc | số liệu hoặc chi tiết cụ thể từ nguồn, hoặc bỏ | |
 | minh chứng cho, không thể phủ nhận | nói thẳng sự việc | |
@@ -40,7 +40,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 
 | Từ | Thay bằng |
 |---|---|
-| phù hợp, thích hợp | điều kiện cụ thể |
+| phù hợp *(warn)*, thích hợp | điều kiện cụ thể |
 | nếu cần | điều kiện cụ thể, hoặc `TBD-n` |
 | v.v., và các thứ | liệt kê đủ, hoặc trỏ tới phụ lục |
 | nhanh chóng, dễ dàng | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, ghi `TBD-n` trong spec, hoặc bỏ từ |
@@ -76,6 +76,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 
 ## Quy tắc chung
 
+- Script không khớp cụm nằm trong ngoặc kép trên cùng một dòng. Với `user-guide`, script bỏ qua cả chữ in đậm, ví dụ tên nút.
 - Cụm bị cấm vẫn dùng được khi **trích nguyên văn** hoặc khi nó là tên riêng.
 - Cấm cụm không có nghĩa là cấm ý. Ý "hệ thống nhanh" vẫn cần. Chỉ kèm con số khi nguồn có số. Nếu không, tả chi tiết nhìn thấy được, ghi `TBD-n` trong spec, hoặc bỏ từ.
 - Thấy mình lặp một cụm từ ba lần trong bài, thay hai lần.

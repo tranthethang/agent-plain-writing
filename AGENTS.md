@@ -143,6 +143,7 @@ They cover:
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
 - API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
+- Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
 
 Run them from the project root:
 
