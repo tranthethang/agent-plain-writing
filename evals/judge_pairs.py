@@ -20,6 +20,7 @@ from pathlib import Path
 
 EVALS_DIR = Path(__file__).resolve().parent
 TEMPLATE = EVALS_DIR / "judge-prompt.md"
+THRESHOLDS = EVALS_DIR / "thresholds.json"
 
 sys.path.insert(0, str(EVALS_DIR))
 import run_arms  # noqa: E402
@@ -174,6 +175,44 @@ def group_of(case_name, case_type):
     return "common-rewrite" if case_name.startswith("common-rewrite-") else case_type
 
 
+def load_thresholds():
+    return json.loads(THRESHOLDS.read_text(encoding="utf-8"))
+
+
+def verdict(row, baseline, candidate, rules):
+    """Apply the committed thresholds to one skill's counts, in their stated order."""
+    wins, losses, ties = row["wins"], row["losses"], row["ties"]
+    if not wins + losses + ties:
+        return None
+    if ties > rules["max_tie_share"] * (wins + losses + ties):
+        return "revise"
+    more_errors = row["claim_errors"][candidate] > row["claim_errors"][baseline]
+    if losses > wins or (more_errors and wins <= losses):
+        return "reconsider"
+    part, whole = rules["keep_min_win_share"]
+    if wins > losses and wins * whole >= part * (wins + losses) and not more_errors:
+        return "keep"
+    return "revise"
+
+
+def by_skill(groups, baseline, candidate, rules):
+    """Merge the reply rewrite pairs into `common`, then give each skill its result."""
+    skills = {}
+    for group, row in groups.items():
+        name = "common" if group == "common-rewrite" else group
+        total = skills.setdefault(name, {
+            "wins": 0, "losses": 0, "ties": 0, "errors": 0,
+            "claim_errors": {baseline: 0, candidate: 0},
+        })
+        for key in ("wins", "losses", "ties", "errors"):
+            total[key] += row[key]
+        for arm in (baseline, candidate):
+            total["claim_errors"][arm] += row["claim_errors"][arm]
+    for total in skills.values():
+        total["result"] = verdict(total, baseline, candidate, rules)
+    return skills
+
+
 def aggregate(judgments, baseline, candidate, excluded=()):
     """Count results for each skill. `wins` and `losses` are the candidate arm's."""
     groups = {}
@@ -192,7 +231,11 @@ def aggregate(judgments, baseline, candidate, excluded=()):
         for arm in (baseline, candidate):
             for total, field in (("claim_errors", "claims"), ("missing_facts", "missing")):
                 row[total][arm] += sum(len(o[field][arm]) for o in pair["orders"]) / 2
-    return {"baseline": baseline, "candidate": candidate, "groups": groups, "excluded_pairs": list(excluded)}
+    return {
+        "baseline": baseline, "candidate": candidate, "groups": groups,
+        "skills": by_skill(groups, baseline, candidate, load_thresholds()),
+        "excluded_pairs": list(excluded),
+    }
 
 
 def sample_pairs(pairs, size, seed):
@@ -251,10 +294,12 @@ def score_sheet(run_dir, judgments):
         human = "tie" if answer == "tie" else entry[answer.upper()]
         rows.append({"item": number, "pair": entry["pair"], "human": human, "judge": judged})
     agreed = sum(r["human"] == r["judge"] for r in rows)
+    floor = load_thresholds()["min_human_agreement"]
     return {
         "compared": len(rows),
         "agreed": agreed,
         "agreement": round(agreed / len(rows), 3) if rows else None,
+        "judge_reliable": agreed >= floor * len(rows) if rows else None,
         "not_compared": unanswered,
         "items": rows,
     }

@@ -129,6 +129,27 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual((code, judge.call_count), (0, 0))
         self.assertIn("12 call(s)", out)
 
+    def test_thresholds_give_each_skill_a_result(self):
+        rules = jp.load_thresholds()
+        def result(wins, losses, ties, without=0, with_skill=0):
+            row = {"wins": wins, "losses": losses, "ties": ties,
+                   "claim_errors": {"none": without, "skills": with_skill}}
+            return jp.verdict(row, "none", "skills", rules)
+        self.assertEqual(result(6, 3, 0), "keep")  # exactly two thirds
+        self.assertEqual(result(5, 3, 1), "revise")
+        self.assertEqual(result(3, 0, 6), "revise")  # ties are more than half
+        self.assertEqual(result(3, 5, 1), "reconsider")
+        self.assertEqual(result(4, 4, 1, with_skill=1), "reconsider")
+        self.assertEqual(result(8, 1, 0, with_skill=1), "revise")
+        self.assertEqual(result(4, 4, 1), "revise")
+        self.assertIsNone(result(0, 0, 0))
+
+    def test_common_result_includes_the_rewrite_pairs(self):
+        self.run_main(prefers("BETTER"))
+        skills = self.load("summary.json")["skills"]
+        self.assertEqual(sorted(skills), sorted(run_arms.TYPES))
+        self.assertEqual((skills["common"]["wins"], skills["common"]["result"]), (2, "keep"))
+
     def test_human_sheet_is_blind_and_scored_against_the_judge(self):
         run = self.evidence / "r1"
         self.assertEqual(self.run_main(prefers("BETTER"), "--human", "sheet", "--sample", "5")[0], 0)
@@ -150,6 +171,7 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(self.run_main(prefers("BETTER"), "--human", "score")[0], 0)
         score = self.load("human-score.json")
         self.assertEqual((score["compared"], score["agreed"], score["agreement"]), (5, 4, 0.8))
+        self.assertTrue(score["judge_reliable"])
 
 
 if __name__ == "__main__":
