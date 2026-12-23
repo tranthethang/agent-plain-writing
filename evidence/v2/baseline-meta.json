@@ -7,75 +7,75 @@
   "cases": {
     "api-design-en": {
       "status": "skipped",
-      "output": "evidence/v1/api-design-en.without_skill.md"
+      "output": "evidence/v2/api-design-en.without_skill.md"
     },
     "api-design-ja": {
       "status": "written",
-      "output": "evidence/v1/api-design-ja.without_skill.md"
+      "output": "evidence/v2/api-design-ja.without_skill.md"
     },
     "api-design-speed-en": {
       "status": "written",
-      "output": "evidence/v1/api-design-speed-en.without_skill.md"
+      "output": "evidence/v2/api-design-speed-en.without_skill.md"
     },
     "api-design-speed-ja": {
       "status": "written",
-      "output": "evidence/v1/api-design-speed-ja.without_skill.md"
+      "output": "evidence/v2/api-design-speed-ja.without_skill.md"
     },
     "api-design-speed-vi": {
       "status": "written",
-      "output": "evidence/v1/api-design-speed-vi.without_skill.md"
+      "output": "evidence/v2/api-design-speed-vi.without_skill.md"
     },
     "api-design-vi": {
       "status": "written",
-      "output": "evidence/v1/api-design-vi.without_skill.md"
+      "output": "evidence/v2/api-design-vi.without_skill.md"
     },
     "common-en": {
       "status": "written",
-      "output": "evidence/v1/common-en.without_skill.md"
+      "output": "evidence/v2/common-en.without_skill.md"
     },
     "common-ja": {
       "status": "written",
-      "output": "evidence/v1/common-ja.without_skill.md"
+      "output": "evidence/v2/common-ja.without_skill.md"
     },
     "common-vi": {
       "status": "skipped",
-      "output": "evidence/v1/common-vi.without_skill.md"
+      "output": "evidence/v2/common-vi.without_skill.md"
     },
     "essay-en": {
       "status": "written",
-      "output": "evidence/v1/essay-en.without_skill.md"
+      "output": "evidence/v2/essay-en.without_skill.md"
     },
     "essay-ja": {
       "status": "written",
-      "output": "evidence/v1/essay-ja.without_skill.md"
+      "output": "evidence/v2/essay-ja.without_skill.md"
     },
     "essay-vi": {
       "status": "skipped",
-      "output": "evidence/v1/essay-vi.without_skill.md"
+      "output": "evidence/v2/essay-vi.without_skill.md"
     },
     "tech-blog-en": {
       "status": "written",
-      "output": "evidence/v1/tech-blog-en.without_skill.md"
+      "output": "evidence/v2/tech-blog-en.without_skill.md"
     },
     "tech-blog-ja": {
       "status": "skipped",
-      "output": "evidence/v1/tech-blog-ja.without_skill.md"
+      "output": "evidence/v2/tech-blog-ja.without_skill.md"
     },
     "tech-blog-vi": {
       "status": "written",
-      "output": "evidence/v1/tech-blog-vi.without_skill.md"
+      "output": "evidence/v2/tech-blog-vi.without_skill.md"
     },
     "user-guide-en": {
       "status": "written",
-      "output": "evidence/v1/user-guide-en.without_skill.md"
+      "output": "evidence/v2/user-guide-en.without_skill.md"
     },
     "user-guide-ja": {
       "status": "skipped",
-      "output": "evidence/v1/user-guide-ja.without_skill.md"
+      "output": "evidence/v2/user-guide-ja.without_skill.md"
     },
     "user-guide-vi": {
       "status": "written",
-      "output": "evidence/v1/user-guide-vi.without_skill.md"
+      "output": "evidence/v2/user-guide-vi.without_skill.md"
     }
   }
 }
