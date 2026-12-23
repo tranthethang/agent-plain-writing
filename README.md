@@ -4,12 +4,12 @@ AI models often write padded, abstract prose by default. I built six skills so A
 
 For Vietnamese, see [docs/vi/README.md](docs/vi/README.md).
 
-| | |
-|---|---|
-| Bad | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
-| Good | The system saves results it has already computed. Next time, it answers faster. |
+|      |                                                                                          |
+| ---- | ---------------------------------------------------------------------------------------- |
+| Bad  | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
+| Good | The system saves results it has already computed. Next time, it answers faster.          |
 
-![agent-plain-writing banner](assets/screenshot.png)
+![agent-plain-writing banner](assets/screenshot.jpg)
 
 ## Quick start
 
@@ -53,11 +53,11 @@ python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py done <run>
 
 This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lang>/profile.json`:
 
-| Language | Unit | `tech-blog` | `essay` | `api-design` | `user-guide` | `common` |
-|---|---|---|---|---|---|---|
-| `vi` | syllables (*tiếng*) | 28 / 3 | 40 / 6 | 25 / 3 | 16 / 3 | 28 / 3 |
-| `en` | words | 20 / 3 | 30 / 6 | 18 / 3 | 12 / 3 | 20 / 3 |
-| `ja` | characters (字) | 60 / 3 | 80 / 6 | 55 / 3 | 40 / 3 | 60 / 3 |
+| Language | Unit                | `tech-blog` | `essay` | `api-design` | `user-guide` | `common` |
+| -------- | ------------------- | ----------- | ------- | ------------ | ------------ | -------- |
+| `vi`     | syllables (_tiếng_) | 28 / 3      | 40 / 6  | 25 / 3       | 16 / 3       | 28 / 3   |
+| `en`     | words               | 20 / 3      | 30 / 6  | 18 / 3       | 12 / 3       | 20 / 3   |
+| `ja`     | characters (字)     | 60 / 3      | 80 / 6  | 55 / 3       | 40 / 3       | 60 / 3   |
 
 For `tech-blog`, the length ceiling (`length` / `length_short`) is 600–800 / 300–500 words for `vi` and `en`. For `ja`, it is 1500–2000 / 750–1250 字; other types have no length range.
 
@@ -82,15 +82,15 @@ GitHub Actions runs `python3 -m unittest discover -s tests` and `python3 scripts
 
 Each topic has one file per language under `docs/<lang>/`:
 
-| # | Topic | English | Tiếng Việt | 日本語 |
-|---|---|---|---|---|
-| 00 | Overview | [en](docs/en/00-overview.en.md) | [vi](docs/vi/00-overview.vi.md) | [ja](docs/ja/00-overview.ja.md) |
-| 01 | Install | [en](docs/en/01-install.en.md) | [vi](docs/vi/01-install.vi.md) | [ja](docs/ja/01-install.ja.md) |
-| 02 | Usage | [en](docs/en/02-usage.en.md) | [vi](docs/vi/02-usage.vi.md) | [ja](docs/ja/02-usage.ja.md) |
-| 03 | Checker | [en](docs/en/03-checker.en.md) | [vi](docs/vi/03-checker.vi.md) | [ja](docs/ja/03-checker.ja.md) |
-| 04 | Customize | [en](docs/en/04-customize.en.md) | [vi](docs/vi/04-customize.vi.md) | [ja](docs/ja/04-customize.ja.md) |
-| 05 | Evals | [en](docs/en/05-evals.en.md) | [vi](docs/vi/05-evals.vi.md) | [ja](docs/ja/05-evals.ja.md) |
-| 06 | Limitations | [en](docs/en/06-limitations.en.md) | [vi](docs/vi/06-limitations.vi.md) | [ja](docs/ja/06-limitations.ja.md) |
+| #   | Topic       | English                            | Tiếng Việt                         | 日本語                             |
+| --- | ----------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| 00  | Overview    | [en](docs/en/00-overview.en.md)    | [vi](docs/vi/00-overview.vi.md)    | [ja](docs/ja/00-overview.ja.md)    |
+| 01  | Install     | [en](docs/en/01-install.en.md)     | [vi](docs/vi/01-install.vi.md)     | [ja](docs/ja/01-install.ja.md)     |
+| 02  | Usage       | [en](docs/en/02-usage.en.md)       | [vi](docs/vi/02-usage.vi.md)       | [ja](docs/ja/02-usage.ja.md)       |
+| 03  | Checker     | [en](docs/en/03-checker.en.md)     | [vi](docs/vi/03-checker.vi.md)     | [ja](docs/ja/03-checker.ja.md)     |
+| 04  | Customize   | [en](docs/en/04-customize.en.md)   | [vi](docs/vi/04-customize.vi.md)   | [ja](docs/ja/04-customize.ja.md)   |
+| 05  | Evals       | [en](docs/en/05-evals.en.md)       | [vi](docs/vi/05-evals.vi.md)       | [ja](docs/ja/05-evals.ja.md)       |
+| 06  | Limitations | [en](docs/en/06-limitations.en.md) | [vi](docs/vi/06-limitations.vi.md) | [ja](docs/ja/06-limitations.ja.md) |
 
 ## Contributing and license
 
