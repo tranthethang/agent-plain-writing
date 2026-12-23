@@ -46,8 +46,9 @@ Use in the field table of an API. The labels follow the document language.
 
 | Level | Label |
 |---|---|
-| Required | 必須 |
+| Required (or Response field always returned) | 必須 |
 | Not required | 任意 |
+| Unknown-schema Response placeholder row (`TBD-n`) | 該当なし |
 | Depends on a rule | 条件付き（<条件>） |
 
 Direction labels (the Direction column): `リクエスト`, `レスポンス`.
@@ -81,4 +82,4 @@ Empty-cell label (and empty Side effects section): `なし`.
 - Chains of の ("AのBのCのD"): split the sentence.
 - Dropped subject in design documents: name the actor ("システムは...", "クライアントは...").
 - Vague demonstratives opening a paragraph: 「これにより処理が速くなる。」 → 「キャッシュにより応答が1秒未満になる。」
-- Punctuation: use 、 and 。 in Japanese text. Use half-width digits. Keep one rule for spaces between Latin letters and Japanese, and follow the team rule.
+- Punctuation: use 、 and 。 in Japanese text, and use full-width `？` instead of half-width `?`. Use half-width digits. Keep one rule for spaces between Latin letters and Japanese, and follow the team rule.

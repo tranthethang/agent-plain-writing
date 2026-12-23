@@ -768,13 +768,31 @@ def extract_numbers(text):
     """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
     cleaned = clean(text)
     lines = []
+    prev_blank = True
+    in_indented = False
     for line in cleaned.splitlines():
+        is_indented = bool(re.match(r"^(?: {4}|\t)", line))
+        if is_indented and (prev_blank or in_indented):
+            in_indented = True
+            prev_blank = False
+            continue
+        in_indented = False
         s = line.strip()
+        prev_blank = not s
+        if not s:
+            lines.append(s)
+            continue
         s = re.sub(r"^#+\s*\d+(?:\.\d+)*\.?\s*", "", s)
         s = re.sub(r"^\d+[.)．）]\s+", "", s)
         lines.append(s)
     joined = "\n".join(lines)
     joined = re.sub(r"`?TBD-\d+`?", "", joined)
+    # Exclude hyphenated alphanumeric identifiers (e.g. db-stage-02) without affecting dates or ranges.
+    joined = re.sub(
+        r"\b(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+\b",
+        "",
+        joined,
+    )
     return set(
         re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
     )

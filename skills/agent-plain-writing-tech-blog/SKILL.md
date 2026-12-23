@@ -164,7 +164,7 @@ Use for sharing posts, field notes and technical write-ups for peers.
 1. **Title**: states the takeaway or what you did. Not "Everything about X". Keep both the action and the cause accurate to the facts, and do not claim you removed something you only changed or shortened.
 2. **Opening**: start directly in one concrete event or conclusion.
 3. **Body**: 3 to 5 sections, each with a short heading. Use *claim → example or story → lesson* when a section has its own example, not as a template that forces repeating the opening's incident or numbers. Move forward from the opening: state each fact or number once, explain each mechanism once, and keep a section to one short paragraph if it only has one point.
-4. **Closing**: end with one concrete action or takeaway for the reader. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
+4. **Closing**: end on one concrete result, takeaway, or practical observation from the brief. Add an imperative reader CTA only when the brief asks for one. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
 
 ## Review lens
 
@@ -173,7 +173,7 @@ When reviewing a `tech-blog` draft before you finish, check:
 - **Consistent person:** Stay in the same person from the first line to the last.
 - **Clear cause-change-result links:** Keep the link between cause, change, and result after every cut, and admit a limit or mistake if the brief has one.
 - **Natural rhythm and section focus:** Vary sentence length, keep one main point and at most one example per section, and never repeat opening numbers or facts.
-- **Action closing:** End with one concrete action or takeaway, not a summary or recap.
+- **Concrete closing:** End on one concrete result, takeaway, or practical observation from the brief (add an imperative reader CTA only when the brief asks for one), not a summary or recap.
 - **Checker clean:** `python3 <skill-dir>/scripts/check_style.py post.md --lang <lang> --type tech-blog` exits `0`.
 
 ## Brief the AI needs
