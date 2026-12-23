@@ -55,6 +55,13 @@ def load_banned(lang, doc_type):
     return out, warns
 
 
+def load_shipped(lang, doc_type, proj):
+    """Shipped banned and warning phrases, minus whole entries in the project's `allow` list."""
+    allowed = {normalize_for_match(str(a), lang) for a in proj.get("allow") or []}
+    return tuple([p for p in phrases if normalize_for_match(p, lang) not in allowed]
+                 for phrases in load_banned(lang, doc_type))
+
+
 def load_report_labels(lang):
     """Labels in the [report] section of banned.txt."""
     section, out = ["all"], []
@@ -676,7 +683,7 @@ def find_project_config(start):
     return None
 
 
-CONFIG_KEYS = ("default_lang", "default_type", "terms", "banned", "limits")
+CONFIG_KEYS = ("default_lang", "default_type", "terms", "banned", "allow", "limits")
 LIMIT_KEYS = ("sentence", "paragraph", "terms", "steps")
 
 
@@ -689,7 +696,7 @@ def invalid_config_field(data):
     for key in data:
         if key not in CONFIG_KEYS:
             return f"{key} is not a known field. Use: {', '.join(CONFIG_KEYS)}"
-    for key in ("banned", "terms"):
+    for key in ("banned", "allow", "terms"):
         if data.get(key) is not None and not isinstance(data[key], list):
             return f"{key} must be a list"
     limits = data.get("limits")
@@ -938,7 +945,7 @@ def format_rules(lang, doc_type, prof, cfg, proj=None):
         lines.append(f"controlled_patterns: {pats} (max_per_doc={controlled.get('max_per_doc', 2)})")
 
     proj = proj or {}
-    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    banned_phrases, warn_phrases = load_shipped(lang, doc_type, proj)
     seen_banned = {p.lower() for p in banned_phrases}
     for p in (str(x).strip().lower() for x in (proj.get("banned") or []) if str(x).strip()):
         if p not in seen_banned:
@@ -1290,7 +1297,7 @@ def main():
 
     lower = normalize_for_match(text, lang)
     phrase_text = normalize_for_match(clean(raw, mask_for=doc_type), lang)
-    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    banned_phrases, warn_phrases = load_shipped(lang, doc_type, proj)
     hints = load_banned_hints(lang)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
     for phrase in dict.fromkeys(banned_phrases + extra_banned):

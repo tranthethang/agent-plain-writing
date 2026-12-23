@@ -79,6 +79,38 @@ class WarnScopeTests(unittest.TestCase):
                 self.assertNotIn(f"- {phrase} ->", banned, lang)
                 self.assertNotIn(f"- {phrase}\n", banned, lang)
 
+TEMPLATE = ROOT / "shared" / "templates" / "PLAIN-WRITING.example.md"
+
+
+class AllowTests(unittest.TestCase):
+    CONFIG = '{"allow": ["robust"]}'
+
+    def test_allowed_phrase_passes_and_others_still_fail(self):
+        self.assertEqual(run_checker("The tool is robust.", "en", config=self.CONFIG).returncode, 0)
+        r = run_checker("The tool is seamless.", "en", config=self.CONFIG)
+        self.assertEqual(r.returncode, 1, r.stdout)
+
+    def test_allowed_warning_phrase_is_silent(self):
+        r = run_checker("It moreover works.", "en", config='{"allow": ["Moreover"]}')
+        self.assertNotIn("Ambiguous phrase", r.stdout)
+
+    def test_rules_omit_allowed_phrases(self):
+        out = run_checker("x", "en", "common", "--rules", config='{"allow": ["robust", "moreover"]}').stdout
+        self.assertNotIn("- robust", out)
+        self.assertNotIn("- moreover", out)
+        self.assertIn("- seamless", out)
+
+    def test_project_banned_beats_allow(self):
+        config = '{"allow": ["robust"], "banned": ["robust"]}'
+        self.assertEqual(run_checker("The tool is robust.", "en", config=config).returncode, 1)
+
+    def test_template_config_loads(self):
+        r = subprocess.run(
+            [sys.executable, str(CHECKER), "--rules", "--config", str(TEMPLATE)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

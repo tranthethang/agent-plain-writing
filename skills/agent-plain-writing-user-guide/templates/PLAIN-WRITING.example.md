@@ -15,6 +15,8 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
 
 ## Checker settings
 
+`allow` exempts a shipped phrase, matched as a whole entry. A phrase in your own `banned` list stays banned.
+
 ```plain-writing
 {
   "default_lang": "en",
@@ -26,6 +28,9 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
   "banned": [
     "synergy",
     "best-in-class"
+  ],
+  "allow": [
+    "robust"
   ],
   "limits": {
     "api-design": {
