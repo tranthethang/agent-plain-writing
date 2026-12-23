@@ -602,6 +602,55 @@ def rhythm_variance_warning(sent_lengths, prof):
     return None
 
 
+def extract_numbers(text):
+    """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
+    cleaned = clean(text)
+    lines = []
+    for line in cleaned.splitlines():
+        s = line.strip()
+        s = re.sub(r"^#+\s*\d+(?:\.\d+)*\.?\s*", "", s)
+        s = re.sub(r"^\d+[.)．）]\s+", "", s)
+        lines.append(s)
+    joined = "\n".join(lines)
+    joined = re.sub(r"`?TBD-\d+`?", "", joined)
+    return set(
+        re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
+    )
+
+
+def list_counts(text):
+    """Return item counts of lists in text.
+
+    A list is a line with two or more backticked tokens separated by commas,
+    or a group of consecutive markdown bullet lines.
+    """
+    counts = set()
+    group = 0
+    for line in text.splitlines():
+        if re.match(r"\s*[-*+]\s+\S", line):
+            group += 1
+        else:
+            if group >= 2:
+                counts.add(group)
+            group = 0
+        tokens = re.findall(r"`[^`]+`", line)
+        if len(tokens) >= 2 and re.search(r"`\s*[,、，]\s*(?:and\s+|or\s+)?`", line):
+            counts.add(len(tokens))
+    if group >= 2:
+        counts.add(group)
+    return {str(n) for n in counts}
+
+
+def source_grounding_issues(raw, source_text):
+    """Flag numeric tokens present in raw that do not appear in source_text."""
+    source_nums = extract_numbers(source_text) | list_counts(source_text)
+    draft_nums = extract_numbers(raw)
+    unsourced = sorted(draft_nums - source_nums, key=lambda x: (float(x), x))
+    if not unsourced:
+        return []
+    return [f'Unsourced numbers not in --source: {", ".join(unsourced)}']
+
+
 def main():
     langs = available_langs()
     ap = argparse.ArgumentParser(description="Plain-writing checker")
@@ -615,6 +664,8 @@ def main():
                     help="path to PLAIN-WRITING.md (default: search the current folder, then its parents)")
     ap.add_argument("--short-brief", action="store_true",
                     help="use length_short when the type has it")
+    ap.add_argument("--source", default=None,
+                    help="path to source brief for number grounding check")
     args = ap.parse_args()
 
     proj, err = load_project_config(args.config)
@@ -657,6 +708,13 @@ def main():
     if not Path(args.file).is_file():
         print(f"File not found: {args.file}", file=sys.stderr)
         return 2
+    source_text = None
+    if args.source is not None:
+        source_path = Path(args.source)
+        if not source_path.is_file():
+            print(f"Source file not found: {args.source}", file=sys.stderr)
+            return 2
+        source_text = unicodedata.normalize("NFC", source_path.read_text(encoding="utf-8"))
     raw = unicodedata.normalize("NFC", Path(args.file).read_text(encoding="utf-8"))
     text = clean(raw)
     blocks = split_blocks(text, doc_type)
@@ -668,6 +726,8 @@ def main():
     sent_lengths = []
     issues += report_issues(text, load_report_labels(lang))
     issues += hard_break_issues(raw)
+    if source_text is not None:
+        issues += source_grounding_issues(raw, source_text)
     pat_issues, pat_warnings = pattern_issues(raw, prof, doc_type)
     issues += pat_issues
     warnings += pat_warnings
