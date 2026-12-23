@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-api-design
-description: "Write, rewrite or shorten the design spec of one API endpoint for developers and QA, in plain concrete Vietnamese (vi), English (en) or Japanese (ja). Use for a REST endpoint spec, endpoint docs, request and response fields, an error table, or when an existing endpoint spec is vague. Do not use to choose an API architecture, compare REST with GraphQL, set API standards, implement an endpoint or generate an OpenAPI file. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn tài liệu thiết kế API, đặc tả API, mô tả endpoint. API設計書・エンドポイント仕様書の作成・書き直し・簡潔化。"
+description: "Write, rewrite, shorten or deslopify the design spec of one API endpoint for developers and QA in plain, concrete Vietnamese (vi), English (en) or Japanese (ja). Use for a REST or HTTP endpoint spec, API contract, endpoint docs, request and response DTO fields, status codes and error table, or when an existing endpoint spec is vague or wordy. Do not use to choose an API architecture, compare REST with GraphQL, set API standards, implement an endpoint or generate an OpenAPI file. Do not use for pure translation, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn, bỏ giọng AI cho tài liệu thiết kế API, đặc tả API, mô tả endpoint, request/response, bảng lỗi. API設計書・エンドポイント仕様書・リクエスト/レスポンス・エラー定義の作成・書き直し・簡潔化。"
 ---
 
 # API design

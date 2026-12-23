@@ -146,8 +146,9 @@ def resolve_run_dir(target, root=None):
     if not base.is_dir():
         return None
     direct = base / target
-    if direct.is_dir() and (direct / "events.jsonl").is_file():
-        return direct.resolve()
+    resolved_direct = direct.resolve()
+    if resolved_direct.is_relative_to(base.resolve()) and resolved_direct.is_dir() and (resolved_direct / "events.jsonl").is_file():
+        return resolved_direct
     matches = [d for d in sorted(base.iterdir()) if d.is_dir() and target in d.name and (d / "events.jsonl").is_file()]
     if len(matches) == 1:
         return matches[0].resolve()
@@ -384,8 +385,8 @@ def build_parser():
     p_stage.add_argument("--note", default=None, help="Handoff note")
     p_stage.add_argument("--check", action="store_true", help="Run check_style.py")
     p_stage.add_argument("--file", default=None, help="Target file for check_style.py")
-    p_stage.add_argument("--lang", default=None, help="Override language")
-    p_stage.add_argument("--type", dest="doc_type", default=None, help="Override document type")
+    p_stage.add_argument("--lang", default=None, choices=available_langs(), help="Override language")
+    p_stage.add_argument("--type", dest="doc_type", default=None, choices=list(PITCH_TEMPLATES), help="Override document type")
     p_stage.add_argument("--non-tech", action="store_true", help="Pass --non-tech to check_style.py")
     p_stage.add_argument("--short-brief", action="store_true", help="Pass --short-brief to check_style.py")
     p_stage.add_argument("--config", default=None, help="Pass --config to check_style.py")

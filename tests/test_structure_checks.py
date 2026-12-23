@@ -176,6 +176,21 @@ class ApiDesignTests(unittest.TestCase):
         self.assertNotIn("leverage", r_rules.stdout)
         self.assertNotIn("user-friendly", r_rules.stdout)
 
+        expected_err_cols = {
+            "en": "| Condition | HTTP status | Error code |",
+            "vi": "| Điều kiện | Mã HTTP | Mã lỗi |",
+            "ja": "| 条件 | HTTPステータス | エラーコード |",
+        }
+        expected_guide_cols = {
+            "en": "| You see | What to do |",
+            "vi": "| Bạn thấy | Cách xử lý |",
+            "ja": "| 表示内容 | 対処方法 |",
+        }
+        expected_guide_goal = {
+            "en": "Goal:",
+            "vi": "Mục tiêu:",
+            "ja": "目的：",
+        }
         for lang in LANGS:
             r_sc = subprocess.run(
                 [sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", "api-design"],
@@ -184,6 +199,7 @@ class ApiDesignTests(unittest.TestCase):
             self.assertEqual(r_sc.returncode, 0, r_sc.stderr)
             for heading in sections(lang):
                 self.assertIn(f"## {heading}", r_sc.stdout)
+            self.assertIn(expected_err_cols[lang], r_sc.stdout)
             self.assertEqual(run(r_sc.stdout, "api-design", lang).returncode, 0)
 
             r_ug = subprocess.run(
@@ -191,7 +207,23 @@ class ApiDesignTests(unittest.TestCase):
                 capture_output=True, text=True,
             )
             self.assertEqual(r_ug.returncode, 0, r_ug.stderr)
+            self.assertIn(expected_guide_goal[lang], r_ug.stdout)
+            self.assertIn(expected_guide_cols[lang], r_ug.stdout)
             self.assertEqual(run(r_ug.stdout, "user-guide", lang).returncode, 0)
+
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d) / "PLAIN-WRITING.md"
+            cfg.write_text(
+                '```plain-writing\n{"banned": ["synergy", "leverage"], "terms": ["webhook", "cursor"]}\n```\n',
+                encoding="utf-8",
+            )
+            r_proj = subprocess.run(
+                [sys.executable, str(CHECKER), "--rules", "--lang", "en", "--type", "common", "--config", str(cfg)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(r_proj.returncode, 0, r_proj.stderr)
+            self.assertIn("- synergy", r_proj.stdout)
+            self.assertIn("project_terms: webhook, cursor", r_proj.stdout)
 
     def test_profile_api_rules_schema_parity(self):
         keys = []

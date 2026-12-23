@@ -896,7 +896,7 @@ def lookup_hint(phrase, hints, lang):
     return None
 
 
-def format_rules(lang, doc_type, prof, cfg):
+def format_rules(lang, doc_type, prof, cfg, proj=None):
     """Format a compact rules summary for one (lang, doc_type) pair."""
     rhythm = prof.get("rhythm") or {}
     mult = rhythm.get("hard_ceiling_multiplier", 1.5)
@@ -924,7 +924,13 @@ def format_rules(lang, doc_type, prof, cfg):
         pats = ", ".join(controlled.get("patterns") or [])
         lines.append(f"controlled_patterns: {pats} (max_per_doc={controlled.get('max_per_doc', 2)})")
 
+    proj = proj or {}
     banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    seen_banned = {p.lower() for p in banned_phrases}
+    for p in (str(x).strip().lower() for x in (proj.get("banned") or []) if str(x).strip()):
+        if p not in seen_banned:
+            banned_phrases.append(p)
+            seen_banned.add(p)
     hints = load_banned_hints(lang)
     lines.append(f"banned ({len(banned_phrases)}):")
     for p in banned_phrases:
@@ -935,6 +941,11 @@ def format_rules(lang, doc_type, prof, cfg):
         for p in warn_phrases:
             h = lookup_hint(p, hints, lang)
             lines.append(f"- {p} -> {h}" if h else f"- {p}")
+    extra_terms = list(dict.fromkeys(
+        str(t).strip().lower() for t in (proj.get("terms") or []) if str(t).strip()
+    ))
+    if extra_terms:
+        lines.append("project_terms: " + ", ".join(extra_terms))
     return "\n".join(lines)
 
 
@@ -942,32 +953,35 @@ _SCAFFOLD_TEXT = {
     "en": {
         "api_id_cols": ("Field", "Value"),
         "api_dto_cols": ("Field", "Direction", "Type", "Required", "Constraint"),
-        "api_err_cols": ("Condition", "Code", "Message"),
+        "api_err_cols": ("Condition", "HTTP status", "Error code"),
         "api_tbd": "TBD-1",
         "guide_title": "Procedure title",
+        "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
         "guide_trouble": "Troubleshooting",
-        "guide_cols": ("Symptom", "Cause", "Action"),
+        "guide_cols": ("You see", "What to do"),
     },
     "vi": {
         "api_id_cols": ("Trường", "Giá trị"),
         "api_dto_cols": ("Trường", "Hướng", "Kiểu", "Bắt buộc", "Ràng buộc"),
-        "api_err_cols": ("Điều kiện", "Mã", "Thông báo"),
+        "api_err_cols": ("Điều kiện", "Mã HTTP", "Mã lỗi"),
         "api_tbd": "TBD-1",
         "guide_title": "Tiêu đề thao tác",
+        "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
         "guide_trouble": "Xử lý lỗi thường gặp",
-        "guide_cols": ("Hiện tượng", "Nguyên nhân", "Cách xử lý"),
+        "guide_cols": ("Bạn thấy", "Cách xử lý"),
     },
     "ja": {
         "api_id_cols": ("項目", "値"),
         "api_dto_cols": ("項目", "方向", "型", "必須", "制約"),
-        "api_err_cols": ("条件", "コード", "メッセージ"),
+        "api_err_cols": ("条件", "HTTPステータス", "エラーコード"),
         "api_tbd": "TBD-1",
         "guide_title": "手順タイトル",
+        "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
         "guide_trouble": "トラブルシューティング",
-        "guide_cols": ("現象", "原因", "対処"),
+        "guide_cols": ("表示内容", "対処方法"),
     },
 }
 
@@ -1026,8 +1040,11 @@ def format_scaffold(lang, doc_type, prof):
     if doc_type == "user-guide":
         g_c = " | ".join(s["guide_cols"])
         g_sep = " | ".join("---" for _ in s["guide_cols"])
+        g_row = " | ".join("..." for _ in s["guide_cols"])
         return "\n".join([
             f"## {s['guide_title']}",
+            "",
+            s["guide_goal"],
             "",
             f"1. {s['guide_step']}",
             f"2. {s['guide_step']}",
@@ -1036,7 +1053,7 @@ def format_scaffold(lang, doc_type, prof):
             "",
             f"| {g_c} |",
             f"| {g_sep} |",
-            f"| ... | ... | ... |",
+            f"| {g_row} |",
         ])
     return None
 
@@ -1178,7 +1195,7 @@ def main():
     boundary = prof["boundary"]
 
     if args.rules:
-        print(format_rules(lang, doc_type, prof, cfg))
+        print(format_rules(lang, doc_type, prof, cfg, proj))
         return 0
     if args.scaffold:
         out = format_scaffold(lang, doc_type, prof)

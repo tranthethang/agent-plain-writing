@@ -1,4 +1,5 @@
 """Tests for the generated sub-skills: parity with shared/ and frontmatter (standard library only)."""
+import importlib.util
 import re
 import subprocess
 import sys
@@ -8,6 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 LANGS = ["vi", "en", "ja"]
+
+
+def load_sync_shared():
+    spec = importlib.util.spec_from_file_location("sync_shared", ROOT / "scripts" / "sync_shared.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def skill_dirs():
@@ -72,6 +80,23 @@ class SharedSyncTests(unittest.TestCase):
         for d in skill_dirs():
             self.assertTrue((d / "scripts" / "check_style.py").is_file(), d.name)
             self.assertTrue((d / "scripts" / "writing_run.py").is_file(), d.name)
+
+    def test_scaffold_example_only_for_supported_types(self):
+        sync = load_sync_shared()
+        for doc_type in ("api-design", "user-guide"):
+            text = sync.build_skill_md(doc_type)
+            self.assertIn(
+                f"check_style.py --scaffold --lang en --type {doc_type}",
+                text,
+                doc_type,
+            )
+        for doc_type in ("common", "essay", "tech-blog"):
+            text = sync.build_skill_md(doc_type)
+            self.assertNotIn(
+                "check_style.py --scaffold --lang en --type",
+                text,
+                doc_type,
+            )
 
 
 if __name__ == "__main__":

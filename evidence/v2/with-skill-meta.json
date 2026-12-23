@@ -1,0 +1,139 @@
+{
+  "model": "Gemini Helium (Medium)",
+  "temperature": null,
+  "harness": "antigravity",
+  "execution_mode": "isolated-subagent-per-case",
+  "timestamp": "2026-12-23T07:05:52+00:00",
+  "git_commit": "ede097e8b6d7e410376b5a09a2ed01645c7107af",
+  "skill_install_cmd": "npx skills add tranthethang/agent-plain-writing -g",
+  "reused_baseline_from": "evidence/v1",
+  "scope": "all",
+  "cases": {
+    "api-design-en": {
+      "status": "written",
+      "output": "evidence/v2/api-design-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "12c5f868-e5ab-4623-be16-7339a7d5ede2"
+    },
+    "api-design-ja": {
+      "status": "written",
+      "output": "evidence/v2/api-design-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "d2817667-f37c-48ea-a57c-3208a55e4879"
+    },
+    "api-design-speed-en": {
+      "status": "written",
+      "output": "evidence/v2/api-design-speed-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "5d3bfdf1-bbeb-4fde-b8bc-e4a44b9b74d9"
+    },
+    "api-design-speed-ja": {
+      "status": "written",
+      "output": "evidence/v2/api-design-speed-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "89965428-5687-4ba7-b22e-da03ee85cdf9"
+    },
+    "api-design-speed-vi": {
+      "status": "written",
+      "output": "evidence/v2/api-design-speed-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "bc09d662-1842-44be-868e-b2dc3d770dc6"
+    },
+    "api-design-vi": {
+      "status": "written",
+      "output": "evidence/v2/api-design-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-api-design",
+      "check_exit": 0,
+      "conversation_id": "f427d258-13e9-4e07-9ba0-c81b32e3ab91"
+    },
+    "common-en": {
+      "status": "written",
+      "output": "evidence/v2/common-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-common",
+      "check_exit": 0,
+      "conversation_id": "3c888c76-aff6-4a83-a30d-abf48f42c96c"
+    },
+    "common-ja": {
+      "status": "written",
+      "output": "evidence/v2/common-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-common",
+      "check_exit": 0,
+      "conversation_id": "7fb95a1f-a88f-4512-a10c-e83efa675cde"
+    },
+    "common-vi": {
+      "status": "written",
+      "output": "evidence/v2/common-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-common",
+      "check_exit": 0,
+      "conversation_id": "ec6ee151-2c0f-44ee-82fd-29f1ab262a6c"
+    },
+    "essay-en": {
+      "status": "written",
+      "output": "evidence/v2/essay-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-essay",
+      "check_exit": 0,
+      "conversation_id": "6d14342f-e258-4f73-aa7b-bf70d98eb738"
+    },
+    "essay-ja": {
+      "status": "written",
+      "output": "evidence/v2/essay-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-essay",
+      "check_exit": 0,
+      "conversation_id": "501dbc43-a8e9-4ade-af2b-8cd4e84d68c8"
+    },
+    "essay-vi": {
+      "status": "written",
+      "output": "evidence/v2/essay-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-essay",
+      "check_exit": 0,
+      "conversation_id": "6e0a85fe-33fe-4578-bdff-a0a7721fbde7"
+    },
+    "tech-blog-en": {
+      "status": "written",
+      "output": "evidence/v2/tech-blog-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-tech-blog",
+      "check_exit": 0,
+      "conversation_id": "277399fa-b223-4d40-8cbf-13abd228639a"
+    },
+    "tech-blog-ja": {
+      "status": "written",
+      "output": "evidence/v2/tech-blog-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-tech-blog",
+      "check_exit": 0,
+      "conversation_id": "90c09d0f-fecf-4bc1-8ca3-41f99c0362f4"
+    },
+    "tech-blog-vi": {
+      "status": "written",
+      "output": "evidence/v2/tech-blog-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-tech-blog",
+      "check_exit": 0,
+      "conversation_id": "3b761220-ad25-489d-9732-710dc18c0bf6"
+    },
+    "user-guide-en": {
+      "status": "written",
+      "output": "evidence/v2/user-guide-en.with_skill.md",
+      "skill_loaded": "agent-plain-writing-user-guide",
+      "check_exit": 0,
+      "conversation_id": "9baa23a0-8f88-471c-bf3c-b30a433f42f0"
+    },
+    "user-guide-ja": {
+      "status": "written",
+      "output": "evidence/v2/user-guide-ja.with_skill.md",
+      "skill_loaded": "agent-plain-writing-user-guide",
+      "check_exit": 0,
+      "conversation_id": "04ba037d-a980-4d0b-b97e-62afc951037d"
+    },
+    "user-guide-vi": {
+      "status": "written",
+      "output": "evidence/v2/user-guide-vi.with_skill.md",
+      "skill_loaded": "agent-plain-writing-user-guide",
+      "check_exit": 0,
+      "conversation_id": "bd3c8bce-9850-4d46-b70b-699ff9d53772"
+    }
+  }
+}
