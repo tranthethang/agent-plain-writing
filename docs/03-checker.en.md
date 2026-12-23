@@ -23,7 +23,7 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 ## What it checks
 
 - Sentence length, paragraph length, banned phrases (with inline `-> use:` replacement hints from `banned-guide.md`), jargon count, text length. A text longer than the upper length limit prints a warning and does not change the exit code. A shorter text is fine; never pad.
-- Number grounding when `--source <brief.md>` is passed. `10,000`, `10.000` and `10000` are equal, and so are `1.5` and `1,5`. Unit conversions, number words, `5万` and other time formats are not matched: write the number in the source form.
+- Number grounding when `--source <brief.md>` is passed. `10,000`, `10.000` and `10000` are equal, and so are `1.5` and `1,5`. Numbers inside code in the source count as sourced. Unit conversions, number words, `5万` and other time formats are not matched: write the number in the source form.
 - Report labels (such as `Result:`) at the start of any line outside code blocks.
 - Line breaks made with trailing spaces.
 - Pattern checks configured in `profile.json`: em and en dashes, middle dots, curly quotes (enabled for `en` only), count openings at paragraph start, negative parallelism, and consecutive question sentences.

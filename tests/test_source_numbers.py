@@ -31,6 +31,12 @@ class NumberFormatTests(unittest.TestCase):
     def test_leading_zero_is_not_a_thousands_group(self):
         self.assertTrue(issues("It takes 125 ms.", "It takes 0.125 s."))
 
+    def test_numbers_in_source_code_count_as_sourced(self):
+        for source in ("Set `limit=50`.", '```json\n{\n    "limit": 50\n}\n```', "Config:\n\n    limit = 50"):
+            with self.subTest(source=source):
+                self.assertEqual(issues("It keeps 50 rows.", source), [])
+                self.assertTrue(issues("It keeps 60 rows.", source))
+
 
 if __name__ == "__main__":
     unittest.main()

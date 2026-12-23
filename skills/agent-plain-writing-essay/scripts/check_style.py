@@ -866,7 +866,10 @@ def list_counts(text):
 
 def source_grounding_issues(raw, source_text):
     """Flag numeric tokens present in raw that do not appear in source_text."""
-    source_nums = extract_numbers(source_text) | list_counts(source_text)
+    # `clean()` drops code. A source fact may sit in code (`limit=50`, a JSON sample), so read that too.
+    unwrapped = re.sub(r"(?m)^[ \t]*```.*$", "", source_text).replace("`", " ")
+    unwrapped = re.sub(r"(?m)^[ \t]+", "", unwrapped)
+    source_nums = extract_numbers(source_text) | extract_numbers(unwrapped) | list_counts(source_text)
     draft_nums = extract_numbers(raw)
     unsourced = sorted(draft_nums - source_nums, key=lambda x: (float(x), x))
     if not unsourced:

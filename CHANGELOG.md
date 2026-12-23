@@ -32,3 +32,4 @@ First versioned release. Each installed `SKILL.md` shows its version in `metadat
 ### Fixed
 
 - `--source` treats `10,000`, `10.000` and `10000` as the same number, and also `1.5` and `1,5`.
+- `--source` accepts a draft number that the source holds inside code, such as `` `limit=50` `` or a JSON sample.
