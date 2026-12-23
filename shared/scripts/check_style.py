@@ -651,10 +651,212 @@ def source_grounding_issues(raw, source_text):
     return [f'Unsourced numbers not in --source: {", ".join(unsourced)}']
 
 
+def _split_guide_keys(cell):
+    """Split a banned-guide phrase cell into individual lookup keys."""
+    cleaned = re.sub(r"\*\([^)]*\)\*", "", cell)
+    cleaned = re.sub(r"\([^)]*\)", "", cleaned)
+    parts = re.split(r"[,、，]| / ", cleaned)
+    keys = []
+    for part in parts:
+        k = part.strip().strip("「」\"'`").replace("…", " ").replace("...", " ")
+        k = re.sub(r"^[〜～]\s*", "", k)
+        k = re.sub(r"\s+", " ", k).strip()
+        if k:
+            keys.append(k)
+    return keys
+
+
+def load_banned_hints(lang):
+    """Parse languages/<lang>/banned-guide.md tables into {normalized_phrase: replacement}."""
+    path = LANG_DIR / lang / "banned-guide.md"
+    if not path.is_file():
+        return {}
+    hints = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
+        if len(cells) < 2:
+            continue
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        first_low = cells[0].lower()
+        if first_low in ("phrase", "word", "label", "cụm", "từ", "nhãn"):
+            continue
+        replacement = cells[1].strip()
+        if not replacement:
+            continue
+        for key in _split_guide_keys(cells[0]):
+            norm = normalize_for_match(key, lang)
+            if norm and norm not in hints:
+                hints[norm] = replacement
+    return hints
+
+
+def lookup_hint(phrase, hints, lang):
+    """Find the best replacement hint for a banned or ambiguous phrase."""
+    norm = normalize_for_match(phrase, lang)
+    if not norm:
+        return None
+    if norm in hints:
+        return hints[norm]
+    containing = [k for k in hints if norm in k]
+    if containing:
+        best = min(containing, key=len)
+        return hints[best]
+    contained = [k for k in hints if k in norm and len(k) >= 2]
+    if contained:
+        best = max(contained, key=len)
+        return hints[best]
+    return None
+
+
+def format_rules(lang, doc_type, prof, cfg):
+    """Format a compact rules summary for one (lang, doc_type) pair."""
+    rhythm = prof.get("rhythm") or {}
+    mult = rhythm.get("hard_ceiling_multiplier", 1.5)
+    label = prof["unit_label"]
+    lines = [f"rules lang={lang} type={doc_type} unit={prof['unit']}"]
+    parts = []
+    if cfg.get("sentence") is not None:
+        soft = cfg["sentence"]
+        parts.append(f"sentence={soft} {label} (hard_max={math.ceil(soft * mult)})")
+    if cfg.get("paragraph") is not None:
+        soft = cfg["paragraph"]
+        parts.append(f"paragraph={soft} sentences (hard_max={math.ceil(soft * mult)})")
+    if cfg.get("length"):
+        parts.append(f"length={cfg['length'][0]}-{cfg['length'][1]} {prof['length_label']}")
+    if cfg.get("length_short"):
+        parts.append(f"length_short={cfg['length_short'][0]}-{cfg['length_short'][1]} {prof['length_label']}")
+    if cfg.get("terms") is not None:
+        parts.append(f"terms_max={cfg['terms']}")
+    if cfg.get("steps") is not None:
+        parts.append(f"steps_max={cfg['steps']}")
+    lines.append("limits: " + (", ".join(parts) if parts else "none"))
+
+    controlled = prof.get("controlled_patterns") or {}
+    if doc_type in (controlled.get("types") or []):
+        pats = ", ".join(controlled.get("patterns") or [])
+        lines.append(f"controlled_patterns: {pats} (max_per_doc={controlled.get('max_per_doc', 2)})")
+
+    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    hints = load_banned_hints(lang)
+    lines.append(f"banned ({len(banned_phrases)}):")
+    for p in banned_phrases:
+        h = lookup_hint(p, hints, lang)
+        lines.append(f"- {p} -> {h}" if h else f"- {p}")
+    if warn_phrases:
+        lines.append(f"warn ({len(warn_phrases)}):")
+        for p in warn_phrases:
+            h = lookup_hint(p, hints, lang)
+            lines.append(f"- {p} -> {h}" if h else f"- {p}")
+    return "\n".join(lines)
+
+
+_SCAFFOLD_TEXT = {
+    "en": {
+        "api_id_cols": ("Field", "Value"),
+        "api_dto_cols": ("Field", "Direction", "Type", "Required", "Constraint"),
+        "api_err_cols": ("Condition", "Code", "Message"),
+        "api_tbd": "TBD-1",
+        "guide_title": "Procedure title",
+        "guide_step": "Step action.",
+        "guide_trouble": "Troubleshooting",
+        "guide_cols": ("Symptom", "Cause", "Action"),
+    },
+    "vi": {
+        "api_id_cols": ("Trường", "Giá trị"),
+        "api_dto_cols": ("Trường", "Chiều", "Kiểu", "Bắt buộc", "Ràng buộc"),
+        "api_err_cols": ("Điều kiện", "Mã", "Thông báo"),
+        "api_tbd": "TBD-1",
+        "guide_title": "Tiêu đề thao tác",
+        "guide_step": "Hành động bước này.",
+        "guide_trouble": "Xử lý lỗi thường gặp",
+        "guide_cols": ("Hiện tượng", "Nguyên nhân", "Cách xử lý"),
+    },
+    "ja": {
+        "api_id_cols": ("項目", "値"),
+        "api_dto_cols": ("フィールド", "方向", "型", "必須", "制約"),
+        "api_err_cols": ("条件", "コード", "メッセージ"),
+        "api_tbd": "TBD-1",
+        "guide_title": "手順タイトル",
+        "guide_step": "操作内容を記載。",
+        "guide_trouble": "トラブルシューティング",
+        "guide_cols": ("現象", "原因", "対処"),
+    },
+}
+
+
+def format_scaffold(lang, doc_type, prof):
+    """Return a localized Markdown skeleton for api-design or user-guide."""
+    s = _SCAFFOLD_TEXT[lang]
+    if doc_type == "api-design":
+        secs = prof["api_sections"]
+        id_c = " | ".join(s["api_id_cols"])
+        id_sep = " | ".join("---" for _ in s["api_id_cols"])
+        dto_c = " | ".join(s["api_dto_cols"])
+        dto_sep = " | ".join("---" for _ in s["api_dto_cols"])
+        err_c = " | ".join(s["api_err_cols"])
+        err_sep = " | ".join("---" for _ in s["api_err_cols"])
+        tbd = s["api_tbd"]
+        return "\n".join([
+            f"## {secs[0]}",
+            "",
+            f"| {id_c} |",
+            f"| {id_sep} |",
+            f"| name | {tbd} |",
+            "",
+            f"## {secs[1]}",
+            "",
+            f"| {dto_c} |",
+            f"| {dto_sep} |",
+            f"| field_name | in | string | Yes | {tbd} |",
+            "",
+            f"## {secs[2]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[3]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[4]}",
+            "",
+            f"| {err_c} |",
+            f"| {err_sep} |",
+            f"| {tbd} | {tbd} | {tbd} |",
+            "",
+            f"## {secs[5]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[6]}",
+            "",
+            f"- `{tbd}`: ...",
+        ])
+    if doc_type == "user-guide":
+        g_c = " | ".join(s["guide_cols"])
+        g_sep = " | ".join("---" for _ in s["guide_cols"])
+        return "\n".join([
+            f"## {s['guide_title']}",
+            "",
+            f"1. {s['guide_step']}",
+            f"2. {s['guide_step']}",
+            "",
+            f"## {s['guide_trouble']}",
+            "",
+            f"| {g_c} |",
+            f"| {g_sep} |",
+            f"| ... | ... | ... |",
+        ])
+    return None
+
+
 def main():
     langs = available_langs()
     ap = argparse.ArgumentParser(description="Plain-writing checker")
-    ap.add_argument("file")
+    ap.add_argument("file", nargs="?")
     ap.add_argument("--lang", default=None, choices=langs)
     ap.add_argument("--type", dest="doc_type", default=None,
                     help="tech-blog, essay, api-design, user-guide, common")
@@ -666,6 +868,10 @@ def main():
                     help="use length_short when the type has it")
     ap.add_argument("--source", default=None,
                     help="path to source brief for number grounding check")
+    ap.add_argument("--rules", action="store_true",
+                    help="print compact limits and active banned phrases for (lang, type) and exit")
+    ap.add_argument("--scaffold", action="store_true",
+                    help="print localized template for api-design or user-guide and exit")
     args = ap.parse_args()
 
     proj, err = load_project_config(args.config)
@@ -704,6 +910,20 @@ def main():
 
     unit, label = prof["unit"], prof["unit_label"]
     boundary = prof["boundary"]
+
+    if args.rules:
+        print(format_rules(lang, doc_type, prof, cfg))
+        return 0
+    if args.scaffold:
+        out = format_scaffold(lang, doc_type, prof)
+        if out is None:
+            print(f"--scaffold supports api-design and user-guide, not '{doc_type}'", file=sys.stderr)
+            return 2
+        print(out)
+        return 0
+    if not args.file:
+        print("Missing file path (or pass --rules / --scaffold)", file=sys.stderr)
+        return 2
 
     if not Path(args.file).is_file():
         print(f"File not found: {args.file}", file=sys.stderr)
@@ -774,6 +994,7 @@ def main():
 
     lower = normalize_for_match(text, lang)
     banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    hints = load_banned_hints(lang)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
     for phrase in dict.fromkeys(banned_phrases + extra_banned):
         norm_phrase = normalize_for_match(phrase, lang)
@@ -781,7 +1002,9 @@ def main():
             continue
         c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
-            issues.append(f'Banned phrase "{phrase}": {c}x')
+            hint = lookup_hint(phrase, hints, lang)
+            suffix = f" -> use: {hint}" if hint else ""
+            issues.append(f'Banned phrase "{phrase}": {c}x{suffix}')
 
     for phrase in warn_phrases:
         norm_phrase = normalize_for_match(phrase, lang)
@@ -789,7 +1012,9 @@ def main():
             continue
         c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
-            warnings.append(f'Ambiguous phrase "{phrase}": {c}x')
+            hint = lookup_hint(phrase, hints, lang)
+            suffix = f" -> use: {hint}" if hint else ""
+            warnings.append(f'Ambiguous phrase "{phrase}": {c}x{suffix}')
 
     if cfg["terms"] is not None:
         extra_terms = [str(t).strip().lower() for t in (proj.get("terms") or []) if str(t).strip()]
