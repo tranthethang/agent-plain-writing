@@ -106,5 +106,31 @@ class CheckerErrorTests(unittest.TestCase):
         self.assertEqual(r_no_file.returncode, 2, r_no_file.stdout + r_no_file.stderr)
 
 
+    def test_extract_numbers_ignores_indented_code_and_hyphenated_ids(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_style", CHECKER)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        indented = (
+            "Response:\n\n"
+            '    {"order_id": "550e8400-e29b-41d4-a716-446655440000", "status": "paid"}\n'
+        )
+        self.assertEqual(mod.extract_numbers(indented), set())
+
+        hyphenated = "## db-stage-02 maintenance\n\nUpgrade cluster db-stage-02.\n"
+        self.assertEqual(mod.extract_numbers(hyphenated), set())
+
+        mixed = (
+            "## db-stage-02\n\n"
+            "    GET /v1/orders/550e8400-e29b-41d4-a716-446655440000\n\n"
+            "Latency dropped from 120 ms to 42.5 ms (64%).\n"
+        )
+        self.assertEqual(mod.extract_numbers(mixed), {"120", "42.5", "64"})
+
+        # Dates and numeric ranges stay extracted.
+        self.assertEqual(mod.extract_numbers("On 2026-12-03, values are 10-20.\n"), {"2026", "12", "03", "10", "20"})
+
+
 if __name__ == "__main__":
     unittest.main()
