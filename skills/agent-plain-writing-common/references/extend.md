@@ -1,11 +1,17 @@
-# Extend the skill
+# Customize the skill
 
-Edit `shared/` in the repository, never a generated copy. Whenever the AI writes a sentence you dislike:
+`<skill-dir>` is the folder that holds `SKILL.md`. Put every change in `PLAIN-WRITING.md` in the project root, and start from `<skill-dir>/templates/PLAIN-WRITING.example.md`. Do not edit the installed skill folder: an update overwrites it.
 
-1. Rewrite it the way you want.
-2. Add the pair "bad → good" to the section "Your own samples" in the matching `examples/<type>.md` of that language.
-3. If one phrase keeps coming back, add it to that language's `banned.txt` and `banned-guide.md`.
+- **A writing sample.** Under `## Writing samples`, add a `**Bad:**` line and a `**Good:**` line, or a paragraph you wrote yourself. Your samples outweigh samples written by AI.
+- **Voice or wording.** Write it under `## Voice` or `## Terms`.
 
-Real samples written by you always outweigh samples written by AI.
+The checker reads the `plain-writing` JSON block:
 
-**Add a language:** create `languages/<code>/` with `profile.md`, `profile.json`, `banned.txt`, `terms.txt`, `banned-guide.md` and `examples/`. The script supports three units (`syllable`, `word`, `char`). Fill in `api_sections` in `profile.json` with the API section titles. No code change is needed.
+| Change | Field |
+|---|---|
+| Ban a phrase | `banned` |
+| Allow a shipped phrase (the whole entry, as `--rules` prints it) | `allow` |
+| Count a word as jargon | `terms` |
+| Change a limit | `limits.<type>.sentence`, `paragraph`, `terms` or `steps` |
+
+Check the result with `python3 <skill-dir>/scripts/check_style.py --rules --lang <lang> --type <type> --config PLAIN-WRITING.md`.
