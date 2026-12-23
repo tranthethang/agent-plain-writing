@@ -21,7 +21,8 @@ EVIDENCE_DIR = ROOT / "evidence"
 ENV_FILE = EVALS_DIR / ".env"
 
 DEFAULT_MODEL = "gemini-4-helium"
-GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+DEFAULT_API_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+GEMINI_API_BASE = DEFAULT_API_URL
 HARNESS_NAME = "gemini-http-api"
 MAX_RETRIES = 3
 RETRY_BACKOFF_BASE = 2.0
@@ -155,7 +156,7 @@ def load_dotenv(env_path=ENV_FILE):
 
 
 def resolve_config(model_override=None, env=None, env_path=ENV_FILE):
-    """Resolve Gemini API key and model from environment variables or evals/.env."""
+    """Resolve Gemini API key, model, and base URL from environment or evals/.env."""
     environ = os.environ if env is None else env
     dotenv = load_dotenv(env_path)
     api_key = environ.get("GEMINI_API_KEY") or dotenv.get("GEMINI_API_KEY") or ""
@@ -165,7 +166,12 @@ def resolve_config(model_override=None, env=None, env_path=ENV_FILE):
         or dotenv.get("GEMINI_API_MODEL")
         or DEFAULT_MODEL
     )
-    return api_key.strip(), model.strip()
+    api_url = (
+        environ.get("GEMINI_API_URL")
+        or dotenv.get("GEMINI_API_URL")
+        or DEFAULT_API_URL
+    )
+    return api_key.strip(), model.strip(), api_url.strip().rstrip("/")
 
 
 def redact_secret(text, secret):
@@ -208,9 +214,11 @@ def call_gemini_api(
     timeout=120,
     max_retries=MAX_RETRIES,
     sleep_fn=time.sleep,
+    api_url=DEFAULT_API_URL,
 ):
     """Call the Gemini generateContent endpoint with bounded retries."""
-    url = f"{GEMINI_API_BASE}/{model}:generateContent"
+    base_url = api_url.strip().rstrip("/")
+    url = f"{base_url}/{model}:generateContent"
     body = json.dumps(build_api_payload(case_path, temperature=temperature)).encode(
         "utf-8"
     )
@@ -382,7 +390,7 @@ def main(argv=None):
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
-    api_key, model = resolve_config(model_override=args.model)
+    api_key, model, api_url = resolve_config(model_override=args.model)
 
     if args.dry_run:
         print(f"model: {model}")
@@ -435,6 +443,7 @@ def main(argv=None):
                 api_key=api_key,
                 model=model,
                 temperature=args.temperature,
+                api_url=api_url,
             )
             out_path.write_text(text, encoding="utf-8")
             print(f"ok: {name} -> {display_path(out_path)}")

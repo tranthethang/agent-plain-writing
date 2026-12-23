@@ -149,6 +149,34 @@ class TestGeminiBaselineRunner(unittest.TestCase):
             self.assertFalse((tmp_path / "escape").exists())
             self.assertFalse((tmp_path / "abs-escape").exists())
 
+    def test_custom_gemini_api_url_from_env(self):
+        secret = "AIza-url-test-key"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            env = {
+                "GEMINI_API_KEY": secret,
+                "GEMINI_API_URL": "https://proxy.example.invalid/v1beta/models/",
+            }
+            with (
+                mock.patch.object(gb, "EVIDENCE_DIR", tmp_path),
+                mock.patch.object(gb, "ENV_FILE", tmp_path / "missing.env"),
+                mock.patch.dict(os.environ, env, clear=True),
+                mock.patch(
+                    "urllib.request.urlopen",
+                    side_effect=lambda req, timeout=120: FakeResponse(
+                        make_gemini_response("Proxy response.")
+                    ),
+                ) as mock_open,
+                redirect_stdout(io.StringIO()),
+            ):
+                rc = gb.main(["--run", "url-run"])
+            self.assertEqual(rc, 0)
+            req = mock_open.call_args_list[0].args[0]
+            self.assertEqual(
+                req.full_url,
+                "https://proxy.example.invalid/v1beta/models/gemini-4-helium:generateContent",
+            )
+
     def test_success_writes_outputs_and_metadata_without_secret(self):
         secret = "AIza-super-secret-test-key"
         with tempfile.TemporaryDirectory() as tmp:
