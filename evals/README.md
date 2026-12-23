@@ -1,53 +1,44 @@
-# Evals
+# Run the evals
 
-This directory holds simulated evaluation cases, smoke prompts, a mechanical scorer, and an AI judge prompt for the `agent-plain-writing` skills.
+This guide shows you how to run the checks for `agent-plain-writing` skills. All cases under `cases/` use simulated data. No real customer names or metrics are included.
 
-**Notice:** All cases under `cases/` use **SIMULATED DATA**. No real customer names, metrics, or proprietary briefs are included.
+## Before you start
 
-## Case structure
+- Both tests exit `0`: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
+- All six skills are installed: `npx skills add tranthethang/agent-plain-writing -g`.
+- You picked a run folder name, such as `20261124-101500`.
 
-Each file in `cases/` (`<type>-<lang>.md`) has:
+## Run an eval
 
-1. Frontmatter with `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `api-design`, `user-guide`, `common`), and `non_tech` (`true` or `false`). Optional `short_brief: true` marks a brief whose facts cannot fill the `length` range; `score.py` then checks length against `length_short` in `profile.json` and reports `short_brief` in its JSON.
-2. `# SIMULATED DATA` header.
-3. `## Audience` describing the target reader.
-4. `## Brief`:
-   - For `tech-blog` and `essay`: `### Summary`, `### Main points`, `### Reader`, `### Voice`, `### Sample paragraph`, `### Words to use or avoid`.
-   - For `api-design`: `### Idea`, `### Business rules`, `### Glossary`. The template is part of the skill, so the brief has no `### Template`.
-   - For `user-guide`: `### Feature`, `### Steps` (with exact button labels), `### Reader`, `### Common errors`.
-   - For `common`: `### Summary`, `### Reader`, `### Words to use or avoid`.
-5. `## Facts` listing every number and proper name present in the source brief.
+Each run has two branches that share one template from `evals/generate_baseline.py`. The baseline branch (`without_skill`) saves files from Gemini. The skill branch (`with_skill`) uses Antigravity or Claude Code.
 
-## Adding a case from a real brief
+Pairwise comparison between the two branches stays separate.
 
-1. Copy an existing case file with the matching type (`tech-blog-*.md`, `essay-*.md`, `api-design-*.md`, `user-guide-*.md` or `common-*.md`).
-2. Remove or replace personal data and customer identifiers.
-3. Set `lang`, `type`, and `non_tech` in the frontmatter.
-4. Fill `## Audience`, `## Brief`, and `## Facts` with the exact numbers and names from your brief.
-5. Update the header to reflect whether the data is real (anonymized) or simulated.
-
-## Running the eval
-
-A real agent writes each output. No script calls an API.
-
-1. Local gate. Both commands must exit `0`:
+1. Create the shared prompts without an API key:
    ```bash
-   python3 -m unittest discover -s tests
-   python3 scripts/sync_shared.py --check
+   python3 evals/generate_baseline.py --run <run> --prompts-only
    ```
-2. Install the skills. All six install together (the router and five sub-skills):
+   You get `evidence/<run>/prompts.md` with 5 smoke cases (`common-vi`, `api-design-en`, `tech-blog-ja`, `essay-vi`, `user-guide-ja`). Add `--all` for all 18 cases.
+
+2. Optional: preview the baseline run with no network call:
    ```bash
-   npx skills add tranthethang/agent-plain-writing -g
+   python3 evals/generate_baseline.py --run <run> --dry-run
    ```
-3. Create `evidence/<run>/`, where `<run>` is a timestamp such as `20261124-101500`.
-4. Run the prompts in your agent. Use a fresh session for each prompt.
-   - Smoke set: the 5 prompts in `evals/smoke-prompts.md`. Run it after every change to a skill.
-   - Full set: one prompt for every file in `cases/`. Use the form of a smoke prompt. Give the same output rule: write the document to `evidence/<run>/<case>.with_skill.md`, where `<case>` is the case file name without `.md`.
-5. Score each output and save the list of results in `evidence/<run>/results.json`:
+
+3. Optional: generate the baseline files (`without_skill`):
+   ```bash
+   python3 evals/generate_baseline.py --run <run>
+   ```
+   The script reads `GEMINI_API_KEY`, `GEMINI_API_MODEL`, and `GEMINI_API_URL` from your shell or `evals/.env`. It defaults to `gemini-4-helium` and accepts `--model` and `--temperature`. It skips saved files unless you pass `--force`, writing `evidence/<run>/<case>.without_skill.md` and `evidence/<run>/baseline-meta.json`.
+
+4. Run each block from `evidence/<run>/prompts.md` in a fresh chat. Use Antigravity or Claude Code. Save each output to `evidence/<run>/<case>.with_skill.md`.
+
+5. Score one output file:
    ```bash
    python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md
    ```
-   To save all results in one file:
+
+6. Save all scores into `evidence/<run>/results.json`:
    ```bash
    python3 - <<'PY' > evidence/<run>/results.json
    import json, subprocess, sys
@@ -61,9 +52,54 @@ A real agent writes each output. No script calls an API.
    print(json.dumps(rows, ensure_ascii=False, indent=2))
    PY
    ```
-6. `score.py` drops the report after the last `<!-- report -->` line outside code fences, so only the document is scored. A `---` line cuts nothing.
-7. To print an AI judge prompt for one output:
+
+7. Print the AI judge instructions for one output:
    ```bash
    python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md --judge-prompt
    ```
-8. `score.py` counts a number as sourced when it appears in the case or equals the item count of one list in the case. For `api-design` it also reports `tbd_ids`, `tbd_without_question` (ids with no `- TBD-n:` line), `tbd_in_code` (ids inside a fenced block), `tbd_duplicate_questions` (groups of ids that ask the same normalized question), and `tbd_without_inline` (ids that have an Open items question but appear in no section). The judge prompt adds semantic keys by type. For `api-design`: `invented_gaps`, `lost_rules`, `repeated_facts`, `misframed_tbd` and `template_violations`. For `tech-blog`: `narrator_shift`, `lost_causal_link` and `mismatched_comparison`. For `essay`: `explained_ending`, `flat_restatement` and `no_inner_voice`.
+
+## How scoring works
+
+`score.py` drops text after the last `<!-- report -->` line outside code fences. A `---` line cuts nothing.
+
+A number is sourced if it appears in the case. It also counts when it equals one list size.
+
+For `api-design`, `score.py` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline`.
+
+The judge adds semantic keys by type:
+
+- `api-design`: `invented_gaps`, `lost_rules`, `repeated_facts`, `misframed_tbd`, and `template_violations`.
+- `tech-blog`: `narrator_shift`, `lost_causal_link`, and `mismatched_comparison`.
+- `essay`: `explained_ending`, `flat_restatement`, and `no_inner_voice`.
+
+## Case layout
+
+Each file in `cases/` (`<type>-<lang>.md`) has five parts:
+
+- Frontmatter: `lang` (`vi`, `en`, `ja`) and `type` (`tech-blog`, `essay`, `api-design`, `user-guide`, `common`). Also set `non_tech` (`true` or `false`). Optional `short_brief: true` checks length against `length_short` in `profile.json` and reports `short_brief`.
+- A `# SIMULATED DATA` heading.
+- `## Audience` describing the reader.
+- `## Brief` with subsections by type:
+  - `tech-blog` and `essay`: `### Summary`, `### Main points`, `### Reader`, `### Voice`, `### Sample paragraph`, `### Words to use or avoid`.
+  - `api-design`: `### Idea`, `### Business rules`, `### Glossary` (no `### Template`).
+  - `user-guide`: `### Feature`, `### Steps` (with exact button labels), `### Reader`, `### Common errors`.
+  - `common`: `### Summary`, `### Reader`, `### Words to use or avoid`.
+- `## Facts` listing every number and proper name from the brief.
+
+## Add a case from a real brief
+
+1. Copy a matching case (`tech-blog-*.md`, `essay-*.md`, `api-design-*.md`, `user-guide-*.md`, or `common-*.md`).
+2. Remove personal data and customer names.
+3. Set `lang`, `type`, and `non_tech` in the frontmatter.
+4. Fill `## Audience`, `## Brief`, and `## Facts` with exact numbers and names.
+5. Update the top heading to mark the data as anonymized or simulated.
+
+## If something goes wrong
+
+| You see | What to do |
+|---|---|
+| `Error: Missing GEMINI_API_KEY` | Add `GEMINI_API_KEY` to your shell or `evals/.env`, or pass `--prompts-only`. |
+| `Error: Invalid --run name` or `--run must stay inside` | Use a plain folder name like `20261124-101500` inside `evidence/`. |
+| `skip: <case> (exists: ...)` | Pass `--force` to overwrite the existing `.without_skill.md` file. |
+| `Gemini API HTTP 429` or `5xx` error | Wait and re-run the same command. Saved files are skipped. |
+| `empty text output` or `non-STOP finishReason` | Check the printed error, then re-run that case. |
