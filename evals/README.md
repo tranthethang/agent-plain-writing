@@ -5,7 +5,7 @@ This guide shows you how to run the checks for `agent-plain-writing` skills. All
 ## Before you start
 
 - Both tests exit `0`: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
-- All six skills are installed: `npx skills add tranthethang/agent-plain-writing -g`.
+- All five skills are installed: `npx skills add tranthethang/agent-plain-writing -g`.
 - You picked a run folder name, such as `20261124-101500`.
 
 ## Run an eval

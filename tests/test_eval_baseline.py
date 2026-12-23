@@ -150,7 +150,7 @@ class TestGeminiBaselineRunner(unittest.TestCase):
             self.assertFalse((tmp_path / "abs-escape").exists())
 
     def test_custom_gemini_api_url_from_env(self):
-        secret = "AIza-url-test-key"
+        secret = "dummy-url-test-key"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             env = {
@@ -178,7 +178,7 @@ class TestGeminiBaselineRunner(unittest.TestCase):
             )
 
     def test_success_writes_outputs_and_metadata_without_secret(self):
-        secret = "AIza-super-secret-test-key"
+        secret = "dummy-test-key-value"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             with (
@@ -219,7 +219,7 @@ class TestGeminiBaselineRunner(unittest.TestCase):
                 self.assertEqual(meta["cases"][name]["status"], "written")
 
     def test_resume_skips_existing_and_force_overwrites(self):
-        secret = "AIza-resume-key"
+        secret = "dummy-resume-test-key"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             run_dir = tmp_path / "resume-run"
@@ -297,7 +297,7 @@ class TestGeminiBaselineRunner(unittest.TestCase):
             gb.extract_gemini_text({"candidates": []})
 
     def test_api_key_redacted_in_logs_and_metadata_on_error(self):
-        secret = "AIza-do-not-leak-999"
+        secret = "dummy-redaction-value"
         stderr = io.StringIO()
         stdout = io.StringIO()
         err = urllib.error.HTTPError(

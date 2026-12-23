@@ -135,10 +135,10 @@ def render_manual_prompt(case_path, run_name):
     return f"{prompt}\n\nWrite the output to `{target}`.\n"
 
 
-def load_dotenv(env_path=ENV_FILE):
+def load_dotenv(env_path=None):
     """Parse KEY=VALUE pairs from a dotenv file without mutating os.environ."""
     values = {}
-    path = Path(env_path)
+    path = Path(ENV_FILE if env_path is None else env_path)
     if not path.is_file():
         return values
     for raw_line in path.read_text(encoding="utf-8").splitlines():
@@ -155,10 +155,10 @@ def load_dotenv(env_path=ENV_FILE):
     return values
 
 
-def resolve_config(model_override=None, env=None, env_path=ENV_FILE):
+def resolve_config(model_override=None, env=None, env_path=None):
     """Resolve Gemini API key, model, and base URL from environment or evals/.env."""
     environ = os.environ if env is None else env
-    dotenv = load_dotenv(env_path)
+    dotenv = load_dotenv(ENV_FILE if env_path is None else env_path)
     api_key = environ.get("GEMINI_API_KEY") or dotenv.get("GEMINI_API_KEY") or ""
     model = (
         model_override

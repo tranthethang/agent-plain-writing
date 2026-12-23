@@ -20,7 +20,7 @@
 2 つのブランチの自動ペア比較は別の手順として分けます。
 
 1. ローカルのゲート：`python3 -m unittest discover -s tests` と `python3 scripts/sync_shared.py --check`。
-2. 6 つのスキルをすべてインストールします：`npx skills add tranthethang/agent-plain-writing -g`。
+2. 5 つのスキルをすべてインストールします：`npx skills add tranthethang/agent-plain-writing -g`。
 3. プロンプトパックを生成します（API キー不要）：`python3 evals/generate_baseline.py --run <run> --prompts-only`（全 18 ケースは `--all` を追加）。
 4. 任意：API ベースラインを実行します：`python3 evals/generate_baseline.py --run <run>`（`--dry-run`、`--force`、`--model`、`--temperature` に対応）。
 5. `evidence/<run>/prompts.md` のプロンプトを IDE エージェントで実行します。各プロンプトで、出力を `evidence/<run>/<case>.with_skill.md` に書くよう指示します。

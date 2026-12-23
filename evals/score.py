@@ -19,7 +19,7 @@ JUDGE_TEMPLATE = Path(__file__).resolve().parent / "judge-prompt.md"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import check_style  # noqa: E402
-from check_style import tbd_stats, tbd_without_inline  # noqa: E402
+from check_style import extract_numbers, list_counts, tbd_stats, tbd_without_inline  # noqa: E402
 
 
 def parse_case_meta(case_text):
@@ -41,45 +41,6 @@ def parse_case_meta(case_text):
         elif k == "short_brief":
             meta["short_brief"] = v.lower() in ("true", "1", "yes")
     return meta
-
-
-def extract_numbers(text):
-    """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
-    cleaned = check_style.clean(text)
-    lines = []
-    for line in cleaned.splitlines():
-        s = line.strip()
-        s = re.sub(r"^#+\s*\d+(?:\.\d+)*\.?\s*", "", s)
-        s = re.sub(r"^\d+[.)．）]\s+", "", s)
-        lines.append(s)
-    joined = "\n".join(lines)
-    joined = re.sub(r"`?TBD-\d+`?", "", joined)
-    return set(
-        re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
-    )
-
-
-def list_counts(text):
-    """Return item counts of lists in text.
-
-    A list is a line with two or more backticked tokens separated by commas,
-    or a group of consecutive markdown bullet lines.
-    """
-    counts = set()
-    group = 0
-    for line in text.splitlines():
-        if re.match(r"\s*[-*+]\s+\S", line):
-            group += 1
-        else:
-            if group >= 2:
-                counts.add(group)
-            group = 0
-        tokens = re.findall(r"`[^`]+`", line)
-        if len(tokens) >= 2 and re.search(r"`\s*[,、，]\s*(?:and\s+|or\s+)?`", line):
-            counts.add(len(tokens))
-    if group >= 2:
-        counts.add(group)
-    return {str(n) for n in counts}
 
 
 def parse_checker_output(stdout):

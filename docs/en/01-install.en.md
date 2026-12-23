@@ -9,11 +9,11 @@ npx skills add tranthethang/agent-plain-writing -g
 - `tranthethang/agent-plain-writing` is the GitHub repository that holds the skill.
 - `-g` installs the skill globally (for your user), not into one project. Drop `-g` to install into the current project.
 
-The command installs all six skills together: the router `agent-plain-writing` and the five `agent-plain-writing-<type>` sub-skills. Then ask your agent to use `agent-plain-writing`, or one sub-skill. See [02-usage](02-usage.en.md).
+The command installs all five `agent-plain-writing-<type>` skills together (`agent-plain-writing-common` acts as the fallback for unclear requests). Then ask your agent to use the matching skill. See [02-usage](02-usage.en.md).
 
 ## Install by hand
 
-If you do not use `npx`, copy every folder `skills/agent-plain-writing*/` into the skills folder of your agent. Copy all six. Keep each folder name equal to the `name` in its `SKILL.md`.
+If you do not use `npx`, copy every folder `skills/agent-plain-writing-*/` into the skills folder of your agent. Copy all five. Keep each folder name equal to the `name` in its `SKILL.md`.
 
 | Tool | Where |
 |---|---|

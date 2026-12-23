@@ -6,9 +6,8 @@ Edit `shared/` instead of those generated files.
 
 ## What this project is
 
-This project holds six skills.
-One router (`agent-plain-writing`) picks the type and language.
-Five sub-skills (`agent-plain-writing-<type>`) hold the writing rules.
+This project holds five skills (`agent-plain-writing-<type>`), one per document type.
+`agent-plain-writing-common` also acts as the fallback for unclear requests.
 
 They help AI write plain text.
 Supported languages are Vietnamese (`vi`), English (`en`), and Japanese (`ja`).
@@ -32,8 +31,7 @@ shared/                   # the only place to edit skill content
 scripts/sync_shared.py    # builds skills/ from shared/ (--check compares)
 .githooks/pre-commit      # runs sync_shared.py --check
 
-skills/                   # generated, except the router. Never edit by hand
-├── agent-plain-writing/               # router: SKILL.md only, edited by hand
+skills/                   # generated. Never edit by hand
 └── agent-plain-writing-<type>/        # tech-blog, essay, api-design, user-guide, common
     ├── SKILL.md          # generated
     ├── languages/        # copy of shared/languages/ (only examples/<type>.md)
@@ -57,11 +55,11 @@ Then commit the generated files.
 - Support `vi`, `en`, and `ja` in full. Update all three languages when you change a document type.
 - Leave `prose`, `poetry`, and `screen-design` out of scope. Their plans live in `.agent-relay/`.
 - Keep changes small and focused. Do not reformat unchanged files.
-- Write `shared/skill-core.md`, `shared/families/`, `shared/doc-types/`, and the router `SKILL.md` in **English**.
+- Write `shared/skill-core.md`, `shared/families/`, and `shared/doc-types/` in **English**.
 - Write examples in `languages/<lang>/examples/` in that language. Keep labels (Bad, Good, Fault, Fix) in English.
 - Do not invent facts. Stories and numbers in examples are illustrations. Keep the note at the top of the file.
-- Match each skill folder name, frontmatter `name`, and `README.md` path (`agent-plain-writing`, `agent-plain-writing-<type>`).
-- The frontmatter `description` controls when a skill triggers. Keep it one quoted line under 1,024 characters. Avoid double quotes inside. Keep trigger words for all three languages. Match the router `description` only to unclear requests. Put each sub-skill `description` at the top of `shared/doc-types/<type>.md`.
+- Match each skill folder name, frontmatter `name`, and `README.md` path (`agent-plain-writing-<type>`).
+- The frontmatter `description` controls when a skill triggers. Keep it one quoted line under 1,024 characters. Avoid double quotes inside. Keep trigger words for all three languages. Put each sub-skill `description` at the top of `shared/doc-types/<type>.md` (`common.md` handles unclear fallback requests).
 - Use `user-guide` everywhere for the user guide type. Do not use a `guide` alias.
 
 ### The three language folders stay parallel
@@ -74,8 +72,6 @@ Then commit the generated files.
 
 Each fact has one owner.
 Other files point to the owner without restating the fact.
-This table matches the "Who owns what" section in each generated `SKILL.md`.
-
 Edit only the owner in `shared/`.
 Never edit generated `SKILL.md` files or copies in `skills/*/`.
 
@@ -87,7 +83,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
 | Staged run and how to extend the skill | `shared/references/` | none |
 | API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the template in `shared/doc-types/api-design.md` |
-| Routing between sub-skills | `skills/agent-plain-writing/SKILL.md` | none |
+| Fallback handoff between sub-skills | `shared/doc-types/common.md` | none |
 | Units and numeric limits | `shared/languages/<lang>/profile.json` | the "Units" table in `README.md` only. `profile.md` and `doc-types/` point to the key and do not repeat the number |
 | Actual banned phrases | `shared/languages/<lang>/banned.txt` | `banned-guide.md` (the same phrases with their replacements, no rule prose) |
 | Grammar traps, pronoun and level words | `shared/languages/<lang>/profile.md` | none |
@@ -178,7 +174,7 @@ Update this section and `README.md` if the run command changes.
 ## Do not
 
 - Do not edit a generated `SKILL.md` or copied file in `skills/agent-plain-writing-<type>/`.
-- Never add a language, type, or core rule in one place. Update `shared/`, the router, `README.md`, and the owner table.
+- Never add a language, type, or core rule in one place. Update `shared/`, `README.md`, and the owner table.
 - Do not put secrets, personal data, or real customer content in examples.
 - Do not delete the "Your own samples" sections.
 - Never claim you tested something you did not run.

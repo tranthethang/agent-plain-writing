@@ -2,7 +2,7 @@
 
 Bộ skill này giúp AI viết **văn bản ngắn, cụ thể**. Hỗ trợ tiếng Việt (`vi`), Anh (`en`) và Nhật (`ja`).
 
-Bộ này gồm một skill router và năm sub-skill, mỗi loại văn bản một sub-skill. Mỗi sub-skill xử lý `vi`, `en` và `ja`. Các skill đưa cho AI các giới hạn đếm được. Đó là độ dài câu, độ dài đoạn, cụm từ bị cấm và thuật ngữ. Mỗi ngôn ngữ và loại văn bản có ví dụ xấu → tốt.
+Bộ này gồm năm sub-skill (`agent-plain-writing-<type>`), mỗi loại văn bản một sub-skill (`agent-plain-writing-common` đồng thời là fallback khi yêu cầu chưa rõ loại). Mỗi sub-skill xử lý `vi`, `en` và `ja`. Các skill đưa cho AI các giới hạn đếm được. Đó là độ dài câu, độ dài đoạn, cụm từ bị cấm và thuật ngữ. Mỗi ngôn ngữ và loại văn bản có ví dụ xấu → tốt.
 
 Một script kiểm tra bản nháp theo các giới hạn đó.
 
@@ -15,7 +15,7 @@ Một script kiểm tra bản nháp theo các giới hạn đó.
 
 ## Trạng thái
 
-- Có năm loại văn bản, chia thành hai nhóm giọng. Nhóm `plain` gồm `tech-blog`, `api-design`, `user-guide`, `common`. Nhóm `creative` gồm `essay`. Mỗi loại có sub-skill riêng: `agent-plain-writing-<type>`. Router `agent-plain-writing` chọn loại khi yêu cầu không nêu rõ. Hiện chưa hỗ trợ `prose`, `poetry` và `screen-design`.
+- Có năm loại văn bản, chia thành hai nhóm giọng. Nhóm `plain` gồm `tech-blog`, `api-design`, `user-guide`, `common`. Nhóm `creative` gồm `essay`. Mỗi loại có sub-skill riêng: `agent-plain-writing-<type>`, trong đó `agent-plain-writing-common` đóng vai trò fallback khi yêu cầu chưa nêu rõ loại. Hiện chưa hỗ trợ `prose`, `poetry` và `screen-design`.
 - **Thay đổi không tương thích:** `--type blog` nay là `--type tech-blog`. Giá trị mặc định là `common`.
 - Script tách hai lớp quy tắc: lớp cứng (chống bịa đặt, cụm từ bị cấm, nhất quán) và lớp ngữ cảnh (nhịp điệu câu). Giới hạn `sentence` và `paragraph` là ngưỡng mềm (cảnh báo khi vượt ngưỡng mềm hoặc nhịp câu đều đơn điệu, chỉ báo lỗi khi vượt trần cứng `1.5x`). Các mẫu `dash`, `negative_parallel` và `question_run` được dùng có kiểm soát trong `tech-blog` và `essay`, và giữ nghiêm ngặt trong `api-design`, `user-guide` và `common`. Script chỉ đếm, không đánh giá giọng văn, và chỉ cảnh báo khi văn bản dài hơn giới hạn trên.
 - Các giới hạn số là ước lượng ban đầu. Chúng chưa được kiểm chứng.
@@ -25,14 +25,14 @@ Một script kiểm tra bản nháp theo các giới hạn đó.
 
 ## Bắt đầu nhanh
 
-1. Cài đặt. Bạn cần Node.js. Cách cài thủ công nằm trong [tài liệu](01-install.vi.md). Cả sáu skill được cài cùng lúc.
+1. Cài đặt. Bạn cần Node.js. Cách cài thủ công nằm trong [tài liệu](01-install.vi.md). Cả năm skill được cài cùng lúc.
 
 ```bash
 npx skills add tranthethang/agent-plain-writing -g
 ```
 
-2. Gọi router, hoặc gọi thẳng một sub-skill:
-   - `Use agent-plain-writing to shorten this text: ...` (router chọn loại)
+2. Gọi thẳng một sub-skill (dùng `agent-plain-writing-common` khi chưa rõ loại):
+   - `Use agent-plain-writing-common to shorten this text: ...` (fallback cho thông báo hoặc yêu cầu chưa rõ loại)
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common để viết lại câu trả lời trước cho gọn: ...` (chế độ viết lại câu trả lời, đưa kết luận lên đầu)
 3. Chạy script kiểm tra bản nháp. Bạn cần Python 3.15+ và không cần cài thêm gói nào.
@@ -40,9 +40,12 @@ npx skills add tranthethang/agent-plain-writing -g
 ```bash
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
+python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog --source brief.md
+python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang vi --type user-guide
+python3 skills/agent-plain-writing-api-design/scripts/check_style.py --scaffold --lang vi --type api-design
 ```
 
-Mã thoát của `check_style.py`: `0` là sạch, `1` là có vi phạm, `2` là sai cách dùng, sai cấu hình hoặc script gặp lỗi. Khi gặp mã `2`, hãy sửa lệnh hoặc cấu hình, đừng sửa văn bản.
+Mã thoát của `check_style.py`: `0` là sạch, `1` là có vi phạm, `2` là sai cách dùng, sai cấu hình hoặc script gặp lỗi. Khi gặp mã `2`, hãy sửa lệnh hoặc cấu hình, đừng sửa văn bản. Vi phạm cụm từ cấm in kèm gợi ý `-> use:` lấy từ `banned-guide.md`.
 
 ### Tùy chọn: chạy theo từng bước
 

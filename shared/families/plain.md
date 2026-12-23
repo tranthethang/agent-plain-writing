@@ -1,6 +1,6 @@
 ## Voice family
 
-Numeric limits are per language and type. They live only in `languages/<lang>/profile.json`. The type section may relax or tighten a rule. See "Who owns what" for which part wins.
+Numeric limits are per language and type. They live only in `languages/<lang>/profile.json`. The type section may relax or tighten a rule. See the Precedence note above for which part wins.
 
 ### `plain` (`tech-blog`, `api-design`, `user-guide`, `common`)
 

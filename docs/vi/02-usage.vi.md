@@ -1,9 +1,9 @@
 # Cách dùng
 
-Yêu cầu bằng lời thường và đưa một bản tóm tắt đầu vào tốt. Gọi router `agent-plain-writing` khi chưa rõ loại văn bản. Gọi một sub-skill như `agent-plain-writing-api-design` khi bạn biết loại:
+Yêu cầu bằng lời thường và đưa một bản tóm tắt đầu vào tốt. Gọi một sub-skill như `agent-plain-writing-api-design` khi bạn biết loại, hoặc dùng `agent-plain-writing-common` khi chưa rõ loại văn bản:
 
 ```
-Dùng agent-plain-writing để rút gọn văn bản này: ...
+Dùng agent-plain-writing-common để rút gọn văn bản này: ...
 Dùng agent-plain-writing-user-guide để viết hướng dẫn người dùng bằng tiếng Nhật từ ghi chú sau: ...
 Viết lại thiết kế API này bằng tiếng Anh. Dùng mẫu api-design. Ghi `TBD-n` cho phần còn thiếu.
 Rút gọn bài tech-blog này. Đoạn văn của tôi đính kèm làm mẫu nhịp câu.
@@ -13,13 +13,12 @@ Mỗi file trong `shared/doc-types/` liệt kê thông tin AI cần cho loại �
 
 ## Quy trình các skill làm theo
 
-0. Router chọn loại văn bản và ngôn ngữ, rồi chuyển giao cho sub-skill. Yêu cầu đã gọi tên sub-skill thì bỏ qua router.
 1. Chọn ngôn ngữ đầu ra (`vi`, `en`, `ja`). Đó là ngôn ngữ của văn bản được viết ra, không phải của prompt.
-2. Đọc mục loại văn bản của chính sub-skill và ví dụ của ngôn ngữ đó.
+2. Chạy `check_style.py --rules` (và `--scaffold` cho `api-design` hoặc `user-guide`), đọc `profile.md`, và chỉ đọc `examples/<type>.md` khi không có văn bản mẫu của tác giả.
 3. Xác định người đọc. Hỏi một câu nếu chưa rõ.
 4. Lập dàn ý, với văn bản dài hơn khoảng 400 từ.
 5. Viết nháp.
-6. Sửa ở một lượt riêng: cắt, đối chiếu checklist, chạy script kiểm tra.
+6. Sửa ở một lượt riêng: chạy `check_style.py`, sửa theo gợi ý trực tiếp và rà soát theo `## Review lens`.
 7. Báo kết quả và những điều phải đoán. Phần báo cáo nằm ngoài văn bản.
 
 ## Loại văn bản

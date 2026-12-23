@@ -20,7 +20,7 @@ Eval gồm hai nhánh dùng chung một mẫu prompt từ `evals/generate_baseli
 Việc so sánh cặp tự động giữa hai nhánh được tách riêng.
 
 1. Cổng cục bộ: `python3 -m unittest discover -s tests` và `python3 scripts/sync_shared.py --check`.
-2. Cài cả sáu skill: `npx skills add tranthethang/agent-plain-writing -g`.
+2. Cài cả năm skill: `npx skills add tranthethang/agent-plain-writing -g`.
 3. Tạo gói prompt (không cần API key): `python3 evals/generate_baseline.py --run <run> --prompts-only` (thêm `--all` cho cả 18 ca).
 4. Tùy chọn: chạy nhánh nền qua API: `python3 evals/generate_baseline.py --run <run>` (hỗ trợ `--dry-run`, `--force`, `--model`, `--temperature`).
 5. Chạy các prompt từ `evidence/<run>/prompts.md` trong IDE agent. Mỗi prompt ghi đầu ra vào `evidence/<run>/<case>.with_skill.md`.
