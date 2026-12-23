@@ -15,7 +15,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py post.md  --l
 | `--config` | Path to a `PLAIN-WRITING.md` file. Default: search the current folder, then its parents (stopping at `.git`) |
 | `--short-brief` | Use `length_short` for a type that has it (for example `tech-blog`) |
 | `--source` | Path to a source brief file. Flags numeric tokens in the draft missing from the source (exits `2` if not found) |
-| `--rules` | Print compact limits, controlled pattern thresholds, and active banned/warn phrases for `(lang, type)` and exit `0` |
+| `--rules` | Print compact limits, controlled pattern thresholds, active banned/warn phrases (including project `banned` phrases from `PLAIN-WRITING.md`), and project `terms` for `(lang, type)` and exit `0` |
 | `--scaffold` | Print a localized Markdown skeleton for `api-design` or `user-guide` and exit `0` (exits `2` for unsupported types) |
 
 Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit `2` is not a reason to change the text: fix the command or the config. `--type blog` was removed and exits `2`; use `--type tech-blog` instead.
