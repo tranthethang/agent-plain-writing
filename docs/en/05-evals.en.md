@@ -20,7 +20,7 @@ Evals use two branches that share one prompt template from `evals/generate_basel
 Automated pairwise comparison between the two branches stays separate.
 
 1. Local gate: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
-2. Install all six skills: `npx skills add tranthethang/agent-plain-writing -g`.
+2. Install all five skills: `npx skills add tranthethang/agent-plain-writing -g`.
 3. Generate the prompt pack (no API key needed): `python3 evals/generate_baseline.py --run <run> --prompts-only` (add `--all` for all 18 cases).
 4. Optional: run the API baseline: `python3 evals/generate_baseline.py --run <run>` (supports `--dry-run`, `--force`, `--model`, `--temperature`).
 5. Run the prompts from `evidence/<run>/prompts.md` in your IDE agent. Each prompt writes its output to `evidence/<run>/<case>.with_skill.md`.
