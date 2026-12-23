@@ -1357,6 +1357,34 @@
       "status": "ok",
       "seconds": 22.3,
       "repeat": 3
+    },
+    "tech-blog-messy-en.skills.3.md": {
+      "case": "tech-blog-messy-en",
+      "arm": "skills",
+      "time": "2026-12-23T15:57:30.214173+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-tech-blog"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.12419469999999998,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 23.2,
+      "repeat": 3
+    },
+    "tech-blog-messy-ja.none.3.md": {
+      "case": "tech-blog-messy-ja",
+      "arm": "none",
+      "time": "2026-12-23T15:57:45.138634+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0332355,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 8.6,
+      "repeat": 3
     }
   },
   "claude_version": "2.1.319",
