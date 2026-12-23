@@ -71,6 +71,40 @@ class CheckerErrorTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                 self.assertIn("Empty document", result.stdout)
 
+    def test_source_grounding_and_missing_source(self):
+        brief = self.dir / "brief.md"
+        draft = self.dir / "draft.md"
+        brief.write_text("The job took 5 minutes.\n", encoding="utf-8")
+        draft.write_text("The job took 5 minutes and saved 42 percent.\n", encoding="utf-8")
+        r_bad = subprocess.run(
+            [sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "tech-blog",
+             "--source", str(brief)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_bad.returncode, 1, r_bad.stdout + r_bad.stderr)
+        self.assertIn("42", r_bad.stdout)
+
+        r_missing = subprocess.run(
+            [sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "tech-blog",
+             "--source", str(self.dir / "missing.md")],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_missing.returncode, 2, r_missing.stdout + r_missing.stderr)
+        self.assertIn("Source file not found", r_missing.stderr)
+
+    def test_scaffold_unsupported_type_and_missing_file_exit_2(self):
+        r_sc = subprocess.run(
+            [sys.executable, str(CHECKER), "--scaffold", "--lang", "en", "--type", "tech-blog"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_sc.returncode, 2, r_sc.stdout + r_sc.stderr)
+
+        r_no_file = subprocess.run(
+            [sys.executable, str(CHECKER), "--lang", "en", "--type", "common"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_no_file.returncode, 2, r_no_file.stdout + r_no_file.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

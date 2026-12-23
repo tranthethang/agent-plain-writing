@@ -33,9 +33,12 @@ npx skills add tranthethang/agent-plain-writing -g
 ```bash
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
+python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog --source brief.md
+python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang en --type user-guide
+python3 skills/agent-plain-writing-api-design/scripts/check_style.py --scaffold --lang vi --type api-design
 ```
 
-Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage, config, or checker error. On exit `2`, fix the command or the config, not the text.
+Exit codes for `check_style.py`: `0` clean, `1` violations, `2` usage, config, or checker error. On exit `2`, fix the command or the config, not the text. Banned-phrase violations print inline `-> use:` replacement hints from `banned-guide.md`.
 
 ### Optional: staged run
 

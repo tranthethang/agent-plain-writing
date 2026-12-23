@@ -40,9 +40,12 @@ npx skills add tranthethang/agent-plain-writing -g
 ```bash
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
+python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog --source brief.md
+python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang vi --type user-guide
+python3 skills/agent-plain-writing-api-design/scripts/check_style.py --scaffold --lang vi --type api-design
 ```
 
-Mã thoát của `check_style.py`: `0` là sạch, `1` là có vi phạm, `2` là sai cách dùng, sai cấu hình hoặc script gặp lỗi. Khi gặp mã `2`, hãy sửa lệnh hoặc cấu hình, đừng sửa văn bản.
+Mã thoát của `check_style.py`: `0` là sạch, `1` là có vi phạm, `2` là sai cách dùng, sai cấu hình hoặc script gặp lỗi. Khi gặp mã `2`, hãy sửa lệnh hoặc cấu hình, đừng sửa văn bản. Vi phạm cụm từ cấm in kèm gợi ý `-> use:` lấy từ `banned-guide.md`.
 
 ### Tùy chọn: chạy theo từng bước
 

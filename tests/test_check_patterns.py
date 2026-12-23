@@ -96,6 +96,29 @@ class PatternCheckTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('Ambiguous phrase "an toàn"', r.stdout)
 
+    def test_inline_replacement_hints(self):
+        r = run_checker("We leverage caching in order to speed up.", "en", "tech-blog")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("-> use: use", r.stdout)
+        self.assertIn("-> use: to", r.stdout)
+
+    def test_emoji_and_heading_format_checks(self):
+        r_emoji = run_checker("Shipped today 🚀.", "en", "tech-blog")
+        self.assertEqual(r_emoji.returncode, 1, r_emoji.stdout)
+        self.assertIn("Emoji not allowed", r_emoji.stdout)
+
+        r_essay_emoji = run_checker("A quiet morning ☕.", "en", "essay")
+        self.assertEqual(r_essay_emoji.returncode, 1, r_essay_emoji.stdout)
+        self.assertIn("Emoji not allowed", r_essay_emoji.stdout)
+
+        r_bold = run_checker("## **Bold heading**\n\nPlain text.", "en", "tech-blog")
+        self.assertEqual(r_bold.returncode, 1, r_bold.stdout)
+        self.assertIn("Bold markup in heading", r_bold.stdout)
+
+        r_tc = run_checker("## Why Caching Fails Under Load\n\nA sentence.", "en", "tech-blog")
+        self.assertEqual(r_tc.returncode, 0, r_tc.stdout)
+        self.assertIn("Title Case heading", r_tc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

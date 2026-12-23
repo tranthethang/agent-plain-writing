@@ -278,22 +278,101 @@ def lines_outside_fences(raw):
 BARE_TBD_RE = re.compile(r"(?<![A-Za-z0-9])TBD(?!-\d|[A-Za-z0-9])")
 
 
+def _split_md_row(line):
+    """Split a markdown table row into stripped cell strings."""
+    s = line.strip()
+    inner = s[1:-1] if s.startswith("|") and s.endswith("|") else s.lstrip("|")
+    return [c.strip() for c in re.split(r"(?<!\\)\|", inner)]
+
+
+def _is_sep_row(cells):
+    return all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c)
+
+
+def _count_mermaid_nodes(block):
+    """Count distinct node/participant identifiers in a mermaid diagram block."""
+    nodes = set()
+    for line in block.splitlines():
+        s = line.strip()
+        if not s or s.startswith("%%"):
+            continue
+        pm = re.match(r"^(?:participant|actor)\s+([A-Za-z0-9_]+)", s, re.IGNORECASE)
+        if pm:
+            nodes.add(pm.group(1))
+            continue
+        sm = re.match(r"^([A-Za-z0-9_]+)\s*(?:-->>?|->>?)\s*([A-Za-z0-9_]+)", s)
+        if sm:
+            nodes.add(sm.group(1))
+            nodes.add(sm.group(2))
+            continue
+        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:\[|\(|\{)", s):
+            nodes.add(m.group(1))
+        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:-->|---|-\.->|==>)\s*([A-Za-z0-9_]+)", s):
+            nodes.add(m.group(1))
+            nodes.add(m.group(2))
+    return len(nodes)
+
+
+def _section_lines(raw, section_names):
+    """Collect (lineno, line) pairs per canonical section name outside fenced code blocks."""
+    known = {t.lower(): t for t in section_names}
+    sections = {}
+    current = None
+    for lineno, line in lines_outside_fences(raw):
+        m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
+        if m:
+            h = m.group(1).strip().lower()
+            current = known.get(h)
+            if current is not None:
+                sections.setdefault(current, [])
+            continue
+        if current is not None:
+            sections[current].append((lineno, line))
+    return sections
+
+
+def _is_allowed_dto_val(val, allowed_low, cond_prefix_low):
+    v = val.strip().strip("`").strip()
+    vl = v.lower()
+    if not v or re.fullmatch(r"TBD-\d+", v):
+        return True
+    if vl in allowed_low:
+        return True
+    if cond_prefix_low and vl.startswith(cond_prefix_low):
+        return True
+    return False
+
+
 def api_design_issues(raw, prof):
     """Check the fixed API template. Return (issues, warnings).
 
     A text with no template heading is a fragment, so only its tables and `TBD` marks are checked."""
     issues, warnings, headings = [], [], []
+    rules = prof.get("api_rules") or {}
+    boundary = prof["boundary"]
+    rfc_forbidden = rules.get("rfc_forbidden") or []
+
     for lineno, line in lines_outside_fences(raw):
         if BARE_TBD_RE.search(line):
             issues.append(f"Bare TBD (line {lineno}): use TBD-1, TBD-2 with a question")
         s = line.strip()
         if s.startswith("|"):
-            cells = re.split(r"(?<!\\)\|", s[1:-1] if s.endswith("|") else s[1:])
+            cells = _split_md_row(s)
             if any(not c.strip() for c in cells):
                 issues.append(f"Empty table cell (line {lineno})")
         m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
         if m:
             headings.append(m.group(1).strip())
+        line_low = line.lower()
+        for syn in rfc_forbidden:
+            pat = phrase_pattern(syn.lower(), boundary, end_boundary=boundary)
+            if re.search(pat, line_low):
+                issues.append(f'Forbidden RFC 2119 synonym "{syn}" (line {lineno})')
+
+    for mm in re.finditer(r"```mermaid\s*\n(.*?)```", raw, flags=re.S | re.IGNORECASE):
+        n_nodes = _count_mermaid_nodes(mm.group(1))
+        if n_nodes < 3:
+            warnings.append(f"Mermaid block has only {n_nodes} node(s) (recommend 3+)")
 
     want = prof["api_sections"]
     known = {t.lower(): t for t in want}
@@ -311,6 +390,84 @@ def api_design_issues(raw, prof):
         issues.append("A template section appears more than once")
     elif found != [t for t in want if t in found]:
         issues.append(f'Sections out of order. Use: {", ".join(want)}')
+
+    sections = _section_lines(raw, want)
+
+    # DTO table columns and Direction / Required cell checks.
+    dto_sec = sections.get(want[1], []) if len(want) > 1 else []
+    dto_cols = rules.get("dto_columns") or []
+    if dto_sec and dto_cols:
+        header_seen = False
+        allowed_dir = [x.lower() for x in (rules.get("dto_direction") or [])]
+        allowed_req = [x.lower() for x in (rules.get("dto_required") or [])]
+        cond_prefix = (rules.get("conditional_prefix") or "").lower()
+        for lineno, line in dto_sec:
+            s = line.strip()
+            if not s.startswith("|"):
+                continue
+            cells = _split_md_row(s)
+            if _is_sep_row(cells):
+                continue
+            if not header_seen:
+                header_seen = True
+                got_low = [c.lower() for c in cells]
+                want_low = [c.lower() for c in dto_cols]
+                if got_low != want_low:
+                    issues.append(
+                        f'DTO table columns mismatch (line {lineno}): expected {" | ".join(dto_cols)}'
+                    )
+                continue
+            if len(cells) >= 5:
+                if allowed_dir and not _is_allowed_dto_val(cells[1], allowed_dir, cond_prefix):
+                    issues.append(
+                        f'Invalid DTO Direction "{cells[1]}" (line {lineno}): '
+                        f'use {", ".join(rules["dto_direction"])} or TBD-n'
+                    )
+                if allowed_req and not _is_allowed_dto_val(cells[3], allowed_req, cond_prefix):
+                    issues.append(
+                        f'Invalid DTO Required "{cells[3]}" (line {lineno}): '
+                        f'use {", ".join(rules["dto_required"])}, {rules.get("conditional_prefix", "Conditional")}, or TBD-n'
+                    )
+
+    # Processing boilerplate and execution order vs numbered steps.
+    proc_sec = sections.get(want[3], []) if len(want) > 3 else []
+    if proc_sec:
+        proc_items = []
+        has_numbered = False
+        has_exec_order_tbd = False
+        exec_labels = [x.lower() for x in (rules.get("execution_order_labels") or [])]
+        for lineno, line in proc_sec:
+            s = line.strip()
+            if re.match(r"^\d+[.)．）]\s+", s):
+                has_numbered = True
+            im = ITEM.match(s)
+            if im:
+                proc_items.append(im.group(1).strip())
+            for lbl in exec_labels:
+                if re.search(re.escape(lbl) + r"\s*[:：]\s*`?TBD-\d+`?", s, re.IGNORECASE):
+                    has_exec_order_tbd = True
+        if has_exec_order_tbd and has_numbered:
+            issues.append("Numbered steps in Processing alongside unconfirmed execution order (TBD)")
+        prefix = (rules.get("processing_prefix") or "").lower()
+        if prefix and len(proc_items) >= 3:
+            hits = sum(1 for item in proc_items if item.lower().startswith(prefix))
+            if hits > len(proc_items) / 2:
+                warnings.append(
+                    f'Processing repeats "{rules["processing_prefix"]}" on {hits}/{len(proc_items)} items'
+                )
+
+    # Side effects prose around None label.
+    side_sec = sections.get(want[5], []) if len(want) > 5 else []
+    none_label = rules.get("side_effects_none") or ""
+    if side_sec and none_label:
+        body = " ".join(line.strip() for _, line in side_sec if line.strip())
+        bare = body.strip("`").strip().rstrip(".。").strip()
+        if bare and bare.lower() != none_label.lower():
+            pat = phrase_pattern(none_label.lower(), boundary, end_boundary=boundary)
+            if re.search(pat, bare.lower()):
+                issues.append(
+                    f'Side effects adds prose around "{none_label}"; write only "{none_label}" when there are none'
+                )
 
     _, no_question, in_code, duplicates = tbd_stats(raw)
     if no_question:
@@ -602,10 +759,343 @@ def rhythm_variance_warning(sent_lengths, prof):
     return None
 
 
+def extract_numbers(text):
+    """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
+    cleaned = clean(text)
+    lines = []
+    for line in cleaned.splitlines():
+        s = line.strip()
+        s = re.sub(r"^#+\s*\d+(?:\.\d+)*\.?\s*", "", s)
+        s = re.sub(r"^\d+[.)．）]\s+", "", s)
+        lines.append(s)
+    joined = "\n".join(lines)
+    joined = re.sub(r"`?TBD-\d+`?", "", joined)
+    return set(
+        re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
+    )
+
+
+def list_counts(text):
+    """Return item counts of lists in text.
+
+    A list is a line with two or more backticked tokens separated by commas,
+    or a group of consecutive markdown bullet lines.
+    """
+    counts = set()
+    group = 0
+    for line in text.splitlines():
+        if re.match(r"\s*[-*+]\s+\S", line):
+            group += 1
+        else:
+            if group >= 2:
+                counts.add(group)
+            group = 0
+        tokens = re.findall(r"`[^`]+`", line)
+        if len(tokens) >= 2 and re.search(r"`\s*[,、，]\s*(?:and\s+|or\s+)?`", line):
+            counts.add(len(tokens))
+    if group >= 2:
+        counts.add(group)
+    return {str(n) for n in counts}
+
+
+def source_grounding_issues(raw, source_text):
+    """Flag numeric tokens present in raw that do not appear in source_text."""
+    source_nums = extract_numbers(source_text) | list_counts(source_text)
+    draft_nums = extract_numbers(raw)
+    unsourced = sorted(draft_nums - source_nums, key=lambda x: (float(x), x))
+    if not unsourced:
+        return []
+    return [f'Unsourced numbers not in --source: {", ".join(unsourced)}']
+
+
+def _split_guide_keys(cell):
+    """Split a banned-guide phrase cell into individual lookup keys."""
+    cleaned = re.sub(r"\*\([^)]*\)\*", "", cell)
+    cleaned = re.sub(r"\([^)]*\)", "", cleaned)
+    parts = re.split(r"[,、，]| / ", cleaned)
+    keys = []
+    for part in parts:
+        k = part.strip().strip("「」\"'`").replace("…", " ").replace("...", " ")
+        k = re.sub(r"^[〜～]\s*", "", k)
+        k = re.sub(r"\s+", " ", k).strip()
+        if k:
+            keys.append(k)
+    return keys
+
+
+def load_banned_hints(lang):
+    """Parse languages/<lang>/banned-guide.md tables into {normalized_phrase: replacement}."""
+    path = LANG_DIR / lang / "banned-guide.md"
+    if not path.is_file():
+        return {}
+    hints = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", s.strip("|"))]
+        if len(cells) < 2:
+            continue
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue
+        first_low = cells[0].lower()
+        if first_low in ("phrase", "word", "label", "cụm", "từ", "nhãn"):
+            continue
+        replacement = cells[1].strip()
+        if not replacement:
+            continue
+        for key in _split_guide_keys(cells[0]):
+            norm = normalize_for_match(key, lang)
+            if norm and norm not in hints:
+                hints[norm] = replacement
+    return hints
+
+
+def lookup_hint(phrase, hints, lang):
+    """Find the best replacement hint for a banned or ambiguous phrase."""
+    norm = normalize_for_match(phrase, lang)
+    if not norm:
+        return None
+    if norm in hints:
+        return hints[norm]
+    containing = [k for k in hints if norm in k]
+    if containing:
+        best = min(containing, key=len)
+        return hints[best]
+    contained = [k for k in hints if k in norm and len(k) >= 2]
+    if contained:
+        best = max(contained, key=len)
+        return hints[best]
+    return None
+
+
+def format_rules(lang, doc_type, prof, cfg):
+    """Format a compact rules summary for one (lang, doc_type) pair."""
+    rhythm = prof.get("rhythm") or {}
+    mult = rhythm.get("hard_ceiling_multiplier", 1.5)
+    label = prof["unit_label"]
+    lines = [f"rules lang={lang} type={doc_type} unit={prof['unit']}"]
+    parts = []
+    if cfg.get("sentence") is not None:
+        soft = cfg["sentence"]
+        parts.append(f"sentence={soft} {label} (hard_max={math.ceil(soft * mult)})")
+    if cfg.get("paragraph") is not None:
+        soft = cfg["paragraph"]
+        parts.append(f"paragraph={soft} sentences (hard_max={math.ceil(soft * mult)})")
+    if cfg.get("length"):
+        parts.append(f"length={cfg['length'][0]}-{cfg['length'][1]} {prof['length_label']}")
+    if cfg.get("length_short"):
+        parts.append(f"length_short={cfg['length_short'][0]}-{cfg['length_short'][1]} {prof['length_label']}")
+    if cfg.get("terms") is not None:
+        parts.append(f"terms_max={cfg['terms']}")
+    if cfg.get("steps") is not None:
+        parts.append(f"steps_max={cfg['steps']}")
+    lines.append("limits: " + (", ".join(parts) if parts else "none"))
+
+    controlled = prof.get("controlled_patterns") or {}
+    if doc_type in (controlled.get("types") or []):
+        pats = ", ".join(controlled.get("patterns") or [])
+        lines.append(f"controlled_patterns: {pats} (max_per_doc={controlled.get('max_per_doc', 2)})")
+
+    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    hints = load_banned_hints(lang)
+    lines.append(f"banned ({len(banned_phrases)}):")
+    for p in banned_phrases:
+        h = lookup_hint(p, hints, lang)
+        lines.append(f"- {p} -> {h}" if h else f"- {p}")
+    if warn_phrases:
+        lines.append(f"warn ({len(warn_phrases)}):")
+        for p in warn_phrases:
+            h = lookup_hint(p, hints, lang)
+            lines.append(f"- {p} -> {h}" if h else f"- {p}")
+    return "\n".join(lines)
+
+
+_SCAFFOLD_TEXT = {
+    "en": {
+        "api_id_cols": ("Field", "Value"),
+        "api_dto_cols": ("Field", "Direction", "Type", "Required", "Constraint"),
+        "api_err_cols": ("Condition", "Code", "Message"),
+        "api_tbd": "TBD-1",
+        "guide_title": "Procedure title",
+        "guide_step": "Step action.",
+        "guide_trouble": "Troubleshooting",
+        "guide_cols": ("Symptom", "Cause", "Action"),
+    },
+    "vi": {
+        "api_id_cols": ("Trường", "Giá trị"),
+        "api_dto_cols": ("Trường", "Chiều", "Kiểu", "Bắt buộc", "Ràng buộc"),
+        "api_err_cols": ("Điều kiện", "Mã", "Thông báo"),
+        "api_tbd": "TBD-1",
+        "guide_title": "Tiêu đề thao tác",
+        "guide_step": "Hành động bước này.",
+        "guide_trouble": "Xử lý lỗi thường gặp",
+        "guide_cols": ("Hiện tượng", "Nguyên nhân", "Cách xử lý"),
+    },
+    "ja": {
+        "api_id_cols": ("項目", "値"),
+        "api_dto_cols": ("フィールド", "方向", "型", "必須", "制約"),
+        "api_err_cols": ("条件", "コード", "メッセージ"),
+        "api_tbd": "TBD-1",
+        "guide_title": "手順タイトル",
+        "guide_step": "操作内容を記載。",
+        "guide_trouble": "トラブルシューティング",
+        "guide_cols": ("現象", "原因", "対処"),
+    },
+}
+
+
+def format_scaffold(lang, doc_type, prof):
+    """Return a localized Markdown skeleton for api-design or user-guide."""
+    s = _SCAFFOLD_TEXT[lang]
+    if doc_type == "api-design":
+        secs = prof["api_sections"]
+        rules = prof.get("api_rules") or {}
+        dto_cols = rules.get("dto_columns") or s["api_dto_cols"]
+        sample_dir = (rules.get("dto_direction") or ["Request"])[0]
+        sample_req = (rules.get("dto_required") or ["Yes"])[0]
+        id_c = " | ".join(s["api_id_cols"])
+        id_sep = " | ".join("---" for _ in s["api_id_cols"])
+        dto_c = " | ".join(dto_cols)
+        dto_sep = " | ".join("---" for _ in dto_cols)
+        err_c = " | ".join(s["api_err_cols"])
+        err_sep = " | ".join("---" for _ in s["api_err_cols"])
+        tbd = s["api_tbd"]
+        return "\n".join([
+            f"## {secs[0]}",
+            "",
+            f"| {id_c} |",
+            f"| {id_sep} |",
+            f"| name | {tbd} |",
+            "",
+            f"## {secs[1]}",
+            "",
+            f"| {dto_c} |",
+            f"| {dto_sep} |",
+            f"| field_name | {sample_dir} | string | {sample_req} | {tbd} |",
+            "",
+            f"## {secs[2]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[3]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[4]}",
+            "",
+            f"| {err_c} |",
+            f"| {err_sep} |",
+            f"| {tbd} | {tbd} | {tbd} |",
+            "",
+            f"## {secs[5]}",
+            "",
+            f"- {tbd}",
+            "",
+            f"## {secs[6]}",
+            "",
+            f"- `{tbd}`: ...",
+        ])
+    if doc_type == "user-guide":
+        g_c = " | ".join(s["guide_cols"])
+        g_sep = " | ".join("---" for _ in s["guide_cols"])
+        return "\n".join([
+            f"## {s['guide_title']}",
+            "",
+            f"1. {s['guide_step']}",
+            f"2. {s['guide_step']}",
+            "",
+            f"## {s['guide_trouble']}",
+            "",
+            f"| {g_c} |",
+            f"| {g_sep} |",
+            f"| ... | ... | ... |",
+        ])
+    return None
+
+
+EMOJI_RE = re.compile(
+    r"[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF]"
+)
+_EN_SMALL_WORDS = {
+    "a", "an", "the", "and", "but", "or", "for", "nor",
+    "on", "at", "to", "by", "of", "in", "with", "from", "as", "vs",
+}
+
+
+def _is_title_case_en(heading_text):
+    """Return True if an English heading looks like Title Case instead of sentence case."""
+    cleaned = re.sub(r"`[^`]*`", "", heading_text)
+    cleaned = re.sub(r"^\d+(?:\.\d+)*[.)]?\s+", "", cleaned).strip()
+    words = re.findall(r"[A-Za-z][A-Za-z'-]*", cleaned)
+    if len(words) < 3:
+        return False
+    after_first = [
+        w for w in words[1:]
+        if w.lower() not in _EN_SMALL_WORDS and not w.isupper()
+    ]
+    if len(after_first) < 2:
+        return False
+    cap_count = sum(1 for w in after_first if w[0].isupper())
+    return cap_count / len(after_first) >= 0.75
+
+
+def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg):
+    """Check mechanical formatting and type-specific prose structure outside code fences."""
+    issues, warnings = [], []
+    h2_count = 0
+    for lineno, line in lines_outside_fences(raw):
+        if doc_type in ("tech-blog", "essay"):
+            found = EMOJI_RE.findall(line)
+            if found:
+                issues.append(f'Emoji not allowed in {doc_type} (line {lineno}): "{"".join(dict.fromkeys(found))}"')
+        hm = re.match(r"^(#{1,6})\s+(.+?)\s*#*$", line)
+        if hm:
+            hashes, htext = hm.group(1), hm.group(2)
+            if re.search(r"\*\*[^*]+\*\*", htext):
+                issues.append(f'Bold markup in heading (line {lineno}): "{line.strip()[:60]}"')
+            if lang == "en" and _is_title_case_en(htext):
+                warnings.append(f'Title Case heading (line {lineno}): use sentence case for "{htext[:60]}"')
+            if doc_type == "essay" and len(hashes) in (2, 3):
+                issues.append(f'Section heading not allowed in essay (line {lineno}): "{line.strip()[:60]}"')
+            if doc_type == "tech-blog" and len(hashes) == 2:
+                h2_count += 1
+
+    if doc_type == "common":
+        seen_first_para = False
+        staccato_run = 0
+        for kind, body in blocks:
+            if kind != "para":
+                if staccato_run >= 3:
+                    warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+                staccato_run = 0
+                continue
+            p_sents = len(split_sentences(body, prof["sentence_split"]))
+            if not seen_first_para:
+                seen_first_para = True
+                if p_sents > 2:
+                    issues.append(f"Opening paragraph in common has {p_sents} sentences (max 2)")
+            if p_sents == 1:
+                staccato_run += 1
+            else:
+                if staccato_run >= 3:
+                    warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+                staccato_run = 0
+        if staccato_run >= 3:
+            warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
+
+    if doc_type == "tech-blog":
+        rng = cfg.get("length")
+        if rng and length >= rng[0] and not (3 <= h2_count <= 5):
+            warnings.append(f"tech-blog has {h2_count} ## sections (expected 3-5)")
+
+    return issues, warnings
+
+
 def main():
     langs = available_langs()
     ap = argparse.ArgumentParser(description="Plain-writing checker")
-    ap.add_argument("file")
+    ap.add_argument("file", nargs="?")
     ap.add_argument("--lang", default=None, choices=langs)
     ap.add_argument("--type", dest="doc_type", default=None,
                     help="tech-blog, essay, api-design, user-guide, common")
@@ -615,6 +1105,12 @@ def main():
                     help="path to PLAIN-WRITING.md (default: search the current folder, then its parents)")
     ap.add_argument("--short-brief", action="store_true",
                     help="use length_short when the type has it")
+    ap.add_argument("--source", default=None,
+                    help="path to source brief for number grounding check")
+    ap.add_argument("--rules", action="store_true",
+                    help="print compact limits and active banned phrases for (lang, type) and exit")
+    ap.add_argument("--scaffold", action="store_true",
+                    help="print localized template for api-design or user-guide and exit")
     args = ap.parse_args()
 
     proj, err = load_project_config(args.config)
@@ -654,9 +1150,30 @@ def main():
     unit, label = prof["unit"], prof["unit_label"]
     boundary = prof["boundary"]
 
+    if args.rules:
+        print(format_rules(lang, doc_type, prof, cfg))
+        return 0
+    if args.scaffold:
+        out = format_scaffold(lang, doc_type, prof)
+        if out is None:
+            print(f"--scaffold supports api-design and user-guide, not '{doc_type}'", file=sys.stderr)
+            return 2
+        print(out)
+        return 0
+    if not args.file:
+        print("Missing file path (or pass --rules / --scaffold)", file=sys.stderr)
+        return 2
+
     if not Path(args.file).is_file():
         print(f"File not found: {args.file}", file=sys.stderr)
         return 2
+    source_text = None
+    if args.source is not None:
+        source_path = Path(args.source)
+        if not source_path.is_file():
+            print(f"Source file not found: {args.source}", file=sys.stderr)
+            return 2
+        source_text = unicodedata.normalize("NFC", source_path.read_text(encoding="utf-8"))
     raw = unicodedata.normalize("NFC", Path(args.file).read_text(encoding="utf-8"))
     text = clean(raw)
     blocks = split_blocks(text, doc_type)
@@ -668,6 +1185,8 @@ def main():
     sent_lengths = []
     issues += report_issues(text, load_report_labels(lang))
     issues += hard_break_issues(raw)
+    if source_text is not None:
+        issues += source_grounding_issues(raw, source_text)
     pat_issues, pat_warnings = pattern_issues(raw, prof, doc_type)
     issues += pat_issues
     warnings += pat_warnings
@@ -714,6 +1233,7 @@ def main():
 
     lower = normalize_for_match(text, lang)
     banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    hints = load_banned_hints(lang)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
     for phrase in dict.fromkeys(banned_phrases + extra_banned):
         norm_phrase = normalize_for_match(phrase, lang)
@@ -721,7 +1241,9 @@ def main():
             continue
         c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
-            issues.append(f'Banned phrase "{phrase}": {c}x')
+            hint = lookup_hint(phrase, hints, lang)
+            suffix = f" -> use: {hint}" if hint else ""
+            issues.append(f'Banned phrase "{phrase}": {c}x{suffix}')
 
     for phrase in warn_phrases:
         norm_phrase = normalize_for_match(phrase, lang)
@@ -729,7 +1251,9 @@ def main():
             continue
         c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
         if c:
-            warnings.append(f'Ambiguous phrase "{phrase}": {c}x')
+            hint = lookup_hint(phrase, hints, lang)
+            suffix = f" -> use: {hint}" if hint else ""
+            warnings.append(f'Ambiguous phrase "{phrase}": {c}x{suffix}')
 
     if cfg["terms"] is not None:
         extra_terms = [str(t).strip().lower() for t in (proj.get("terms") or []) if str(t).strip()]
@@ -743,6 +1267,10 @@ def main():
     lw = length_warning(prof, length_range(cfg, args.short_brief), length)
     if lw:
         warnings.append(lw)
+
+    fmt_issues, fmt_warnings = formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg)
+    issues += fmt_issues
+    warnings += fmt_warnings
 
     avg = total / n_sent if n_sent else 0
     print(f"lang={lang} type={doc_type} | {total} {label} "

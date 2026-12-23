@@ -30,6 +30,16 @@
     "negative_parallel": "\\bkhông\\s+(?:chỉ|đơn thuần)\\b[^.!?;\\n]{1,80}\\bmà\\s+(?:còn|là)\\b"
   },
   "api_sections": ["Thông tin chung", "DTO và ánh xạ trường", "Endpoint", "Xử lý", "Lỗi", "Tác động kèm theo", "Mục còn mở"],
+  "api_rules": {
+    "dto_columns": ["Trường", "Hướng", "Kiểu", "Bắt buộc", "Ràng buộc"],
+    "dto_direction": ["Yêu cầu", "Phản hồi"],
+    "dto_required": ["Có", "Không"],
+    "conditional_prefix": "Có điều kiện",
+    "rfc_forbidden": ["cần phải", "sẽ phải", "được yêu cầu"],
+    "processing_prefix": "hệ thống phải",
+    "execution_order_labels": ["thứ tự kiểm tra", "thứ tự thực thi"],
+    "side_effects_none": "Không có"
+  },
   "types": {
     "tech-blog":  {"sentence": 28,   "paragraph": 3,    "length": [600, 800], "length_short": [300, 500], "terms": null},
     "essay":      {"sentence": 40,   "paragraph": 6,    "length": null,       "terms": null},

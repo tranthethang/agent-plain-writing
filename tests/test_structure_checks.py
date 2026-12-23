@@ -73,6 +73,77 @@ class ApiDesignTests(unittest.TestCase):
             table = dict(re.findall(r"^\| (.+?) \| (.+?) \|$", text, re.M))
             self.assertEqual([table[t] for t in sections("en")], sections(lang), lang)
 
+    def test_dto_columns_and_values(self):
+        t = sections("en")
+        bad_cols = spec(titles=t).replace(
+            f"## {t[1]}\n\nX",
+            f"## {t[1]}\n\n| Type | Field | Direction | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| string | x | Request | Yes | None |",
+        )
+        self.assert_issue(bad_cols, "DTO table columns mismatch")
+        bad_val = spec(titles=t).replace(
+            f"## {t[1]}\n\nX",
+            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| x | Sideways | string | Maybe | None |",
+        )
+        self.assert_issue(bad_val, "Invalid DTO Direction")
+        self.assert_issue(bad_val, "Invalid DTO Required")
+
+    def test_rfc_forbidden_and_processing_and_side_effects(self):
+        self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
+        self.assert_issue(
+            spec(processing="Execution order: TBD-1\n1. Check a.\n2. Check b."),
+            "Numbered steps in Processing",
+        )
+        t = sections("en")
+        side_prose = spec(titles=t).replace(f"## {t[5]}\n\nX", f"## {t[5]}\n\nThere are none documented.")
+        self.assert_issue(side_prose, "Side effects adds prose")
+        rep = spec(processing="- The system must a.\n- The system must b.\n- The system must c. TBD-1\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```")
+        r = run(rep, "api-design")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("Processing repeats", r.stdout)
+        self.assertIn("Mermaid block has only 2 node(s)", r.stdout)
+
+    def test_prose_structure_essay_and_common(self):
+        r_essay = run("## Section one\n\nA thought.\n", "essay")
+        self.assertEqual(r_essay.returncode, 1, r_essay.stdout)
+        self.assertIn("Section heading not allowed in essay", r_essay.stdout)
+
+        r_open = run("One. Two. Three.\n", "common")
+        self.assertEqual(r_open.returncode, 1, r_open.stdout)
+        self.assertIn("Opening paragraph in common has 3 sentences", r_open.stdout)
+
+        r_stac = run("One.\n\nTwo.\n\nThree.\n", "common")
+        self.assertEqual(r_stac.returncode, 0, r_stac.stdout)
+        self.assertIn("Staccato rhythm: 3", r_stac.stdout)
+
+    def test_rules_and_scaffold_modes(self):
+        r_rules = subprocess.run(
+            [sys.executable, str(CHECKER), "--rules", "--lang", "en", "--type", "user-guide"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_rules.returncode, 0, r_rules.stderr)
+        self.assertIn("steps_max=7", r_rules.stdout)
+        self.assertIn("configure", r_rules.stdout)
+        self.assertNotIn("leverage", r_rules.stdout)
+        self.assertNotIn("user-friendly", r_rules.stdout)
+
+        for lang in LANGS:
+            r_sc = subprocess.run(
+                [sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", "api-design"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(r_sc.returncode, 0, r_sc.stderr)
+            for heading in sections(lang):
+                self.assertIn(f"## {heading}", r_sc.stdout)
+            self.assertEqual(run(r_sc.stdout, "api-design", lang).returncode, 0)
+
+    def test_profile_api_rules_schema_parity(self):
+        keys = []
+        for lang in LANGS:
+            prof = json.loads((SHARED / "languages" / lang / "profile.json").read_text(encoding="utf-8"))
+            keys.append(set(prof["api_rules"].keys()))
+        self.assertEqual(keys[0], keys[1])
+        self.assertEqual(keys[1], keys[2])
+
 
 class UserGuideTests(unittest.TestCase):
     TABLE = "\n## If something goes wrong\n\n| You see | Do |\n|---|---|\n| A | B |\n"
