@@ -51,7 +51,7 @@ On limits and structure, `doc-types` wins over `skill-core.md`. On words and gra
 .
 ├── README.md
 ├── AGENTS.md                 # rules for editing this repo
-├── docs/{en,vi,ja}/          # this documentation
+├── docs/                     # this documentation
 ├── evals/                    # cases, smoke prompts, scorer, judge prompt
 ├── scripts/sync_shared.py    # builds skills/ from shared/
 ├── shared/                   # the only place to edit skill content

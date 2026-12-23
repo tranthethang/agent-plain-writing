@@ -130,7 +130,7 @@ They cover:
 - `TBD-n` statistics and short-brief length range in `evals/score.py`
 - Document-type set and checker default type
 - Table-cell, report-label, and `--short-brief` checks
-- "Units" tables in `README.md` and `docs/vi/README.md`
+- "Units" table in `README.md`
 - Shipped samples in `examples/` (`tests/test_examples_samples.py`)
 - Report marker in `evals/score.py`
 - Time and date token count

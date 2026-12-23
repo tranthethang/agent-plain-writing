@@ -35,7 +35,7 @@ python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.w
 
 ## Honest limits
 
-- Run outputs are saved in `evidence/` and tracked by git. Each run has its own summary in [evidence/](../../evidence/README.md). A run has mechanical scores only, so it does not prove that the skill improves writing.
+- Run outputs are saved in `evidence/` and tracked by git. Each run has its own summary in [evidence/](../evidence/README.md). A run has mechanical scores only, so it does not prove that the skill improves writing.
 - The cases in `evals/cases/` cover every document type. Which cases a run covered is in that run's `README.md`.
 - The judge is an AI. Its scores are not verified against human readers.
 - Cases use simulated data. To add a case from a real brief, see `evals/README.md`.

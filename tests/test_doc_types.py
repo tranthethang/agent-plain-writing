@@ -152,8 +152,8 @@ class CheckerFeatureTests(unittest.TestCase):
 
 class ParityTests(unittest.TestCase):
     def test_readme_units_match_profiles(self):
-        for path in (ROOT / "README.md", ROOT / "docs" / "vi" / "README.md"):
-            self.check_units(path.read_text(encoding="utf-8"), path.name)
+        path = ROOT / "README.md"
+        self.check_units(path.read_text(encoding="utf-8"), path.name)
 
     def check_units(self, readme, name):
         order = ["tech-blog", "essay", "api-design", "user-guide", "common"]

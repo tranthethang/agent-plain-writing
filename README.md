@@ -2,8 +2,6 @@
 
 AI models often write padded, abstract prose by default. I built five skills so AI writes short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`).
 
-For Vietnamese, see [docs/vi/README.md](docs/vi/README.md).
-
 |      |                                                                                          |
 | ---- | ---------------------------------------------------------------------------------------- |
 | Bad  | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
@@ -15,7 +13,7 @@ For Vietnamese, see [docs/vi/README.md](docs/vi/README.md).
 
 Five sub-skills (`agent-plain-writing-<type>`) enforce countable limits per language and type, with `agent-plain-writing-common` acting as the fallback for unclear requests. Each skill ships bad-to-good examples and a Python script that checks your draft against those limits.
 
-1. Install all five skills together (requires Node.js; manual steps are in [docs](docs/en/01-install.en.md)):
+1. Install all five skills together (requires Node.js; manual steps are in [docs/01-install.en.md](docs/01-install.en.md)):
 
 ```bash
 npx skills add tranthethang/agent-plain-writing -g
@@ -73,31 +71,34 @@ Two things to know before you rely on the numbers:
 - **Breaking change:** `--type blog` is now `--type tech-blog`, and the default `--type` is `common`.
 - **Two-layer rules and soft-ceiling rhythm checks:** Hard rules block fabrication, slop phrases, and inconsistencies; `sentence` and `paragraph` limits act as soft targets (warning above the soft target or on monotonous cadence, failing only above the `1.5x` hard ceiling). Pattern checks (`dash`, `negative_parallel`, `question_run`) allow controlled use in `tech-blog` and `essay`, while staying strict in `api-design`, `user-guide`, and `common`. The script does not judge voice. It warns only above the upper length limit, never asks for padding, and never fails a run on length alone.
 
-Our numeric limits are starting estimates, not verified standards. Each folder in [evidence/](evidence/README.md) holds raw outputs, `results.json`, and a summary. Each run uses one real agent on simulated cases (see [evals/README.md](evals/README.md)).
+Our numeric limits are starting estimates, not verified standards. Each folder in [evidence/](evidence/README.md) holds raw outputs and scores from simulated cases (see [evals/README.md](evals/README.md)):
 
-Those runs use checker scores without an AI judge or human review. Treat them as small samples, not proof.
+- **`evidence/v2/`** (`with_skill` run after v2 eval audit fixes): **18/18 PASS** in `evals/score.py` (`0` violations, `0` warnings, `0` `invented_numbers`, `0` TBD issues). Reuses `evidence/v1/` baselines and records full run metadata in [evidence/v2/with-skill-meta.json](evidence/v2/with-skill-meta.json) (`Gemini Helium (Medium)` / `antigravity`, one isolated subagent per case) and scores in [evidence/v2/results.json](evidence/v2/results.json).
+- Verified fixes over `v1`: Vietnamese `api_sections` (`Tác dụng phụ`, `Vấn đề còn mở`), standardized Response `Required` labels (`N/A` / `該当なし` / `Không áp dụng` without `—`), `essay` samples no longer echo the example thought and include `<!-- report -->` (3/3), `tech-blog` closings avoid forced imperative CTAs, `api-design-en` no longer echoes request JSON for `TBD` responses, `api-design-en`/`ja` flag `date` type as `TBD` with full-width `？` in `ja`, and `api-design-speed-ja` marks `status` as `enum`.
 
-Automated tests check `evals/score.py` stats, document types, default type, `--short-brief`, table cells, and report labels. They also check time/date counts, `PLAIN-WRITING.md` lookup, length warnings, `doc-types/`, Units tables, `examples/`, and `shared/` parity.
+These runs use mechanical checks and targeted audit review on one model/harness and simulated briefs without human review. Treat them as small samples, not proof.
+
+Automated tests check `evals/score.py` stats, document types, default type, `--short-brief`, table cells, and report labels. They also check time/date counts, `PLAIN-WRITING.md` lookup, length warnings, `doc-types/`, Units table, `examples/`, and `shared/` parity.
 
 GitHub Actions runs `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check` on Python 3.15.2. See `AGENTS.md` for manual checks.
 
 ## Documentation
 
-Each topic has one file per language under `docs/<lang>/`:
+Documentation is maintained in English under `docs/`:
 
-| #   | Topic       | English                            | Tiếng Việt                         | 日本語                             |
-| --- | ----------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| 00  | Overview    | [en](docs/en/00-overview.en.md)    | [vi](docs/vi/00-overview.vi.md)    | [ja](docs/ja/00-overview.ja.md)    |
-| 01  | Install     | [en](docs/en/01-install.en.md)     | [vi](docs/vi/01-install.vi.md)     | [ja](docs/ja/01-install.ja.md)     |
-| 02  | Usage       | [en](docs/en/02-usage.en.md)       | [vi](docs/vi/02-usage.vi.md)       | [ja](docs/ja/02-usage.ja.md)       |
-| 03  | Checker     | [en](docs/en/03-checker.en.md)     | [vi](docs/vi/03-checker.vi.md)     | [ja](docs/ja/03-checker.ja.md)     |
-| 04  | Customize   | [en](docs/en/04-customize.en.md)   | [vi](docs/vi/04-customize.vi.md)   | [ja](docs/ja/04-customize.ja.md)   |
-| 05  | Evals       | [en](docs/en/05-evals.en.md)       | [vi](docs/vi/05-evals.vi.md)       | [ja](docs/ja/05-evals.ja.md)       |
-| 06  | Limitations | [en](docs/en/06-limitations.en.md) | [vi](docs/vi/06-limitations.vi.md) | [ja](docs/ja/06-limitations.ja.md) |
+| #   | Topic       | File                                          |
+| --- | ----------- | --------------------------------------------- |
+| 00  | Overview    | [00-overview.en.md](docs/00-overview.en.md)   |
+| 01  | Install     | [01-install.en.md](docs/01-install.en.md)     |
+| 02  | Usage       | [02-usage.en.md](docs/02-usage.en.md)         |
+| 03  | Checker     | [03-checker.en.md](docs/03-checker.en.md)     |
+| 04  | Customize   | [04-customize.en.md](docs/04-customize.en.md) |
+| 05  | Evals       | [05-evals.en.md](docs/05-evals.en.md)         |
+| 06  | Limitations | [06-limitations.en.md](docs/06-limitations.en.md) |
 
 ## Contributing and license
 
-Read [AGENTS.md](AGENTS.md) before you edit anything so the three language folders stay parallel. Enable the `pre-commit` hook once after cloning so commits cannot leave `skills/` out of sync with `shared/`:
+Read [AGENTS.md](AGENTS.md) before you edit anything so the three language folders in `shared/languages/` stay parallel. Enable the `pre-commit` hook once after cloning so commits cannot leave `skills/` out of sync with `shared/`:
 
 ```bash
 git config core.hooksPath .githooks
