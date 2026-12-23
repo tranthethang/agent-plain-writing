@@ -1,6 +1,6 @@
 # 概要
 
-`agent-plain-writing` は AI エージェント向けの 6 つのスキルのセットです。ルーター 1 つと、文書タイプごとのサブスキル 5 つからなります。ベトナム語（`vi`）、英語（`en`）、日本語（`ja`）で、短く具体的な文章を書くよう AI に指示します。
+`agent-plain-writing` は AI エージェント向けの 5 つのスキルのセットです。文書タイプごとのサブスキル 5 つからなり、`agent-plain-writing-common` が種類不明時のフォールバックを兼ねます。ベトナム語（`vi`）、英語（`en`）、日本語（`ja`）で、短く具体的な文章を書くよう AI に指示します。
 
 ## 解決したい問題
 
@@ -19,8 +19,7 @@ AI の下書きには、次の欠点がよく出ます。
 
 ## 含まれるもの
 
-- **ルータースキル** `agent-plain-writing`：文書タイプと言語を選び、サブスキルに引き継ぎます。書き方のルールは持ちません。
-- **サブスキル 5 つ** `agent-plain-writing-<type>`：それぞれ基本ルールと手順（共通ルール 6 つと文体ファミリーごとのルール、下書き、チェック、修正の順）と、そのタイプの文体、構成、長さを持ちます。
+- **サブスキル 5 つ** `agent-plain-writing-<type>`：それぞれ基本ルールと手順（共通ルール 6 つと文体ファミリーごとのルール、下書き、チェック、修正の順）と、そのタイプの文体、構成、長さを持ちます。`agent-plain-writing-common` はお知らせ、回答の書き直し、種類が不明な依頼を扱い、ほかの 4 タイプへの引き継ぎ表を持ちます。
 - **2 つの文体ファミリーに 5 つの文書タイプ**：`plain`（`tech-blog`、`api-design`、`user-guide`、`common`）と `creative`（`essay`）。各タイプに `shared/doc-types/` のファイルがあります。
 - **3 つの言語フォルダ**：カウント単位、数値の上限、禁止表現、専門用語リスト、例文を収めます。
 - **チェックスクリプト** `check_style.py`（Python 3.15 以上、標準ライブラリのみ）。各サブスキルが自分のコピーを持ちます。
@@ -42,7 +41,7 @@ AI の下書きには、次の欠点がよく出ます。
 | 禁止表現 | `shared/languages/<lang>/banned.txt`（チェッカー用の一覧）、`banned-guide.md`（AI が読むファイル） |
 | 文法の落とし穴、人称と程度の語 | `shared/languages/<lang>/profile.md` |
 | 専門用語リスト | `shared/languages/<lang>/terms.txt` |
-| サブスキルへの振り分け | `skills/agent-plain-writing/SKILL.md` |
+| サブスキルへのフォールバック引き継ぎ | `shared/doc-types/common.md` |
 
 上限と構成では `doc-types` が `skill-core.md` に優先します。語句と文法では `languages` が `doc-types` に優先します。素材の外に何をどこまで足せるかでは、文体ファミリーと `doc-types` がコアルールに優先します。ただし、「No invention」（事実を作らない）ルールが定める事実は変わりません。完全な表は `AGENTS.md` にあります。
 
@@ -64,8 +63,7 @@ AI の下書きには、次の欠点がよく出ます。
 │   ├── templates/PLAIN-WRITING.example.md
 │   ├── references/           # staged-run.md, extend.md
 │   └── scripts/              # check_style.py, writing_run.py
-└── skills/                   # ルーター以外は生成物
-    ├── agent-plain-writing/              # ルーター：SKILL.md のみ
+└── skills/                   # 生成物
     └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/, references/
 ```
 

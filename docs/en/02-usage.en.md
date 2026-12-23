@@ -1,9 +1,9 @@
 # Usage
 
-Ask in plain words and give a good brief. Name the router `agent-plain-writing` when the type is unclear. Name a sub-skill such as `agent-plain-writing-api-design` when you know the type:
+Ask in plain words and give a good brief. Name a sub-skill such as `agent-plain-writing-api-design` when you know the type, or use `agent-plain-writing-common` when the type is unclear:
 
 ```
-Use agent-plain-writing to shorten this text: ...
+Use agent-plain-writing-common to shorten this text: ...
 Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...
 Rewrite this API design in English. Use the api-design template. Mark missing facts as `TBD-n`.
 Shorten this tech blog post. My own paragraph is attached as the model for rhythm.
@@ -13,13 +13,12 @@ Each file in `shared/doc-types/` lists the brief the AI needs for that type: sum
 
 ## Workflow the skills follow
 
-0. The router picks the document type and the language, then hands off to the sub-skill. A request that names a sub-skill skips the router.
 1. Pick the output language (`vi`, `en`, `ja`). It is the language of the text produced, not of the prompt.
-2. Read the sub-skill's own type section and that language's examples.
+2. Run `check_style.py --rules` (and `--scaffold` for `api-design` or `user-guide`), read `profile.md`, and read `examples/<type>.md` only when no author sample is given.
 3. Find the reader. Ask one question if unclear.
 4. Outline, for texts longer than about 400 words.
 5. Draft.
-6. Edit in a separate pass: cut, check the checklist, run the checker.
+6. Edit in a separate pass: run `check_style.py`, fix violations using inline hints, and review against `## Review lens`.
 7. Report the result and what had to be guessed. The report goes outside the document.
 
 ## Document types

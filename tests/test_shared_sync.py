@@ -37,12 +37,22 @@ class SharedSyncTests(unittest.TestCase):
             self.assertIsNotNone(m, f"{d.name}: description must be one quoted line with no inner quotes")
             self.assertLess(len(m.group(1)), 1024, d.name)
 
-    def test_router_holds_only_skill_md(self):
-        files = sorted(p.name for p in (SKILLS / "agent-plain-writing").iterdir())
-        self.assertEqual(files, ["SKILL.md"])
+    def test_no_router_skill_and_five_subskills(self):
+        self.assertFalse((SKILLS / "agent-plain-writing").exists())
+        names = [d.name for d in skill_dirs()]
+        self.assertEqual(
+            names,
+            [
+                "agent-plain-writing-api-design",
+                "agent-plain-writing-common",
+                "agent-plain-writing-essay",
+                "agent-plain-writing-tech-blog",
+                "agent-plain-writing-user-guide",
+            ],
+        )
 
     def test_language_file_sets_match(self):
-        for d in (p for p in skill_dirs() if p.name != "agent-plain-writing"):
+        for d in skill_dirs():
             sets = [sorted(str(p.relative_to(d / "languages" / l))
                            for p in (d / "languages" / l).rglob("*") if p.is_file())
                     for l in LANGS]
@@ -51,7 +61,7 @@ class SharedSyncTests(unittest.TestCase):
 
     def test_subskills_hold_only_matching_example(self):
         prefix = "agent-plain-writing-"
-        for d in (p for p in skill_dirs() if p.name != "agent-plain-writing"):
+        for d in skill_dirs():
             self.assertTrue(d.name.startswith(prefix), d.name)
             doc_type = d.name[len(prefix):]
             for lang in LANGS:
@@ -59,7 +69,7 @@ class SharedSyncTests(unittest.TestCase):
                 self.assertEqual(examples, [f"{doc_type}.md"], f"{d.name}/{lang}")
 
     def test_subskills_have_writing_run_script(self):
-        for d in (p for p in skill_dirs() if p.name != "agent-plain-writing"):
+        for d in skill_dirs():
             self.assertTrue((d / "scripts" / "check_style.py").is_file(), d.name)
             self.assertTrue((d / "scripts" / "writing_run.py").is_file(), d.name)
 

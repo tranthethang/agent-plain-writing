@@ -1,6 +1,6 @@
 # agent-plain-writing
 
-AI models often write padded, abstract prose by default. I built six skills so AI writes short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`).
+AI models often write padded, abstract prose by default. I built five skills so AI writes short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`).
 
 For Vietnamese, see [docs/vi/README.md](docs/vi/README.md).
 
@@ -13,18 +13,18 @@ For Vietnamese, see [docs/vi/README.md](docs/vi/README.md).
 
 ## Quick start
 
-One router skill picks the document type, and five sub-skills enforce countable limits per language and type. Each sub-skill ships bad-to-good examples and a Python script that checks your draft against those limits.
+Five sub-skills (`agent-plain-writing-<type>`) enforce countable limits per language and type, with `agent-plain-writing-common` acting as the fallback for unclear requests. Each skill ships bad-to-good examples and a Python script that checks your draft against those limits.
 
-1. Install all six skills together (requires Node.js; manual steps are in [docs](docs/en/01-install.en.md)):
+1. Install all five skills together (requires Node.js; manual steps are in [docs](docs/en/01-install.en.md)):
 
 ```bash
 npx skills add tranthethang/agent-plain-writing -g
 ```
 
-> **Antigravity IDE:** Run `npx skills add tranthethang/agent-plain-writing -a antigravity -g`. Confirm all six skills sit in `~/.gemini/config/skills/` (global) or `.agents/skills/` (project), then reload the IDE or open a new chat.
+> **Antigravity IDE:** Run `npx skills add tranthethang/agent-plain-writing -a antigravity -g`. Confirm all five skills sit in `~/.gemini/config/skills/` (global) or `.agents/skills/` (project), then reload the IDE or open a new chat.
 
-2. Prompt the router or call one sub-skill directly:
-   - `Use agent-plain-writing to shorten this text: ...` (router picks the type)
+2. Prompt a skill directly (or use `agent-plain-writing-common` when the type is unclear):
+   - `Use agent-plain-writing-common to shorten this text: ...` (fallback for notices or unclear requests)
    - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
    - `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
 

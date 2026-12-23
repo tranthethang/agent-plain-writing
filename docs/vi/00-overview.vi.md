@@ -1,6 +1,6 @@
 # Tổng quan
 
-`agent-plain-writing` là bộ sáu skill cho AI agent: một router và năm sub-skill, mỗi loại văn bản một sub-skill. Các skill yêu cầu AI viết văn bản ngắn, cụ thể bằng tiếng Việt (`vi`), tiếng Anh (`en`) hoặc tiếng Nhật (`ja`).
+`agent-plain-writing` là bộ năm skill cho AI agent, mỗi loại văn bản một sub-skill (`agent-plain-writing-common` đồng thời đóng vai trò fallback cho yêu cầu chưa rõ loại). Các skill yêu cầu AI viết văn bản ngắn, cụ thể bằng tiếng Việt (`vi`), tiếng Anh (`en`) hoặc tiếng Nhật (`ja`).
 
 ## Vấn đề
 
@@ -19,8 +19,7 @@ Thêm chữ "rõ ràng" hay "thân thiện" vào prompt không sửa được. S
 
 ## Gồm những gì
 
-- **Một skill router**, `agent-plain-writing`. Router chọn loại văn bản và ngôn ngữ rồi chuyển giao. Router không chứa quy tắc viết.
-- **Năm sub-skill**, `agent-plain-writing-<type>`. Mỗi sub-skill có quy tắc lõi và quy trình (6 quy tắc chung và quy tắc riêng cho từng nhóm giọng văn, viết nháp, kiểm tra rồi sửa), cùng giọng văn, cấu trúc và độ dài của loại đó.
+- **Năm sub-skill**, `agent-plain-writing-<type>`. Mỗi sub-skill có quy tắc lõi và quy trình (6 quy tắc chung và quy tắc riêng cho từng nhóm giọng văn, viết nháp, kiểm tra rồi sửa), cùng giọng văn, cấu trúc và độ dài của loại đó. `agent-plain-writing-common` xử lý thông báo, viết lại câu trả lời và yêu cầu chưa rõ loại (kèm bảng chuyển giao sang bốn loại còn lại).
 - **Năm loại văn bản trong hai nhóm giọng văn:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) và `creative` (`essay`). Mỗi loại có một file trong `shared/doc-types/`.
 - **Ba thư mục ngôn ngữ** chứa đơn vị đếm, giới hạn số, cụm từ cấm, danh sách thuật ngữ và ví dụ.
 - **Một script kiểm tra**, `check_style.py` (Python 3.15+, chỉ dùng thư viện chuẩn). Mỗi sub-skill giữ một bản sao riêng.
@@ -42,7 +41,7 @@ Mỗi thông tin có một file chủ trong `shared/`. File khác chỉ trỏ t�
 | Cụm từ cấm | `shared/languages/<lang>/banned.txt` (danh sách cho checker), `banned-guide.md` (AI đọc file này) |
 | Bẫy ngữ pháp, đại từ, từ chỉ mức độ | `shared/languages/<lang>/profile.md` |
 | Danh sách thuật ngữ | `shared/languages/<lang>/terms.txt` |
-| Định tuyến giữa các sub-skill | `skills/agent-plain-writing/SKILL.md` |
+| Chuyển giao fallback giữa các sub-skill | `shared/doc-types/common.md` |
 
 Về giới hạn và cấu trúc, `doc-types` thắng `skill-core.md`. Về từ ngữ và ngữ pháp, `languages` thắng `doc-types`. Về mức được thêm ngoài nguồn, họ văn và `doc-types` thắng core rules; các dữ kiện thuộc quy tắc "No invention" (không bịa) thì không bao giờ đổi. Bảng đầy đủ nằm trong `AGENTS.md`.
 
@@ -64,8 +63,7 @@ Về giới hạn và cấu trúc, `doc-types` thắng `skill-core.md`. Về t�
 │   ├── templates/PLAIN-WRITING.example.md
 │   ├── references/           # staged-run.md, extend.md
 │   └── scripts/              # check_style.py, writing_run.py
-└── skills/                   # được sinh ra, trừ router
-    ├── agent-plain-writing/              # router: chỉ có SKILL.md
+└── skills/                   # được sinh ra
     └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/, references/
 ```
 

@@ -1,6 +1,6 @@
 # Overview
 
-`agent-plain-writing` is a set of six agent skills: a router and five sub-skills, one for each document type. They tell an AI to write short, concrete text in Vietnamese (`vi`), English (`en`) or Japanese (`ja`).
+`agent-plain-writing` is a set of five agent skills, one for each document type (`agent-plain-writing-common` also serves as the fallback for unclear requests). They tell an AI to write short, concrete text in Vietnamese (`vi`), English (`en`) or Japanese (`ja`).
 
 ## The problem
 
@@ -19,8 +19,7 @@ Words such as "clear" or "friendly" in a prompt do not fix this. The skill uses 
 
 ## What is in it
 
-- **A router skill,** `agent-plain-writing`. It picks the document type and the language, then hands off. It holds no writing rules.
-- **Five sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family, draft, check, then fix) and the voice, structure and length of its type.
+- **Five sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family, draft, check, then fix) and the voice, structure and length of its type. `agent-plain-writing-common` handles notices, reply rewrites, and unclear requests (with a handoff table to the other four types).
 - **Five document types in two voice families:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`). Each type has a file in `shared/doc-types/`.
 - **Three language folders** with the unit, numeric limits, banned phrases, jargon list and examples.
 - **A checker script**, `check_style.py` (Python 3.15+, standard library only). Each sub-skill holds its own copy.
@@ -42,7 +41,7 @@ Each fact has one owner file in `shared/`. Other files point to it. The `SKILL.m
 | Banned phrases | `shared/languages/<lang>/banned.txt` (checker list), `banned-guide.md` (what the agent reads) |
 | Grammar traps, pronoun and level words | `shared/languages/<lang>/profile.md` |
 | Jargon list | `shared/languages/<lang>/terms.txt` |
-| Routing between sub-skills | `skills/agent-plain-writing/SKILL.md` |
+| Fallback handoff between sub-skills | `shared/doc-types/common.md` |
 
 On limits and structure, `doc-types` wins over `skill-core.md`. On words and grammar, `languages` wins over `doc-types`. On how much a text may add beyond the source, the voice family and `doc-types` win over the core rules; the facts under the "No invention" rule never change. The full table is in `AGENTS.md`.
 
@@ -64,8 +63,7 @@ On limits and structure, `doc-types` wins over `skill-core.md`. On words and gra
 │   ├── templates/PLAIN-WRITING.example.md
 │   ├── references/           # staged-run.md, extend.md
 │   └── scripts/              # check_style.py, writing_run.py
-└── skills/                   # generated, except the router
-    ├── agent-plain-writing/              # router: SKILL.md only
+└── skills/                   # generated
     └── agent-plain-writing-<type>/       # SKILL.md, languages/, scripts/, templates/, references/
 ```
 
