@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Mechanical scorer and judge-prompt builder for agent-plain-writing evals.
+"""Mechanical scorer for agent-plain-writing evals.
 
 Usage:
     python3 evals/score.py evals/cases/tech-blog-en.md output.md
-    python3 evals/score.py evals/cases/tech-blog-en.md output.md --judge-prompt
 """
 import argparse
 import json
@@ -15,7 +14,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "shared" / "scripts"
-JUDGE_TEMPLATE = Path(__file__).resolve().parent / "judge-prompt.md"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import check_style  # noqa: E402
@@ -178,25 +176,11 @@ def score_case(case_path, output_path):
     }
 
 
-def build_judge_prompt(case_path, output_path):
-    """Render evals/judge-prompt.md with the case and candidate output."""
-    tmpl = JUDGE_TEMPLATE.read_text(encoding="utf-8")
-    case_text = Path(case_path).read_text(encoding="utf-8")
-    output_text = Path(output_path).read_text(encoding="utf-8")
-    return tmpl.replace("{{CASE}}", case_text).replace("{{OUTPUT}}", output_text)
-
-
 def main():
     ap = argparse.ArgumentParser(description="Score an eval output against a case.")
     ap.add_argument("case", help="Path to case markdown file")
     ap.add_argument("output", help="Path to generated output markdown file")
-    ap.add_argument("--judge-prompt", action="store_true",
-                    help="Print the rendered AI judge prompt instead of JSON")
     args = ap.parse_args()
-
-    if args.judge_prompt:
-        print(build_judge_prompt(args.case, args.output))
-        return 0
 
     result = score_case(args.case, args.output)
     print(json.dumps(result, ensure_ascii=False, indent=2))
