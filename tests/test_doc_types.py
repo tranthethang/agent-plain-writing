@@ -158,7 +158,11 @@ class ParityTests(unittest.TestCase):
     def check_units(self, readme, name):
         order = ["tech-blog", "essay", "api-design", "user-guide", "common"]
         for lang in LANGS:
-            row = next(l for l in readme.splitlines() if l.startswith(f"| `{lang}` |"))
+            row = next(
+                l for l in readme.splitlines()
+                if l.lstrip().startswith("|")
+                and l.strip().strip("|").split("|")[0].strip() == f"`{lang}`"
+            )
             cells = [c.strip() for c in row.strip("|").split("|")][2:]
             want = [
                 f"{profile(lang)['types'][t]['sentence']} / {profile(lang)['types'][t]['paragraph']}"

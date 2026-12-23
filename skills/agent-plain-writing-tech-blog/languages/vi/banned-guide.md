@@ -34,6 +34,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | trong thời gian tới, về lâu dài | bỏ, hoặc nêu thời hạn từ nguồn | |
 | không đơn thuần là, không chỉ đơn giản là | nói thẳng nó là gì | |
 | nâng tầm, kiến tạo, khai phá, hiện thực hóa, góp phần *(warn)* | động từ cụ thể (tạo, mở, giúp, làm) | |
+| an toàn *(warn)* | tiêu chí đo được | Giữ cảnh báo vì hay gặp trong cụm như "khóa an toàn" |
 
 ## Từ mơ hồ trong API design
 
@@ -45,7 +46,6 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | nhanh chóng, dễ dàng | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, ghi `TBD-n` trong spec, hoặc bỏ từ |
 | linh hoạt | nói cấu hình được gì, bằng cách nào |
 | hiệu quả | tiêu chí đo được |
-| an toàn *(warn)* | tiêu chí đo được (giữ cảnh báo vì hay gặp trong cụm như "khóa an toàn") |
 
 ## Từ hay gặp trong user guide
 
