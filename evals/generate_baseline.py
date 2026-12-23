@@ -252,6 +252,57 @@ def call_gemini_api(
     raise last_error or RuntimeError("Gemini API request failed.")
 
 
+def render_prompt_pack(cases, run_name, scope):
+    """Render the manual IDE prompt pack markdown for a list of cases."""
+    lines = [
+        f"# Manual IDE Prompt Pack (`{run_name}`)",
+        "",
+        f"Scope: `{scope}` ({len(cases)} cases). Harness: Antigravity or Claude Code (`with_skill`).",
+        "",
+        "Run each prompt below in a fresh IDE agent session with the `agent-plain-writing` skills installed.",
+        "Each block uses the same shared prompt template as the Gemini HTTP API baseline branch.",
+        "Save any post-check report after a `<!-- report -->` line at the end of the file.",
+        "",
+    ]
+    for case_path in cases:
+        case_name = Path(case_path).stem
+        target = f"evidence/{run_name}/{case_name}.with_skill.md"
+        block = render_manual_prompt(case_path, run_name).rstrip()
+        lines.extend(
+            [
+                f"## {case_name}",
+                "",
+                f"Target: `{target}`",
+                "",
+                "```text",
+                block,
+                "```",
+                "",
+            ]
+        )
+    return "\n".join(lines)
+
+
+def display_path(path):
+    """Format path relative to ROOT when possible, otherwise absolute."""
+    try:
+        return str(Path(path).relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def write_prompt_pack(run_dir, cases, run_name, scope):
+    """Write evidence/<run>/prompts.md and return its path."""
+    target_dir = Path(run_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / "prompts.md"
+    out_path.write_text(
+        render_prompt_pack(cases, run_name, scope),
+        encoding="utf-8",
+    )
+    return out_path
+
+
 def default_run_name():
     """Return a UTC timestamp folder name for a new eval run."""
     return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -302,6 +353,11 @@ def parse_args(argv=None):
         action="store_true",
         help="Print selected cases, target paths, and model without network calls.",
     )
+    parser.add_argument(
+        "--prompts-only",
+        action="store_true",
+        help="Write evidence/<run>/prompts.md only, without requiring GEMINI_API_KEY.",
+    )
     return parser.parse_args(argv)
 
 
@@ -317,8 +373,17 @@ def main(argv=None):
         print(f"model: {model}")
         print(f"scope: {scope} ({len(cases)} cases)")
         print(f"run: {run_name}")
-        for case_path in cases:
-            print(f"  {case_path.stem} -> evidence/{run_name}/{case_path.stem}.without_skill.md")
+        print(f"  prompts -> evidence/{run_name}/prompts.md")
+        if not args.prompts_only:
+            for case_path in cases:
+                print(
+                    f"  {case_path.stem} -> evidence/{run_name}/{case_path.stem}.without_skill.md"
+                )
+        return 0
+
+    if args.prompts_only:
+        prompts_path = write_prompt_pack(run_dir, cases, run_name, scope)
+        print(f"prompts: {display_path(prompts_path)} ({len(cases)} cases)")
         return 0
 
     if not api_key:
@@ -330,6 +395,8 @@ def main(argv=None):
         return 2
 
     run_dir.mkdir(parents=True, exist_ok=True)
+    prompts_path = write_prompt_pack(run_dir, cases, run_name, scope)
+    print(f"prompts: {display_path(prompts_path)} ({len(cases)} cases)")
     meta = {
         "model": model,
         "temperature": args.temperature,
@@ -344,8 +411,8 @@ def main(argv=None):
         name = case_path.stem
         out_path = run_dir / f"{name}.without_skill.md"
         if out_path.exists() and not args.force:
-            print(f"skip: {name} (exists: {out_path.relative_to(ROOT)})")
-            meta["cases"][name] = {"status": "skipped", "output": str(out_path.relative_to(ROOT))}
+            print(f"skip: {name} (exists: {display_path(out_path)})")
+            meta["cases"][name] = {"status": "skipped", "output": display_path(out_path)}
             continue
         try:
             text = call_gemini_api(
@@ -355,8 +422,8 @@ def main(argv=None):
                 temperature=args.temperature,
             )
             out_path.write_text(text, encoding="utf-8")
-            print(f"ok: {name} -> {out_path.relative_to(ROOT)}")
-            meta["cases"][name] = {"status": "written", "output": str(out_path.relative_to(ROOT))}
+            print(f"ok: {name} -> {display_path(out_path)}")
+            meta["cases"][name] = {"status": "written", "output": display_path(out_path)}
         except Exception as exc:
             message = redact_secret(exc, api_key)
             print(f"error: {name}: {message}", file=sys.stderr)

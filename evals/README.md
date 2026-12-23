@@ -28,7 +28,12 @@ Each file in `cases/` (`<type>-<lang>.md`) has:
 
 ## Running the eval
 
-A real agent writes each output. No script calls an API.
+Evals use a two-branch workflow that shares one prompt template from `evals/generate_baseline.py`:
+
+- **Baseline (`without_skill`):** generated via the Gemini HTTP API (`urllib.request`, default model `gemini-4-helium`). Writes `evidence/<run>/<case>.without_skill.md` and `evidence/<run>/baseline-meta.json`.
+- **Skill (`with_skill`):** generated manually in Antigravity or Claude Code using the copy-pasteable prompt pack in `evidence/<run>/prompts.md`. Writes `evidence/<run>/<case>.with_skill.md`.
+
+Automated pairwise comparison between `without_skill` and `with_skill` is kept separate from this script.
 
 1. Local gate. Both commands must exit `0`:
    ```bash
@@ -39,10 +44,20 @@ A real agent writes each output. No script calls an API.
    ```bash
    npx skills add tranthethang/agent-plain-writing -g
    ```
-3. Create `evidence/<run>/`, where `<run>` is a timestamp such as `20261124-101500`.
-4. Run the prompts in your agent. Use a fresh session for each prompt.
-   - Smoke set: the 5 prompts in `evals/smoke-prompts.md`. Run it after every change to a skill.
-   - Full set: one prompt for every file in `cases/`. Use the form of a smoke prompt. Give the same output rule: write the document to `evidence/<run>/<case>.with_skill.md`, where `<case>` is the case file name without `.md`.
+3. Choose a run folder name such as `20261124-101500`.
+4. Generate the manual prompt pack (no API key required):
+   ```bash
+   python3 evals/generate_baseline.py --run <run> --prompts-only
+   # add --all for all 18 cases instead of the 5 smoke cases
+   ```
+5. Optional: generate the `without_skill` baseline via Gemini HTTP API (reads `GEMINI_API_KEY` and optional `GEMINI_API_MODEL` from env or `evals/.env`; skips existing files unless `--force` is set):
+   ```bash
+   python3 evals/generate_baseline.py --run <run> --dry-run
+   python3 evals/generate_baseline.py --run <run>
+   ```
+6. Run the prompts from `evidence/<run>/prompts.md` in Antigravity or Claude Code. Use a fresh session for each prompt and write each output to `evidence/<run>/<case>.with_skill.md`.
+   - Smoke set: the 5 default cases (`common-vi`, `api-design-en`, `tech-blog-ja`, `essay-vi`, `user-guide-ja`). Run it after every change to a skill.
+   - Full set: all 18 files in `cases/` with `--all`.
 5. Score each output and save the list of results in `evidence/<run>/results.json`:
    ```bash
    python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md

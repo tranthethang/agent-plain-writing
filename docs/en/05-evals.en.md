@@ -6,18 +6,25 @@
 |---|---|
 | `cases/` | 18 cases: `tech-blog`, `essay`, `api-design`, `user-guide`, and `common`, each in `vi`, `en`, `ja`, plus 3 extra `api-design-speed` cases. All data is simulated |
 | `smoke-prompts.md` | The Smoke set: 5 prompts for a quick check after a change |
+| `generate_baseline.py` | Generates `without_skill` baseline outputs via Gemini HTTP API (default `gemini-4-helium`) and writes the matching manual prompt pack `evidence/<run>/prompts.md` |
 | `score.py` | Mechanical scorer. Counts numbers not found in the case, and for `api-design` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline` |
 | `judge-prompt.md` | Prompt for an AI judge (clarity, coverage, and per-type semantic checks for `api-design`, `tech-blog`, `essay`, `user-guide`, and `common`) |
 
 ## Workflow
 
-No script calls an API. A real agent writes each output.
+Evals use two branches that share one prompt template from `evals/generate_baseline.py`:
+
+- **Baseline (`without_skill`):** `generate_baseline.py` calls the Gemini HTTP API (`GEMINI_API_KEY` from env or `evals/.env`) and writes `evidence/<run>/<case>.without_skill.md` plus `evidence/<run>/baseline-meta.json`.
+- **Skill (`with_skill`):** run the generated prompts from `evidence/<run>/prompts.md` manually in Antigravity or Claude Code to produce `evidence/<run>/<case>.with_skill.md`.
+
+Automated pairwise comparison between the two branches stays separate.
 
 1. Local gate: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
 2. Install all six skills: `npx skills add tranthethang/agent-plain-writing -g`.
-3. Create `evidence/<run>/`.
-4. Run the prompts in your agent. The Smoke set is `evals/smoke-prompts.md`. The Full set is every file in `evals/cases/`. Each prompt tells the agent to write its output to `evidence/<run>/<case>.with_skill.md`.
-5. Score each output and save the results in `evidence/<run>/results.json`:
+3. Generate the prompt pack (no API key needed): `python3 evals/generate_baseline.py --run <run> --prompts-only` (add `--all` for all 18 cases).
+4. Optional: run the API baseline: `python3 evals/generate_baseline.py --run <run>` (supports `--dry-run`, `--force`, `--model`, `--temperature`).
+5. Run the prompts from `evidence/<run>/prompts.md` in your IDE agent. Each prompt writes its output to `evidence/<run>/<case>.with_skill.md`.
+6. Score each output and save the results in `evidence/<run>/results.json`:
 
 ```bash
 python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md
