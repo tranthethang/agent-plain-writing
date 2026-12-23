@@ -130,6 +130,25 @@ class TestGeminiBaselineRunner(unittest.TestCase):
             self.assertFalse((tmp_path / "no-key").exists())
         self.assertIn("GEMINI_API_KEY", stderr.getvalue())
 
+    def test_run_name_traversal_exits_nonzero_and_writes_no_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            evidence_dir = tmp_path / "evidence"
+            evidence_dir.mkdir()
+            for bad_name in ("../escape", str(tmp_path / "abs-escape"), "."):
+                stderr = io.StringIO()
+                with (
+                    mock.patch.object(gb, "EVIDENCE_DIR", evidence_dir),
+                    mock.patch.object(gb, "ENV_FILE", tmp_path / "missing.env"),
+                    mock.patch.dict(os.environ, {}, clear=True),
+                    redirect_stderr(stderr),
+                ):
+                    rc = gb.main(["--run", bad_name, "--prompts-only"])
+                self.assertEqual(rc, 2)
+                self.assertIn("--run", stderr.getvalue())
+            self.assertFalse((tmp_path / "escape").exists())
+            self.assertFalse((tmp_path / "abs-escape").exists())
+
     def test_success_writes_outputs_and_metadata_without_secret(self):
         secret = "AIza-super-secret-test-key"
         with tempfile.TemporaryDirectory() as tmp:

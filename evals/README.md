@@ -58,7 +58,7 @@ Automated pairwise comparison between `without_skill` and `with_skill` is kept s
 6. Run the prompts from `evidence/<run>/prompts.md` in Antigravity or Claude Code. Use a fresh session for each prompt and write each output to `evidence/<run>/<case>.with_skill.md`.
    - Smoke set: the 5 default cases (`common-vi`, `api-design-en`, `tech-blog-ja`, `essay-vi`, `user-guide-ja`). Run it after every change to a skill.
    - Full set: all 18 files in `cases/` with `--all`.
-5. Score each output and save the list of results in `evidence/<run>/results.json`:
+7. Score each output and save the list of results in `evidence/<run>/results.json`:
    ```bash
    python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md
    ```
@@ -76,9 +76,9 @@ Automated pairwise comparison between `without_skill` and `with_skill` is kept s
    print(json.dumps(rows, ensure_ascii=False, indent=2))
    PY
    ```
-6. `score.py` drops the report after the last `<!-- report -->` line outside code fences, so only the document is scored. A `---` line cuts nothing.
-7. To print an AI judge prompt for one output:
+8. `score.py` drops the report after the last `<!-- report -->` line outside code fences, so only the document is scored. A `---` line cuts nothing.
+9. To print an AI judge prompt for one output:
    ```bash
    python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md --judge-prompt
    ```
-8. `score.py` counts a number as sourced when it appears in the case or equals the item count of one list in the case. For `api-design` it also reports `tbd_ids`, `tbd_without_question` (ids with no `- TBD-n:` line), `tbd_in_code` (ids inside a fenced block), `tbd_duplicate_questions` (groups of ids that ask the same normalized question), and `tbd_without_inline` (ids that have an Open items question but appear in no section). The judge prompt adds semantic keys by type. For `api-design`: `invented_gaps`, `lost_rules`, `repeated_facts`, `misframed_tbd` and `template_violations`. For `tech-blog`: `narrator_shift`, `lost_causal_link` and `mismatched_comparison`. For `essay`: `explained_ending`, `flat_restatement` and `no_inner_voice`.
+10. `score.py` counts a number as sourced when it appears in the case or equals the item count of one list in the case. For `api-design` it also reports `tbd_ids`, `tbd_without_question` (ids with no `- TBD-n:` line), `tbd_in_code` (ids inside a fenced block), `tbd_duplicate_questions` (groups of ids that ask the same normalized question), and `tbd_without_inline` (ids that have an Open items question but appear in no section). The judge prompt adds semantic keys by type. For `api-design`: `invented_gaps`, `lost_rules`, `repeated_facts`, `misframed_tbd` and `template_violations`. For `tech-blog`: `narrator_shift`, `lost_causal_link` and `mismatched_comparison`. For `essay`: `explained_ending`, `flat_restatement` and `no_inner_voice`.

@@ -303,6 +303,17 @@ def write_prompt_pack(run_dir, cases, run_name, scope):
     return out_path
 
 
+def resolve_run_dir(run_name, evidence_dir=EVIDENCE_DIR):
+    """Return a validated run directory strictly inside evidence_dir."""
+    if not run_name or Path(run_name).is_absolute():
+        raise ValueError(f"Invalid --run name: {run_name!r}")
+    base = Path(evidence_dir).resolve()
+    candidate = (base / run_name).resolve()
+    if candidate == base or not candidate.is_relative_to(base):
+        raise ValueError(f"--run must stay inside {base}: {run_name!r}")
+    return candidate
+
+
 def default_run_name():
     """Return a UTC timestamp folder name for a new eval run."""
     return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -366,7 +377,11 @@ def main(argv=None):
     cases = load_cases(include_all=args.all)
     scope = "all" if args.all else "smoke"
     run_name = args.run or default_run_name()
-    run_dir = EVIDENCE_DIR / run_name
+    try:
+        run_dir = resolve_run_dir(run_name, evidence_dir=EVIDENCE_DIR)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
     api_key, model = resolve_config(model_override=args.model)
 
     if args.dry_run:
