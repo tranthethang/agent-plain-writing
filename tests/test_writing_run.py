@@ -219,6 +219,25 @@ class EnforcedCheckTests(unittest.TestCase):
                 self.assertEqual(r.returncode, 2)
                 self.assertEqual(list(self.root.iterdir()), [])
 
+    def test_stage_rejects_unknown_language_and_type(self):
+        run_dir = self.new_run()
+        for opt, val in (("--lang", "fr"), ("--type", "nope")):
+            with self.subTest(opt=opt, val=val):
+                r = run_cli("stage", str(run_dir), "pitch", opt, val)
+                self.assertEqual(r.returncode, 2)
+        self.assertEqual(self.event_names(run_dir), ["run_created"])
+
+    def test_relative_traversal_is_rejected(self):
+        self.new_run()
+        outside = self.root / ".plain-writing" / "outside-run"
+        outside.mkdir(parents=True, exist_ok=True)
+        (outside / "events.jsonl").write_text('{"event": "run_created"}\n', encoding="utf-8")
+        for args in (("status", "../outside-run"), ("stage", "../outside-run", "pitch")):
+            with self.subTest(cmd=args[0]):
+                r = run_cli(*args, "--root", str(self.root))
+                self.assertEqual(r.returncode, 2)
+                self.assertIn("Run not found", r.stderr)
+
     def test_git_ignores_the_run_folder(self):
         subprocess.run(["git", "init", "-q", str(self.root)], check=True)
         self.new_run()
