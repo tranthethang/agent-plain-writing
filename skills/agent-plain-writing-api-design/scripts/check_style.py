@@ -924,7 +924,7 @@ _SCAFFOLD_TEXT = {
     },
     "vi": {
         "api_id_cols": ("Trường", "Giá trị"),
-        "api_dto_cols": ("Trường", "Chiều", "Kiểu", "Bắt buộc", "Ràng buộc"),
+        "api_dto_cols": ("Trường", "Hướng", "Kiểu", "Bắt buộc", "Ràng buộc"),
         "api_err_cols": ("Điều kiện", "Mã", "Thông báo"),
         "api_tbd": "TBD-1",
         "guide_title": "Tiêu đề thao tác",
@@ -934,7 +934,7 @@ _SCAFFOLD_TEXT = {
     },
     "ja": {
         "api_id_cols": ("項目", "値"),
-        "api_dto_cols": ("フィールド", "方向", "型", "必須", "制約"),
+        "api_dto_cols": ("項目", "方向", "型", "必須", "制約"),
         "api_err_cols": ("条件", "コード", "メッセージ"),
         "api_tbd": "TBD-1",
         "guide_title": "手順タイトル",

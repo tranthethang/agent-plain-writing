@@ -115,6 +115,10 @@ class ApiDesignTests(unittest.TestCase):
         self.assertEqual(r_stac.returncode, 0, r_stac.stdout)
         self.assertIn("Staccato rhythm: 3", r_stac.stdout)
 
+        body = " ".join(["word"] * 610)
+        r_tb = run(f"## One\n\n{body}.\n", "tech-blog")
+        self.assertIn("tech-blog has 1 ## sections (expected 3-5)", r_tb.stdout)
+
     def test_rules_and_scaffold_modes(self):
         r_rules = subprocess.run(
             [sys.executable, str(CHECKER), "--rules", "--lang", "en", "--type", "user-guide"],
