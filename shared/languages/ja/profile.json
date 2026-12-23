@@ -33,7 +33,7 @@
   "api_rules": {
     "dto_columns": ["項目", "方向", "型", "必須", "制約"],
     "dto_direction": ["リクエスト", "レスポンス"],
-    "dto_required": ["必須", "任意", "なし"],
+    "dto_required": ["必須", "任意", "該当なし", "なし"],
     "conditional_prefix": "条件付き",
     "rfc_forbidden": ["する必要がある", "求められる", "べきである"],
     "processing_prefix": "システムは",

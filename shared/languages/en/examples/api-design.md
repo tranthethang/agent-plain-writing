@@ -191,19 +191,23 @@ sequenceDiagram
 | `starts_at` | Request | datetime | Yes | The start must be in the future; at most `TBD-1` days ahead |
 | `minutes` | Request | integer | Yes | 30 to 240, in steps of 30 |
 | `note` | Request | string | No | at most 200 characters |
-| `reservation_id` | Response | uuid | None | None |
-| `status` | Response | string | None | None |
-| `ends_at` | Response | datetime | None | None |
+| `reservation_id` | Response | uuid | Yes | None |
+| `status` | Response | string | Yes | None |
+| `ends_at` | Response | datetime | Yes | None |
 
 ## Endpoint
 
 Request:
 
-    {"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+```json
+{"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+```
 
 Response, status 201:
 
-    {"reservation_id": "rv-88", "status": "CONFIRMED", "ends_at": "2026-12-01T10:00:00Z"}
+```json
+{"reservation_id": "rv-88", "status": "CONFIRMED", "ends_at": "2026-12-01T10:00:00Z"}
+```
 
 ## Processing
 
