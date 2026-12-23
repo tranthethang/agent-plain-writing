@@ -278,22 +278,101 @@ def lines_outside_fences(raw):
 BARE_TBD_RE = re.compile(r"(?<![A-Za-z0-9])TBD(?!-\d|[A-Za-z0-9])")
 
 
+def _split_md_row(line):
+    """Split a markdown table row into stripped cell strings."""
+    s = line.strip()
+    inner = s[1:-1] if s.startswith("|") and s.endswith("|") else s.lstrip("|")
+    return [c.strip() for c in re.split(r"(?<!\\)\|", inner)]
+
+
+def _is_sep_row(cells):
+    return all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c)
+
+
+def _count_mermaid_nodes(block):
+    """Count distinct node/participant identifiers in a mermaid diagram block."""
+    nodes = set()
+    for line in block.splitlines():
+        s = line.strip()
+        if not s or s.startswith("%%"):
+            continue
+        pm = re.match(r"^(?:participant|actor)\s+([A-Za-z0-9_]+)", s, re.IGNORECASE)
+        if pm:
+            nodes.add(pm.group(1))
+            continue
+        sm = re.match(r"^([A-Za-z0-9_]+)\s*(?:-->>?|->>?)\s*([A-Za-z0-9_]+)", s)
+        if sm:
+            nodes.add(sm.group(1))
+            nodes.add(sm.group(2))
+            continue
+        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:\[|\(|\{)", s):
+            nodes.add(m.group(1))
+        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:-->|---|-\.->|==>)\s*([A-Za-z0-9_]+)", s):
+            nodes.add(m.group(1))
+            nodes.add(m.group(2))
+    return len(nodes)
+
+
+def _section_lines(raw, section_names):
+    """Collect (lineno, line) pairs per canonical section name outside fenced code blocks."""
+    known = {t.lower(): t for t in section_names}
+    sections = {}
+    current = None
+    for lineno, line in lines_outside_fences(raw):
+        m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
+        if m:
+            h = m.group(1).strip().lower()
+            current = known.get(h)
+            if current is not None:
+                sections.setdefault(current, [])
+            continue
+        if current is not None:
+            sections[current].append((lineno, line))
+    return sections
+
+
+def _is_allowed_dto_val(val, allowed_low, cond_prefix_low):
+    v = val.strip().strip("`").strip()
+    vl = v.lower()
+    if not v or re.fullmatch(r"TBD-\d+", v):
+        return True
+    if vl in allowed_low:
+        return True
+    if cond_prefix_low and vl.startswith(cond_prefix_low):
+        return True
+    return False
+
+
 def api_design_issues(raw, prof):
     """Check the fixed API template. Return (issues, warnings).
 
     A text with no template heading is a fragment, so only its tables and `TBD` marks are checked."""
     issues, warnings, headings = [], [], []
+    rules = prof.get("api_rules") or {}
+    boundary = prof["boundary"]
+    rfc_forbidden = rules.get("rfc_forbidden") or []
+
     for lineno, line in lines_outside_fences(raw):
         if BARE_TBD_RE.search(line):
             issues.append(f"Bare TBD (line {lineno}): use TBD-1, TBD-2 with a question")
         s = line.strip()
         if s.startswith("|"):
-            cells = re.split(r"(?<!\\)\|", s[1:-1] if s.endswith("|") else s[1:])
+            cells = _split_md_row(s)
             if any(not c.strip() for c in cells):
                 issues.append(f"Empty table cell (line {lineno})")
         m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
         if m:
             headings.append(m.group(1).strip())
+        line_low = line.lower()
+        for syn in rfc_forbidden:
+            pat = phrase_pattern(syn.lower(), boundary, end_boundary=boundary)
+            if re.search(pat, line_low):
+                issues.append(f'Forbidden RFC 2119 synonym "{syn}" (line {lineno})')
+
+    for mm in re.finditer(r"```mermaid\s*\n(.*?)```", raw, flags=re.S | re.IGNORECASE):
+        n_nodes = _count_mermaid_nodes(mm.group(1))
+        if n_nodes < 3:
+            warnings.append(f"Mermaid block has only {n_nodes} node(s) (recommend 3+)")
 
     want = prof["api_sections"]
     known = {t.lower(): t for t in want}
@@ -311,6 +390,84 @@ def api_design_issues(raw, prof):
         issues.append("A template section appears more than once")
     elif found != [t for t in want if t in found]:
         issues.append(f'Sections out of order. Use: {", ".join(want)}')
+
+    sections = _section_lines(raw, want)
+
+    # DTO table columns and Direction / Required cell checks.
+    dto_sec = sections.get(want[1], []) if len(want) > 1 else []
+    dto_cols = rules.get("dto_columns") or []
+    if dto_sec and dto_cols:
+        header_seen = False
+        allowed_dir = [x.lower() for x in (rules.get("dto_direction") or [])]
+        allowed_req = [x.lower() for x in (rules.get("dto_required") or [])]
+        cond_prefix = (rules.get("conditional_prefix") or "").lower()
+        for lineno, line in dto_sec:
+            s = line.strip()
+            if not s.startswith("|"):
+                continue
+            cells = _split_md_row(s)
+            if _is_sep_row(cells):
+                continue
+            if not header_seen:
+                header_seen = True
+                got_low = [c.lower() for c in cells]
+                want_low = [c.lower() for c in dto_cols]
+                if got_low != want_low:
+                    issues.append(
+                        f'DTO table columns mismatch (line {lineno}): expected {" | ".join(dto_cols)}'
+                    )
+                continue
+            if len(cells) >= 5:
+                if allowed_dir and not _is_allowed_dto_val(cells[1], allowed_dir, cond_prefix):
+                    issues.append(
+                        f'Invalid DTO Direction "{cells[1]}" (line {lineno}): '
+                        f'use {", ".join(rules["dto_direction"])} or TBD-n'
+                    )
+                if allowed_req and not _is_allowed_dto_val(cells[3], allowed_req, cond_prefix):
+                    issues.append(
+                        f'Invalid DTO Required "{cells[3]}" (line {lineno}): '
+                        f'use {", ".join(rules["dto_required"])}, {rules.get("conditional_prefix", "Conditional")}, or TBD-n'
+                    )
+
+    # Processing boilerplate and execution order vs numbered steps.
+    proc_sec = sections.get(want[3], []) if len(want) > 3 else []
+    if proc_sec:
+        proc_items = []
+        has_numbered = False
+        has_exec_order_tbd = False
+        exec_labels = [x.lower() for x in (rules.get("execution_order_labels") or [])]
+        for lineno, line in proc_sec:
+            s = line.strip()
+            if re.match(r"^\d+[.)．）]\s+", s):
+                has_numbered = True
+            im = ITEM.match(s)
+            if im:
+                proc_items.append(im.group(1).strip())
+            for lbl in exec_labels:
+                if re.search(re.escape(lbl) + r"\s*[:：]\s*`?TBD-\d+`?", s, re.IGNORECASE):
+                    has_exec_order_tbd = True
+        if has_exec_order_tbd and has_numbered:
+            issues.append("Numbered steps in Processing alongside unconfirmed execution order (TBD)")
+        prefix = (rules.get("processing_prefix") or "").lower()
+        if prefix and len(proc_items) >= 3:
+            hits = sum(1 for item in proc_items if item.lower().startswith(prefix))
+            if hits > len(proc_items) / 2:
+                warnings.append(
+                    f'Processing repeats "{rules["processing_prefix"]}" on {hits}/{len(proc_items)} items'
+                )
+
+    # Side effects prose around None label.
+    side_sec = sections.get(want[5], []) if len(want) > 5 else []
+    none_label = rules.get("side_effects_none") or ""
+    if side_sec and none_label:
+        body = " ".join(line.strip() for _, line in side_sec if line.strip())
+        bare = body.strip("`").strip().rstrip(".。").strip()
+        if bare and bare.lower() != none_label.lower():
+            pat = phrase_pattern(none_label.lower(), boundary, end_boundary=boundary)
+            if re.search(pat, bare.lower()):
+                issues.append(
+                    f'Side effects adds prose around "{none_label}"; write only "{none_label}" when there are none'
+                )
 
     _, no_question, in_code, duplicates = tbd_stats(raw)
     if no_question:
@@ -793,10 +950,14 @@ def format_scaffold(lang, doc_type, prof):
     s = _SCAFFOLD_TEXT[lang]
     if doc_type == "api-design":
         secs = prof["api_sections"]
+        rules = prof.get("api_rules") or {}
+        dto_cols = rules.get("dto_columns") or s["api_dto_cols"]
+        sample_dir = (rules.get("dto_direction") or ["Request"])[0]
+        sample_req = (rules.get("dto_required") or ["Yes"])[0]
         id_c = " | ".join(s["api_id_cols"])
         id_sep = " | ".join("---" for _ in s["api_id_cols"])
-        dto_c = " | ".join(s["api_dto_cols"])
-        dto_sep = " | ".join("---" for _ in s["api_dto_cols"])
+        dto_c = " | ".join(dto_cols)
+        dto_sep = " | ".join("---" for _ in dto_cols)
         err_c = " | ".join(s["api_err_cols"])
         err_sep = " | ".join("---" for _ in s["api_err_cols"])
         tbd = s["api_tbd"]
@@ -811,7 +972,7 @@ def format_scaffold(lang, doc_type, prof):
             "",
             f"| {dto_c} |",
             f"| {dto_sep} |",
-            f"| field_name | in | string | Yes | {tbd} |",
+            f"| field_name | {sample_dir} | string | {sample_req} | {tbd} |",
             "",
             f"## {secs[2]}",
             "",

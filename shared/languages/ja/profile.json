@@ -30,6 +30,16 @@
     "negative_parallel": "だけでなく[^。！？\\n]{1,60}も"
   },
   "api_sections": ["識別情報", "DTOとフィールド対応", "エンドポイント", "処理", "エラー", "副作用", "未決事項"],
+  "api_rules": {
+    "dto_columns": ["項目", "方向", "型", "必須", "制約"],
+    "dto_direction": ["リクエスト", "レスポンス"],
+    "dto_required": ["必須", "任意", "なし"],
+    "conditional_prefix": "条件付き",
+    "rfc_forbidden": ["する必要がある", "求められる", "べきである"],
+    "processing_prefix": "システムは",
+    "execution_order_labels": ["処理順", "実行順"],
+    "side_effects_none": "なし"
+  },
   "types": {
     "tech-blog":  {"sentence": 60,   "paragraph": 3,    "length": [1500, 2000], "length_short": [750, 1250], "terms": null},
     "essay":      {"sentence": 80,   "paragraph": 6,    "length": null,         "terms": null},
