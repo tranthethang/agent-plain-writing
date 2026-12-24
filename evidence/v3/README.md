@@ -126,7 +126,7 @@ These are hypotheses from the judge's reasons and the rule text. This run did no
 | `api-design` | A name that is a URL part has type `string` | `booking_id` as `string` causes nearly all the claim errors. A developer may find this type reasonable, so check the rule and the judge |
 | `tech-blog` | Open on one event, and do not repeat facts from the opening | The judge prefers an opening that gives the full cause |
 | `tech-blog` | Add a call to action only when the brief asks | The judge prefers a closing checklist. No skill output has a code block, and 5 of 9 outputs without the skill do |
-| `common` | A short notice in few sections | The judge prefers labelled actions near the top in the English and Japanese losses |
+| `common` | Add a heading only when the text is long. Close on the reader's action | The judge prefers labelled actions near the top in the English and Japanese losses |
 
 ## Failed and invalid calls
 
