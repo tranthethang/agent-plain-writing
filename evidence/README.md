@@ -37,6 +37,10 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 Limits: one AI judge with no human check, one or two simulated stories for each skill, and a writer and a judge from one model family.
 
+### `v3-essay-rejudge/`
+
+The `essay` pairs of `v3`, judged again without an answer-key line that favored the skill. The result is 6 wins, 0 losses and 3 ties: still "keep". See [v3-essay-rejudge/README.md](v3-essay-rejudge/README.md).
+
 ### `v2/`
 
 18 simulated cases, run on 2026-12-23 before version `1.0.0`. This run has no `README.md` of its own.
