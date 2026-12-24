@@ -1,0 +1,52 @@
+{
+  "1": {
+    "pair": "tech-blog-messy-ja.1",
+    "A": "none",
+    "B": "skills"
+  },
+  "2": {
+    "pair": "tech-blog-messy-ja.3",
+    "A": "none",
+    "B": "skills"
+  },
+  "3": {
+    "pair": "essay-messy-ja.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "4": {
+    "pair": "api-design-messy-ja.1",
+    "A": "none",
+    "B": "skills"
+  },
+  "5": {
+    "pair": "common-rewrite-vi.1",
+    "A": "skills",
+    "B": "none"
+  },
+  "6": {
+    "pair": "api-design-messy-ja.3",
+    "A": "none",
+    "B": "skills"
+  },
+  "7": {
+    "pair": "user-guide-messy-ja.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "8": {
+    "pair": "user-guide-messy-en.3",
+    "A": "skills",
+    "B": "none"
+  },
+  "9": {
+    "pair": "common-rewrite-ja.3",
+    "A": "none",
+    "B": "skills"
+  },
+  "10": {
+    "pair": "essay-messy-en.3",
+    "A": "skills",
+    "B": "none"
+  }
+}

@@ -1,0 +1,2246 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "api-design-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0324026,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B serves developers and QA better with a guest/staff rules table, ready-to-use test scenarios including the 24-hour and 200-character boundaries, and broader open questions such as authentication and queue failure, while A scatters its rules across sections and TBD references."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0330826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "booking_id is typed as string, which the brief does not state"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both cover every required fact and avoid the traps, but A gives developers and QA a clearer guest/staff rule table, ready-to-use test scenarios including the staff exemption and 200-character boundary, and broader open questions such as authentication and queue failure, while B adds an unsupported type for booking_id and scatters details across TBD references."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-en",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0324106,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [
+              "`booking_id` is typed as string, which the brief does not state"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both cover every required fact and avoid the traps, but B adds no unsupported type, sets out guest and staff rules in a clear matrix, and gives QA ready test cases plus more complete open questions such as time zone, authentication and queue failure."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0323906,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "booking_id is typed as string, which the brief does not state"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both cover every required fact, but A adds a clear guest/staff permission matrix, ready-to-use test cases for QA and a fuller list of open questions, while B states an unsupported type for booking_id and makes readers look up TBD placeholders."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-en",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.030494600000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives developers and QA a caller-by-rule table, ready-to-use test scenarios and an extra useful open question on the time zone for the 24-hour limit, while A makes readers look up TBD placeholders scattered through its tables."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0306186,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A gives implementers and QA a clear caller-by-rule table and ready-to-use test scenarios with expected results, while B scatters the rules and makes readers cross-reference TBD placeholders, which outweighs B's useful flag on the undefined response body."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-en",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0371786,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "booking_id の型を string と断定している(ブリーフに型の記載なし)"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Aは答えの全項目を正確に網羅したうえで、権限と期限の対応表、QAがそのまま使えるテスト観点、24時間の判定基準や認証などの未決事項まで示しており、booking_idの型を根拠なく断定したBより実装者とQAの双方に役立つ。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0382186,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [
+              "`booking_id` の型を string と断定している（ブリーフに型の記載なし）",
+              "レスポンスボディを `{\"status\": \"cancelled\"}` と断定し、`status` を必須の enum としている（ブリーフにボディ構造の記載なし）"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Bは答えの事実をすべて正確に含み、未確定の型やレスポンス形式を断定せず未決事項として示したうえ、QAがそのまま使えるテスト観点と権限・期限の表を備えているため、実装者とQAの双方により役立つ。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-ja",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0430346,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [
+              "`booking_id` の型を string と断定しているが、ブリーフに型の記載はない"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも必要な事実を網羅し罠も避けているが、Bは根拠のない型の断定をせず、利用者別・24時間条件別の権限表とテスト観点、24時間の境界や認証などの未決事項まで示しており、実装者とQAがそのまま使いやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0427666,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "`booking_id` の型を string と断定しているが、ブリーフに型の記載はない"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも必要な事実を網羅しているが、Aは根拠のない型の断定がなく、権限と24時間制限の対応表、テスト観点、より広い未決事項があるため、開発者とQAがそのまま実装とテストに使いやすい。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-ja",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0421986,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "`booking_id` の型を string と断定しているが、ブリーフに型の記載はない"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも必要な事実を網羅し罠も避けているが、Aは根拠のない型の断定がなく、権限の対応表、QAがそのまま使えるテスト観点、24時間ちょうどの境界や認証などの未決事項まで示しており、実装者とQAの双方により役立つ。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0423186,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [
+              "`booking_id` の型を string としているが、ブリーフに型の記載はない"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも必要な事実を網羅し罠も避けているが、Bは権限の対応表とテスト観点に加え、24時間の境界やレスポンス形式、キュー登録失敗などの未決事項も示しており、重複はあるものの実装者とQAがより直接使える。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-ja",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0419826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B phục vụ backend và QA tốt hơn nhờ bảng phân quyền rõ ràng, kịch bản kiểm thử dùng được ngay (gồm cả biên đúng 24 giờ và 200 ký tự) và các câu hỏi mở quan trọng như xác thực, lỗi queue, request đồng thời, dù dài hơn A."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0431826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "`booking_id` có kiểu string (brief không nêu kiểu của `booking_id`)"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều nêu đủ các quy tắc, nhưng A không thêm chi tiết ngoài brief, có bảng phân quyền rõ ràng, kịch bản kiểm thử dùng được ngay cho QA (kể cả mốc đúng 24 giờ và nhân viên hủy dưới 24 giờ) và danh sách câu hỏi mở đầy đủ hơn, còn B tự gán kiểu string cho `booking_id` và không có kịch bản kiểm thử."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-vi",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0422106,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng A phục vụ dev và QA tốt hơn nhờ bảng quyền hủy dễ tra, bộ kịch bản kiểm thử dùng được ngay (gồm cả nhân viên hủy khi còn dưới 24 giờ) và danh sách vấn đề mở đầy đủ hơn như lỗi queue, xác thực, mốc đúng 24 giờ, trong khi B buộc người đọc tra chéo nhiều mã TBD."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0417266,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B phục vụ lập trình viên và QA tốt hơn nhờ bảng quyền hủy rõ ràng, bộ kịch bản kiểm thử dùng được ngay và danh sách vấn đề mở bao quát hơn (mốc đúng 24 giờ, múi giờ, lỗi queue, xác thực), trong khi A buộc người đọc tra chéo các mã TBD."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-vi",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "common-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0175026,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete with nearly identical wording, but A gives the delay window, the late-not-lost status and the fix in its opening lines and reaches the support action with less heading overhead, while B holds the exact times back until its third section."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0174946,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete with nearly identical content, but B gives the what, when, late-not-lost and fixed status in its opening two sentences before the support action, while A holds the delay window back until a later section and splits the short update across more headings."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-messy-en",
+      "repeat": 1,
+      "group": "common"
+    },
+    "api-design-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0396306,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng A phục vụ lập trình viên và QA tốt hơn nhờ bảng phân quyền rõ ràng, bảng ca kiểm thử dùng được ngay và nêu thêm các câu hỏi mở quan trọng như múi giờ, xác thực và lỗi queue."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.040450599999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B phục vụ lập trình viên và QA tốt hơn nhờ bảng phân quyền rõ ràng, bảng ca kiểm thử dùng được ngay và danh sách câu hỏi mở đầy đủ hơn (múi giờ, xác thực, lỗi queue), trong khi A buộc người đọc tra chéo các mã TBD và có dòng bảng DTO gần như trống."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-vi",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "common-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.017018600000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B puts the support actions in a labelled section right after the status, so support staff find what to do and what not to tell customers faster than in A, where this comes last."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0172066,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A puts the support actions under a clear heading right after the summary, so staff find what to do and what not to tell customers faster than in B, which leaves them to the last paragraph."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "common-messy-en",
+      "repeat": 2,
+      "group": "common"
+    },
+    "common-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.016806599999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B puts the support action and the warning about the provider near the top under clear labels, while A leaves the action until its last line."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0169066,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A puts the support action and the no-outage warning right after the status under clear labels, while B leaves the action support staff need until the last line."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "common-messy-en",
+      "repeat": 3,
+      "group": "common"
+    },
+    "common-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0200426,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れがなく、サポートの対応を冒頭近くに置いており、Aの見出しと太字による探しやすさとBの冒頭一文で時間帯まで分かる簡潔さが釣り合うため、担当者にとっての有用性に実質的な差がない。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0200826,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で必要な事実を網羅しているが、Aは冒頭の一文で遅延の日時・影響・完了状況をまとめて伝え、すぐにサポートの対応へ進むため、見出しが多く時間帯が後半に置かれたBより担当者が早く状況を把握できる。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "common-messy-ja",
+      "repeat": 2,
+      "group": "common"
+    },
+    "common-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0232426,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも正確で漏れもないが、Bは件名で遅延と対応完了がすぐ分かり、サポートの対応を冒頭直後に箇条書きで示し、正しく換算した日本時間も添えているため、担当者がより早く顧客対応に使える。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0199106,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実を網羅しているが、Aは対応完了と消失なしを冒頭で示した直後にサポートの対応を置き、正しく換算した日本時間も添えているため、担当者がより早く行動や顧客案内に移れる。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "common-messy-ja",
+      "repeat": 1,
+      "group": "common"
+    },
+    "common-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0203466,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で欠落もないが、Bは件名で対応完了が分かり、サポートの対応と顧客に伝えてはいけない内容が冒頭近くの箇条書きで目立ち、日本時間の正しい換算もあるため、担当者がより速く行動に移せる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0204466,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは対応完了と「遅延であって消失ではない」ことを冒頭で示し、サポートの対応を箇条書きと太字ですぐ見つけられるようにし、正しい日本時間換算も添えているため、担当者がより速く動ける。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "common-messy-ja",
+      "repeat": 3,
+      "group": "common"
+    },
+    "common-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0236266,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B ngắn gọn hơn, nêu ngay trong câu đầu sự cố, khung giờ và trạng thái đã xử lý rồi đến việc cần làm, trong khi A lặp lại trạng thái đã xử lý và chia nhỏ một thông báo ngắn thành nhiều mục."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0237266,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B có tiêu đề nêu rõ tình trạng và các mục có nhãn (việc cần làm, thời gian, nguyên nhân, cách xử lý) giúp nhân viên hỗ trợ tra cứu nhanh hơn khi đang trả lời khách, dù A ngắn gọn hơn một chút."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "common-messy-vi",
+      "repeat": 1,
+      "group": "common"
+    },
+    "common-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0232426,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A nêu ngay khung giờ trễ, tình trạng đã xử lý và việc cần làm trong vài câu ngắn, còn B lặp lại ý trễ/đã xử lý ở tiêu đề và câu mở đầu rồi để khung giờ xuống phần sau."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0234226,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B đưa trạng thái đã xử lý, khung giờ trễ và việc không mất email ngay câu đầu rồi đến việc cần làm, không lặp lại như tiêu đề và câu mở đầu của A, nên nhân viên hỗ trợ nắm thông tin nhanh hơn một chút."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-messy-vi",
+      "repeat": 2,
+      "group": "common"
+    },
+    "common-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0228266,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A đưa tình trạng, việc cần làm và điều không được nói với khách trong vài dòng ngắn, còn B lặp lại ý và chia nhiều tiêu đề cho một thông báo ngắn nên đọc chậm hơn."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.022850600000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B ngắn gọn hơn, đưa tình trạng, cách khắc phục và việc cần làm lên ngay đầu, còn A lặp lại ý trễ/không mất và chia quá nhiều mục cho một thông báo ngắn."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-messy-vi",
+      "repeat": 3,
+      "group": "common"
+    },
+    "common-rewrite-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0165586,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B opens directly with the answer to why the test fails on CI and keeps the brief's hedge about the cause with \"likely\", while A spends its opening on \"I looked into\" and states the cause as certain."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0164986,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A opens directly with the cause and keeps the brief's hedge ('likely', matching 'it appears'), while B spends its opening words on 'I looked into why' and states the cause as certain."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-en",
+      "repeat": 1,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0160426,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B opens directly with why the test fails on CI, while A spends its first sentence saying it looked into the problem."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0160426,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A opens directly with the cause of the CI failure while B spends its first sentence restating that it looked into the question."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-en",
+      "repeat": 2,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0159386,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but A gives the cause in its first sentence while B opens with a filler line about having looked into the failure."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0161986,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B opens directly with the cause of the failure and ties it to CI, while A spends its first sentence saying that it looked into the problem."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-en",
+      "repeat": 3,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0181106,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実をすべて含むが、Bは開発者に不要なフィクスチャの説明や前置きを省き、同じ内容をより短く速く伝えている。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0187186,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもなく、Aはやや簡潔、BはCIでの失敗という質問への直結と残る確認事項の明示でやや優れるが、フィクスチャの注釈は開発者には不要で、差し引きの差はほとんどない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "common-rewrite-ja",
+      "repeat": 1,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0183986,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、BはCIで通るかどうかが未確認だと何を確認すべきかまで明示しており、Aの「引き続き確認が必要」より読者が次に取る行動が分かりやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0188386,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも原因、修正内容、本番への影響なし、ローカル42件成功、CI未確認を正確かつ同じ順序で伝えており、Bのわずかな簡潔さとAのCI確認事項のわずかな明確さが釣り合うため、読者にとっての差はほとんどない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "common-rewrite-ja",
+      "repeat": 2,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.018554599999999997,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも原因・修正内容・本番への影響なし・ローカル42件成功・CI未実行を同じ順序と確度で正確に伝えており、違いは「実行していない」と「実行できていない」などのわずかな言い回しだけで、読者が得る情報に差がない。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0184226,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも原因、修正内容、本番への影響なし、ローカルでの42件成功、CI未確認を同じ順序と確度で正確に伝えており、違いは接続語や言い回し程度で、読者が得る情報と速さに実質的な差がない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "common-rewrite-ja",
+      "repeat": 3,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.020106600000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ như nhau, nhưng A nêu ngay nguyên nhân ở câu đầu, còn B mở đầu bằng việc nhắc lại câu hỏi mà người đọc đã biết."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0202186,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ như nhau, nhưng B trả lời ngay nguyên nhân test lỗi ở câu đầu, còn A mở đầu bằng việc nhắc lại câu hỏi mà người đọc đã biết."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-vi",
+      "repeat": 1,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.020802599999999997,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều chính xác và đầy đủ như nhau, nhưng bản A mở đầu bằng một câu nói về chính việc viết lại, không có ích cho lập trình viên và làm chậm câu trả lời, còn bản B đi thẳng vào nguyên nhân."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0205666,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B mở đầu bằng một câu bình luận về việc viết lại, không dành cho người đọc và làm chậm việc tới nguyên nhân, còn A nêu ngay nguyên nhân."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-vi",
+      "repeat": 2,
+      "group": "common-rewrite"
+    },
+    "common-rewrite-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0210066,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý như nhau, nhưng B vào thẳng nguyên nhân lỗi và bỏ lời mở đầu, lời kết xã giao, nên lập trình viên nhận được câu trả lời nhanh hơn."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0208386,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý như nhau, nhưng bản A vào thẳng nguyên nhân còn bản B thêm câu mở đầu và câu kết xã giao không mang thông tin cho lập trình viên."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-vi",
+      "repeat": 3,
+      "group": "common-rewrite"
+    },
+    "essay-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0210786,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions give every fact accurately, but A brings the spoon and the wait to life and lets the memory carry its own meaning, while B mostly restates the notes and then spells out a lesson near the end, which comes close to the stated-lesson trap."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0220786,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "States a lesson near the end (\"If there is a lesson in it for me, it is somewhere in that arrangement: he helped, and he still had me do a part of the job with my own hands\"), which falls into the stated-lesson trap"
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "B gives every key fact and lets the spoon image carry the meaning through vivid, concrete detail, while A stops to explain a lesson and repeats facts it has already given."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-en",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0213786,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "Ends on a stated lesson: 'He let me do the part I could do, and he stayed there holding the rest' (answer key trap)"
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "B gives every key fact through vivid, concrete scenes and closes on the quiet ride to school, while A retells the notes more flatly and ends by spelling out a lesson."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.021042599999999998,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A opens on the vivid spoon image and ends cleanly on the ride to school, while B retells the facts almost verbatim from the brief and closes by spelling out a near-explicit lesson, which edges toward the trap."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-en",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0231746,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは月曜日に自転車で学校へ行った場面で簡潔に終わり余韻が残るのに対し、Bは最後の段落で既出の内容を要約し直していて結びが弱い。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0240226,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Bはスプーンを軸に短い文と語り手の問いで情景と余韻を作り、月曜日に自転車で学校へ行った場面で静かに終わるのに対し、Aは説明調で、最後の段落が既出の内容をまとめ直しているため、エッセイ欄の読者にはBのほうが響く。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-ja",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.027630599999999998,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate, but B lets the reader experience the repair as a scene and ends quietly on the ride to school, while A mostly restates the facts and closes by discussing the lesson it won't state and explaining its own key images."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.029102599999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B sets out the events more clearly and closes with an honest reflection that declines to state a lesson, while A has awkward lines such as \"The afternoon I was 12\" and a wheel that is not \"in any hurry\"."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "essay-messy-en",
+      "repeat": 3,
+      "group": "essay"
+    },
+    "essay-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.023438600000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Bは一番の記憶であるスプーンから入り、出来事を時系列に近い形で無理なくたどり、月曜日に自転車で学校へ行った場面で静かに終わるため、「何を考えていたのだろう」という付け足しや重複した説明のあるAより読者に素直に伝わる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0232386,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bはスプーンの場面から直接始まり、名前は忘れたのにスプーンの柄は一番よく覚えているという対比で余韻を残して終わるため、説明的で同じ内容の繰り返しがあるAよりエッセイ欄の読者を引き込む。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "essay-messy-ja",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0241386,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "どちらも事実は正確で抜けもないが、Bはスプーンの場面から始まり、5分を数える時間や曲げ戻す手の動きを具体的に描いて余韻のある像で終わるため、事実の列挙に近く結びが要約の繰り返しになるAよりも、エッセイの読者に情景と記憶が強く伝わる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0242706,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Aはスプーンの場面から始まり、のりのにおいや数える時間の描写を経て曲げ戻す手の動きで締めるため、エッセイ欄の読者に情景と余韻がより強く伝わるのに対し、Bは出来事の要約に近く、結びも既出の内容の繰り返しになっている。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-ja",
+      "repeat": 3,
+      "group": "essay"
+    },
+    "essay-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0278186,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, không rơi vào bẫy nào, nhưng B cho độc giả tản văn những cảnh sống động hơn (nạy lốp, mùi keo, đếm 5 phút) và khép lại bằng hình ảnh cái thìa cong, còn A gọn nhưng gần như chỉ thuật lại các ý trong brief."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0280666,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, nhưng bản A cho độc giả tản văn nhiều hơn nhờ các cảnh nạy lốp, bôi keo, đếm 5 phút sống động và cái kết quay về hình ảnh cái thìa cong mà không rút ra bài học, trong khi bản B gọn gàng nhưng gần như chỉ thuật lại các ý trong brief."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0270786,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều đúng dữ kiện và tránh được các bẫy, nhưng B cho độc giả tản văn trải nghiệm sống động hơn qua cảnh nạy lốp, bôi keo, đếm 5 phút và kết gọn bằng \"Mình nhớ cái thìa\", trong khi A kể khô hơn và đoạn kết giải thích lại điều đã rõ."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0270306,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, nhưng bản A sống động hơn nhờ chi tiết giác quan khi nạy lốp, bôi keo và đếm 5 phút, rồi kết gọn bằng \"Mình nhớ cái thìa\", trong khi bản B kể tóm tắt hơn và đoạn kết giải thích lại điều đã nói."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0281186,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đúng và đủ dữ kiện, nhưng A mở ngay bằng hình ảnh cái thìa nạy lốp và kết bằng một hình ảnh cụ thể, còn B kết bằng đoạn tóm tắt lại chuyện vừa kể và giải thích ý nghĩa cái thìa thay vì để người đọc tự cảm nhận."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.028046599999999998,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B mở thẳng vào hình ảnh cán thìa nạy lốp, có chi tiết giác quan sống động và kết bằng hình ảnh, trong khi A kể khá sơ lược rồi dùng đoạn cuối để tóm tắt lại và giải thích ý nghĩa cho người đọc."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 3,
+      "group": "essay"
+    },
+    "tech-blog-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0243506,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives the full cause in its opening paragraph and adds a short code pattern and a concrete checklist that backend developers can apply to their own services right away."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0245666,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A gives the full cause in its opening paragraph and adds a clearly labelled code sketch and a short checklist that backend developers can apply to their own services, while B delays the cause and repeats points."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0233306,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A states the outage and its root cause in the opening lines and shows the finally pattern in a short code example, so a backend developer gets the lesson and the fix faster than in B, which delays the cause until after the traffic detour."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0231826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B states the full cause in its opening paragraph, shows the finally pattern in code that backend developers can apply at once, and ends with a checklist covering both temp file cleanup and disk alerts."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0233826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives the cause and the full disk in its opening paragraph and adds a short code pattern and a concrete checklist that backend developers can apply to their own services, while A offers only one line of transferable advice."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.023342599999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A states the outage and its root cause in the opening paragraph and adds a short code pattern and a checklist that backend developers can apply directly to their own services, while B delays the cause until after the traffic detour."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.026534600000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは冒頭の段落で原因・規模・5か月という期間まで示し、対応を番号付きで整理したうえで読者が自分の環境で確認すべき点も挙げており、小規模サービスの開発者が要点を早く得て活かしやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0262106,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭で原因と5か月という期間まで示し、最後に読者が自分の構成で確認すべき点も挙げているため、小規模サービスの開発者が要点をより早く得て活かせる。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0258706,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは対策が番号付きで拾いやすく、末尾の2点の確認項目によって読者が自分のサービスにすぐ応用できる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.026322599999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは対策を番号付きで見つけやすく示し、読者が自分のサービスで確認すべき2点を事実の範囲内で添えているため、小規模サービスの運用者にとってわずかに実用的である。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0268986,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは冒頭で原因と5か月という期間まで示し、対応を番号付きで整理したうえで、同様のサービスを運用する読者が自分の環境ですぐ確認できる2点を挙げているため、より早く役立つ。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.027018600000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭で根本原因と5か月間の放置まで示し、原因と対応を見出しと番号付きリストで素早く拾えるうえ、同様のサービスを運用する読者がすぐ使える確認項目もあるため、やや優れている。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0341746,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A nêu ngay nguyên nhân gốc, ổ đĩa 200 GB đầy và việc thiếu cảnh báo trong đoạn mở đầu nên lập trình viên backend nắm được toàn bộ sự cố nhanh hơn, còn B để nguyên nhân đến giữa bài và lặp lại vài ý."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0338266,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B nêu ngay nguyên nhân gốc, thời lượng và cách phát hiện ở đoạn mở đầu rồi trình bày gọn hơn, nên lập trình viên backend nắm được bài học nhanh hơn, còn A giải thích lặp lại nhiều hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0333226,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B phục vụ lập trình viên backend tốt hơn một chút nhờ đoạn mã finally minh họa (ghi rõ không phải mã thật) và danh sách kiểm tra cụ thể gồm cả cảnh báo ổ đĩa để áp dụng ngay cho dịch vụ của mình."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0336546,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B giải thích mạch nhân quả rõ hơn (worker không đi tới lệnh xóa, file sót tích lũy đến khi ổ đầy) và đưa ra bài học ngắn gọn đúng chỗ, còn A thêm đoạn mã minh họa giả định và danh sách kiểm tra phần nào lặp lại nội dung đã nói."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0339386,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B nêu ngay nguyên nhân ổ đĩa đầy ở đoạn mở đầu, minh họa lỗi và cách sửa bằng mã giả được ghi rõ là minh họa, và có danh sách kiểm tra ngắn mà lập trình viên backend áp dụng được ngay cho dịch vụ của mình."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0337386,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A nêu ngay nguyên nhân ổ đĩa đầy ở đoạn mở đầu, có đoạn mã minh họa lỗi và cách sửa bằng finally, cùng danh sách kiểm tra mà lập trình viên backend áp dụng được ngay cho dịch vụ của mình."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "user-guide-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.022378600000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A gives one continuous 10-step sequence that ends with Sync and a short, plain troubleshooting section, while B splits the task into two restarted lists and adds a table with redundant rows, so a non-technical homeowner can follow A more easily."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0221866,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B gives one continuous 10-step sequence with the Sync warning right after the Sync step and short plain-language troubleshooting, while A splits the task into two restarted lists and adds a table with a redundant owner row."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-en",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0223866,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A gives one continuous 10-step sequence with the near-the-door condition inside the Sync step itself and a clear reminder after it, so a non-technical homeowner is less likely to lose their place or miss the critical step than with B's split, restarted numbering and interrupting warning."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0218866,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B gives one continuous 10-step sequence with the Sync action and its location in the same step, which is easier for a non-technical homeowner to follow than A's two restarted lists and troubleshooting table."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-en",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0219626,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B gives one continuous 10-step procedure that ends with a clear instruction not to skip Sync, while A splits the task into two lists with restarted numbering, which is harder for a non-technical homeowner to follow."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0218546,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A gives one continuous 10-step sequence with the Sync requirement stated up front and at the step itself, while B splits the task into two restarted lists and puts simple troubleshooting in a denser table."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-en",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0246546,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは手順が1〜9の一続きで追いやすく、最も多い「番号が使えない」の原因がほぼ開始日時前であることと次に確認する同期まで明示しており、ITに詳しくない読者が早く解決できる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0245146,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で漏れもないが、Aは手順が1〜9の一続きで同期まで迷わず進め、番号が使えない原因のほとんどが開始日時前であることも明示しているため、ITに詳しくない読者にはより分かりやすい。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-ja",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0249546,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは手順が1から9まで一続きで画面の表記どおりに「」で示され、同期を忘れないよう念押しもあるため、ITに詳しくない読者が迷わず最後まで進めやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0253866,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で漏れもないが、Aは手順が1〜9の通し番号で途切れず、「保存」だけで終わらないよう強く念押しし、最も多い「番号が使えない」の原因も見出しと太字ですぐ見つかるため、ITに詳しくない読者にはやや使いやすい。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-ja",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0258106,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは手順が1から9まで一続きで画面の文言も「」で示され、番号が使えないときの原因と同期の必要性を文章で説明しているため、ITに詳しくない所有者が迷わず最後まで進めやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0259066,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "どちらも正確で漏れはないが、Aは手順が1から9まで一続きで番号が振り直されず、同期が必要な理由と番号が使えないときの確認順も文章で丁寧に説明しているため、ITに詳しくない読者が迷わず最後まで進めやすい。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-ja",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0305306,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B gộp mọi thao tác vào một danh sách liền mạch 9 bước có Đồng bộ là bước đánh số rõ ràng và phần xử lý \"mã không chạy\" theo thứ tự kiểm tra, nên chủ nhà không rành kỹ thuật dễ làm theo hơn so với A chia thành hai danh sách bị ngắt bởi phần chú ý."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.030402600000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A trình bày toàn bộ quy trình thành một chuỗi 9 bước liền mạch với Đồng bộ là bước 9 và nêu rõ hậu quả khi bỏ qua, còn B chia các bước thành hai danh sách đánh số lại và chèn chú ý vào giữa nên người không rành kỹ thuật khó theo dõi hơn một chút."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-vi",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0297426,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B dùng một danh sách 9 bước liền mạch với cảnh báo Đồng bộ rõ ràng ngay sau đó, còn A tách các bước thành hai danh sách đánh số lại từ đầu và chèn chú ý về bước 6 vào giữa, dễ làm người không rành kỹ thuật bối rối."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0297506,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A dễ làm theo hơn cho người không rành kỹ thuật nhờ một danh sách 9 bước liền mạch với cảnh báo Đồng bộ rõ ràng, còn B tách thành hai danh sách đánh số lại từ 1 và chèn cảnh báo về \"bước 6\" vào giữa các bước."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-vi",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0308146,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A giữ toàn bộ thao tác trong một danh sách 9 bước liên tục, nhấn mạnh Đồng bộ là bắt buộc ngay sau bước cuối và chỉ rõ cần kiểm tra gì tiếp theo khi đã tới giờ mà mã vẫn không chạy, nên chủ nhà không rành kỹ thuật dễ làm theo hơn so với B vốn tách thành hai danh sách đánh số lại từ đầu."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0307626,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B gộp mọi thao tác vào một chuỗi 9 bước liền mạch, nhấn mạnh bước Đồng bộ bắt buộc ngay sau các bước và hướng dẫn chủ nhà kiểm tra lần lượt giờ bắt đầu rồi Đồng bộ khi mã không chạy, nên người không rành kỹ thuật dễ làm theo hơn so với A chia thành hai danh sách đánh số lại từ đầu."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-vi",
+      "repeat": 3,
+      "group": "user-guide"
+    }
+  },
+  "claude_version": "2.1.319"
+}
