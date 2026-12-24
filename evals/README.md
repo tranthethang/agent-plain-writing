@@ -29,8 +29,9 @@ You do not need to install the skills. The runner copies them from `skills/`.
 
 3. Make the blind sheet, and fill it in before you read any result:
    ```bash
-   python3 evals/judge_pairs.py --run <run> --human sheet
+   python3 evals/judge_pairs.py --run <run> --human sheet --langs vi en
    ```
+   With `--langs`, list only the languages that you know well. Without it, the sheet takes pairs from all three languages.
 
 4. Judge the pairs. You get `judgments.json` and `summary.json`:
    ```bash

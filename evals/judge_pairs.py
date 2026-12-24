@@ -320,6 +320,8 @@ def parse_args(argv=None):
     parser.add_argument("--max-budget-usd", type=float, default=1.0, help="Cap for one call.")
     parser.add_argument("--human", choices=("sheet", "score"), help="Make or score the human blind sheet.")
     parser.add_argument("--sample", type=int, default=10, help="Pairs on the human sheet.")
+    parser.add_argument("--langs", nargs="+", choices=("vi", "en", "ja"),
+                        help="Languages on the human sheet (default: all). Only with --human sheet.")
     parser.add_argument("--dry-run", action="store_true", help="List planned calls and make none.")
     return parser.parse_args(argv)
 
@@ -327,6 +329,8 @@ def parse_args(argv=None):
 def main(argv=None):
     args = parse_args(argv)
     try:
+        if args.langs and args.human != "sheet":
+            raise ValueError("--langs works only with --human sheet. It does not filter the judge.")
         run_dir = run_arms.resolve_run_dir(args.run)
         judgments_path = run_dir / "judgments.json"
         data = json.loads(judgments_path.read_text(encoding="utf-8")) if judgments_path.is_file() else {
@@ -339,6 +343,10 @@ def main(argv=None):
             return 0
         pairs, excluded = find_pairs(run_dir, args.baseline, args.candidate)
         if args.human == "sheet":
+            if args.langs:
+                pairs = [p for p in pairs if load_case(p["case"])["lang"] in args.langs]
+                if not pairs:
+                    raise ValueError(f"No pair in this run is in: {', '.join(args.langs)}.")
             sheet, key_path = write_sheet(run_dir, pairs, args.baseline, args.candidate, args.sample, args.seed)
             print(f"sheet: {sheet}\nkey (do not open yet): {key_path}")
             return 0
