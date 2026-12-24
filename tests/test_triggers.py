@@ -118,6 +118,14 @@ class TriggerRunTest(unittest.TestCase):
         code, data = self.run_main("noskill")
         self.assertEqual((code, len(data["results"]), data["results"][0]["status"]), (0, 1, "ok"))
 
+    def test_partial_resume_keeps_prior_errors_for_other_ids(self):
+        code, _ = self.run_main("fail")
+        self.assertEqual(code, 1)
+        code, data = self.run_main("agent-plain-writing-tech-blog", "--ids", "R13")
+        self.assertEqual(code, 1)
+        by_id = {r["id"]: r["status"] for r in data["results"]}
+        self.assertEqual(by_id, {"R01": "error", "R13": "ok"})
+
     def test_dry_run_makes_no_file(self):
         self.assertEqual(self.run_main("fail", "--dry-run"), (0, None))
 
