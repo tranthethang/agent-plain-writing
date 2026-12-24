@@ -21,7 +21,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
    ```
    You get `<case>.none.1.md`, `<case>.skills.1.md` and `run-meta.json`, which holds the cost of each call.
 
-2. Write the cases you want, three times each. Without `--cases`, all 36 cases run:
+2. Write the cases you want, three times each. Without `--cases`, all 39 cases run:
    ```bash
    python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run> --repeats 3
    ```
@@ -87,7 +87,7 @@ For `api-design`, `score.py` also reports `tbd_ids`, `tbd_without_question`, `tb
 | Cases | Brief |
 |---|---|
 | `<type>-<lang>`, `api-design-speed-<lang>` (18) | A clean summary with subsections |
-| `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
+| `<type>-messy-<lang>` (18) | Unsorted notes with repeats, side topics and traps |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
 
 Each file has these parts:
