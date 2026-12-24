@@ -183,8 +183,8 @@ Edit skill content **only** in `shared/`. The `skills/` folders are generated fr
 ├── scripts/sync_shared.py    # Builds skills/ from shared/ (--check verifies parity)
 ├── skills/                   # Generated sub-skills (do not edit by hand)
 ├── docs/                     # Full English documentation
-├── evals/                    # Cases, smoke prompts, scorer, judge prompt
-├── evidence/                 # Raw outputs and results.json from simulated runs
+├── evals/                    # Cases, two-arm runner, blind judge, trigger eval, scorer
+├── evidence/                 # Raw outputs and results from simulated runs
 ├── tests/                    # Automated unittest suite (standard library only)
 ├── CHANGELOG.md              # Versions; the top entry owns the version number
 └── AGENTS.md                 # Repository editing rules for contributors and AI agents
@@ -223,10 +223,19 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 - **Breaking changes:** `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `api-design`, `user-guide`, and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Simulated evidence:** Each folder in [evidence/](evidence/README.md) holds raw outputs and scores from simulated cases. See [evals/README.md](evals/README.md) for details.
-  - The score is a compliance check: it tells whether an output passes the checker's rules. It does not show that the writing is better.
-  - In `evidence/v2/`, all 18 outputs with the skill have `0` violations. So do 8 of the 18 baseline outputs without it.
-  - The two branches used different models, so the difference cannot be credited to the skill. There is no proof of effect yet.
+- **Mixed eval results:** A blind eval of version `1.0.0` compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each skill, and 18 for `common`. See the [full report](evidence/v3/README.md).
+
+  | Skill | Wins / losses / ties with the skill | Result |
+  | --- | --- | --- |
+  | `essay` | 7 / 0 / 2 | keep |
+  | `common` | 9 / 4 / 5 | keep; only reply rewrites have more wins than losses |
+  | `api-design` | 0 / 9 / 0 | reconsider |
+  | `tech-blog` | 0 / 8 / 1 | reconsider |
+  | `user-guide` | 0 / 9 / 0 | reconsider |
+
+  - "Reconsider" means that the skill lost more pairs than it won. We have not changed these skills yet.
+  - The sample is small and simulated. The judge and the writer come from one model family, and no human checked the judge.
+  - All 54 outputs with the skills pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support

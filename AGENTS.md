@@ -39,8 +39,14 @@ skills/                   # generated. Never edit by hand
     ├── templates/        # copy of shared/templates/
     └── references/       # copy of shared/references/
 
-evals/                    # cases/, smoke-prompts.md, score.py, judge-prompt.md
-evidence/<run>/           # outputs and results.json from real-agent runs (tracked)
+evals/                    # see evals/README.md
+├── cases/                # simulated briefs with an answer key
+├── run_arms.py           # writes each case with and without the skills
+├── judge_pairs.py        # blind judge, thresholds, human sheet (judge-prompt.md)
+├── thresholds.json       # keep, revise or reconsider. Commit before a full run
+├── run_triggers.py       # which skill loads for an unnamed request (triggers.json)
+└── score.py              # compliance check, not a quality score
+evidence/<run>/           # outputs and results from real-agent runs (tracked)
 tests/                    # unittest, standard library only
 ```
 
@@ -58,6 +64,7 @@ Then commit the generated files.
 - Write `shared/skill-core.md`, `shared/families/`, and `shared/doc-types/` in **English**.
 - Write examples in `languages/<lang>/examples/` in that language. Keep labels (Bad, Good, Fault, Fix) in English.
 - Do not invent facts. Stories and numbers in examples are illustrations. Keep the note at the top of the file.
+- In `evals/cases/`, every fact under `## Facts` must also be in `## Brief`. The writer sees only `## Audience` and `## Brief`.
 - Match each skill folder name, frontmatter `name`, and `README.md` path (`agent-plain-writing-<type>`).
 - The frontmatter `description` controls when a skill triggers. Keep it one quoted line under 1,024 characters. Avoid double quotes inside. Keep trigger words for all three languages. Put each sub-skill `description` at the top of `shared/doc-types/<type>.md` (`common.md` handles unclear fallback requests).
 - Use `user-guide` everywhere for the user guide type. Do not use a `guide` alias.
@@ -146,6 +153,10 @@ They cover:
 - API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
 - Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
 - Equal number formats in the `--source` check (`tests/test_source_numbers.py`)
+- Eval cases: parallel set, and fact numbers present in the brief (`tests/test_eval_cases.py`)
+- Two-arm eval runner (`tests/test_eval_runner.py`), blind judge and thresholds (`tests/test_judge_pairs.py`), and trigger eval (`tests/test_triggers.py`)
+
+No test calls a model or the network.
 
 Run them from the project root:
 

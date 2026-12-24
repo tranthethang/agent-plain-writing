@@ -1,19 +1,41 @@
 # Evidence
 
-Outputs and compliance checks from real-agent eval runs of the `agent-plain-writing` skills. Read each run's own `README.md`. Numbers from different runs are **not comparable** unless a run says so: the skills and the checker can change between runs.
+Outputs and results from real-agent eval runs of the `agent-plain-writing` skills. Read a run's own `README.md` when it has one. Numbers from different runs are **not comparable** unless a run says so: the skills and the checker can change between runs.
 
 ## Folder layout
 
 ```
 evidence/<run>/
-├── README.md                          # summary of the run: table, what it shows, limits
-├── <case>.with_skill.md               # raw output of the agent with the skills installed
-└── results.json                       # mechanical scores from evals/score.py
+├── README.md                          # summary of the run: results, excerpts, limits
+├── <case>.none.<n>.md                 # raw output without the skills, repeat n
+├── <case>.skills.<n>.md               # raw output with the skills, repeat n
+├── run-meta.json                      # model, versions, cost and loaded skills for each output
+├── judgments.json                     # every reply of the blind judge
+├── summary.json                       # wins, losses, ties and the result for each skill
+├── triggers.json                      # which skill loaded for each unnamed request
+├── human-sheet.md                     # blind sheet for a human
+├── human-key.json                     # which arm is A and B on the sheet
+├── human-score.json                   # agreement between the human and the judge
+└── compliance.json                    # mechanical scores from evals/score.py
 ```
 
-The agent writes the `with_skill` outputs, and you save `results.json` with `evals/score.py` (see `evals/README.md`). After a run, write its `README.md` from `results.json`: use only numbers from `results.json`, and state which rules of the checker applied.
+Follow `evals/README.md` to make these files. Then write the run's `README.md`: use only numbers from the saved files, and state the limits. `v2/` is older and uses `<case>.with_skill.md`, `<case>.without_skill.md` and `results.json`.
 
 ## Runs
+
+### `v3/`
+
+18 messy and rewrite cases, two arms and three repeats, run on 2026-12-23 with version `1.0.0`. The writer is `claude-sonnet-5-6` and the judge is `claude-opus-5-6`. See [v3/README.md](v3/README.md).
+
+| Skill | Wins / losses / ties | Result |
+|---|---|---|
+| `essay` | 7 / 0 / 2 | keep |
+| `common` | 9 / 4 / 5 | keep, but only reply rewrites have more wins than losses |
+| `api-design` | 0 / 9 / 0 | reconsider |
+| `tech-blog` | 0 / 8 / 1 | reconsider |
+| `user-guide` | 0 / 9 / 0 | reconsider |
+
+Limits: one AI judge with no human check, one or two simulated stories for each skill, and a writer and a judge from one model family.
 
 ### `v2/`
 
