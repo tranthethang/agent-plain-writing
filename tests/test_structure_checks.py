@@ -251,6 +251,18 @@ class UserGuideTests(unittest.TestCase):
     def test_step_one_starts_a_new_procedure(self):
         self.assertEqual(run(self.guide(5, 5), "user-guide").returncode, 0)
 
+    def test_numbers_continue_across_parts(self):
+        def split(first, last):
+            parts = [("Open it", 1, first), ("Finish it", first + 1, last)]
+            return "# Change it\n\n" + "\n".join(
+                f"## {title}\n\n" + "".join(f"{i}. Tap **A**.\n" for i in range(start, end + 1))
+                for title, start, end in parts) + self.TABLE
+        r = run(split(6, 10), "user-guide")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        r = run(split(6, 14), "user-guide")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("8 steps (max 7)", r.stdout)
+
     def test_missing_table(self):
         r = run(self.guide(3).replace(self.TABLE, ""), "user-guide")
         self.assertEqual(r.returncode, 1)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+### Changed
+
+- `user-guide`: when a long procedure is split under several headings, the step numbers now continue from one part to the next. A separate task starts again at 1. The step limit for each part is the same as before.
+
 ## 1.0.0
 
 First versioned release. Each installed `SKILL.md` shows its version in `metadata.version`.
