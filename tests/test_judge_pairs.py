@@ -124,6 +124,12 @@ class JudgeTest(unittest.TestCase):
         prompt = jp.render_prompt(jp.load_case("common-en"), "keep {{FACTS}} here", "b")
         self.assertIn("keep {{FACTS}} here", prompt)
 
+    def test_judgments_of_other_arms_are_refused(self):
+        self.run_main(prefers("BETTER"))
+        code, judge, out = self.run_main(prefers("BETTER"), "--baseline", "skills", "--candidate", "cut")
+        self.assertEqual((code, judge.call_count), (2, 0))
+        self.assertIn("compares none and skills", out)
+
     def test_dry_run_makes_no_call(self):
         code, judge, out = self.run_main(prefers("BETTER"), "--dry-run")
         self.assertEqual((code, judge.call_count), (0, 0))

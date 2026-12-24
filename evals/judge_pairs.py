@@ -346,6 +346,10 @@ def main(argv=None):
             raise ValueError("--model needs a full judge model ID")
         if (data["judge_model"], data["seed"]) != (args.model, args.seed):
             raise ValueError("This run was judged with another model or seed.")
+        judged_arms = {o[side] for p in data["pairs"].values() for o in p["orders"] for side in ("a", "b")}
+        if judged_arms and judged_arms != {args.baseline, args.candidate}:
+            raise ValueError(f"judgments.json compares {' and '.join(sorted(judged_arms))}. "
+                             "Move it away to compare other arms.")
     except (OSError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

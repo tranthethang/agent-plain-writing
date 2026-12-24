@@ -114,6 +114,7 @@ Each file has these parts:
 | `Error: --run must stay inside ...` | Use a folder name inside `evidence/`, such as `v4`. |
 | `Error: This run used <model>` | Pick a new `--run` name. One run holds one writer model. |
 | `Error: The arm without skills lists: ...` | The harness found a plain-writing skill that the arm must not have. Do not use the outputs. Check for skills that Claude Code loads outside your user settings. |
-| `skip: <file> (exists)` | Nothing. To write a file again, delete it first. |
+| `skip: <file> (exists)` | Nothing. To write a file again, delete it first. If its pair was judged, also remove that pair from `judgments.json`, or the old result stays. |
 | `error: <file> ...` | Read the message, then run the same command again. Saved files are skipped. |
+| `Error: judgments.json compares ...` | One `judgments.json` holds one pair of arms. Move it away before you compare other arms. |
 | `Error: ... It may hold your answers` | A filled sheet is never replaced. Move it away first if you want a new one. |
