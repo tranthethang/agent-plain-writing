@@ -1,5 +1,6 @@
 # Mỗi dòng một cụm (không phân biệt hoa thường).
 # [tên] = chỉ áp dụng cho profile đó. [all] = mọi profile. [warn] = cảnh báo, không tính lỗi.
+# [warn,loại] = chỉ cảnh báo cho loại đó. Không khớp chữ trong ngoặc kép; user-guide bỏ qua cả chữ in đậm.
 # Giữ đồng bộ với banned-guide.md. Cụm khớp từ đầu từ.
 # [report] = nhãn báo cáo không được mở đầu bất kỳ dòng nào của văn bản, trừ dòng trong khối code.
 [all]
@@ -20,7 +21,6 @@ cho phép người dùng có thể
 cần lưu ý rằng
 thông qua việc
 như chúng ta đã biết
-hạng mục
 brief không
 brief chưa
 trong brief
@@ -54,8 +54,10 @@ khai phá
 hiện thực hóa
 góp phần
 an toàn
-[api-design]
+hạng mục
+[warn,api-design]
 phù hợp
+[api-design]
 thích hợp
 nếu cần
 v.v

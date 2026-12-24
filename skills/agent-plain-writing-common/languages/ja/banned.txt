@@ -1,4 +1,5 @@
 # One phrase per line. [name] = applies only to that document type. [all] = every type. [warn] = warning only.
+# [warn,type] = warning for that type only. Quoted text is not matched; bold text is not matched in user-guide.
 # Keep in sync with banned-guide.md. Japanese phrases match anywhere in the text.
 # [report] = report labels that must not start any line of the document outside code blocks.
 [all]
@@ -13,7 +14,6 @@
 革新的
 包括的
 シームレス
-強力な
 ブリーフ
 依頼文
 素材には書かれて
@@ -39,6 +39,11 @@
 だけでなく
 と考えられます
 かもしれません
+# Pending native review: moved from [all].
+強力な
+# Pending native review: moved from [api-design].
+[warn,api-design]
+安全に
 [api-design]
 適切
 適宜
@@ -48,7 +53,6 @@
 容易に
 柔軟
 効率的
-安全に
 [user-guide]
 実施
 設定を行

@@ -219,11 +219,11 @@ Execution order of the checks: opening hours, then overlap. When two checks fail
 
 ## Errors
 
-| HTTP | Code | Condition |
+| Condition | HTTP status | Error code |
 |---|---|---|
-| 400 | `OUTSIDE_HOURS` | The slot lies outside opening hours |
-| 403 | `FORBIDDEN` | The caller has another role |
-| 409 | `ROOM_TAKEN` | Another reservation overlaps the slot |
+| The slot lies outside opening hours | 400 | `OUTSIDE_HOURS` |
+| The caller has another role | 403 | `FORBIDDEN` |
+| Another reservation overlaps the slot | 409 | `ROOM_TAKEN` |
 
 ## Side effects
 

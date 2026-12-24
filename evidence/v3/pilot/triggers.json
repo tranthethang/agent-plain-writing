@@ -1,0 +1,88 @@
+{
+  "model": "claude-sonnet-5-6",
+  "results": [
+    {
+      "id": "R01",
+      "expect": "agent-plain-writing-api-design",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7738,
+        "cache_read_input_tokens": 12478,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7738
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-api-design",
+      "hit": true,
+      "seconds": 2.1,
+      "repeat": 1
+    },
+    {
+      "id": "R13",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7747,
+        "cache_read_input_tokens": 12478,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7747
+        },
+        "output_tokens": 17,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.6,
+      "repeat": 1
+    },
+    {
+      "id": "R22",
+      "expect": "none",
+      "cost_usd": 0.044673399999999995,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 8.2,
+      "repeat": 1
+    }
+  ],
+  "claude_version": "2.1.319",
+  "skill_version": "1.0.0",
+  "git_commit": "5e8428a18d676094dd8a1556653006cb4bad658c",
+  "summary": {
+    "agent-plain-writing-api-design": {
+      "calls": 1,
+      "hits": 1,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0
+    },
+    "agent-plain-writing-tech-blog": {
+      "calls": 1,
+      "hits": 1,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0
+    },
+    "none": {
+      "calls": 1,
+      "hits": 1,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0,
+      "false_triggers": 0
+    }
+  }
+}

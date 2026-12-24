@@ -4,7 +4,7 @@
     python3 scripts/sync_shared.py          write the generated files
     python3 scripts/sync_shared.py --check  exit 1 when any file differs
 
-Python 3.15+, standard library only.
+Python 3.9+, standard library only.
 """
 import argparse
 import re
@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
 SKILLS = ROOT / "skills"
+CHANGELOG = ROOT / "CHANGELOG.md"
 TYPES = ["tech-blog", "essay", "api-design", "user-guide", "common"]
 SCAFFOLD_TYPES = {"api-design", "user-guide"}
 FAMILY = {"essay": "creative"}  # every other type uses "plain"
@@ -28,12 +29,21 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
+def read_version():
+    """The first `## X.Y.Z` heading in the changelog owns the version."""
+    m = re.search(r"^## (\d+\.\d+\.\d+)\b", read(CHANGELOG), re.M) if CHANGELOG.is_file() else None
+    if not m:
+        raise SystemExit(f"No version found: add a `## X.Y.Z` heading to {CHANGELOG.name}")
+    return m.group(1)
+
+
 def build_skill_md(doc_type):
     text = read(SHARED / "doc-types" / f"{doc_type}.md")
     m = re.match(r"---\n(.*?)\n---\n\n?(.*)", text, re.S)
     if not m:
         raise SystemExit(f"shared/doc-types/{doc_type}.md has no frontmatter")
     front, type_body = m.groups()
+    front += f'\nmetadata:\n  version: "{read_version()}"'
     core = read(SHARED / "skill-core.md").replace("{{type}}", doc_type)
     if doc_type not in SCAFFOLD_TYPES:
         core = core.replace(

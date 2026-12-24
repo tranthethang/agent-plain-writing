@@ -49,6 +49,7 @@ class CheckerErrorTests(unittest.TestCase):
             ({"banned": "synergy"}, "banned"),
             ({"terms": "rate limit"}, "terms"),
         ]
+        cases.append(({"allow": "robust"}, "allow"))
         for config, field in cases:
             with self.subTest(config=config):
                 result = self.check(CLEAN, config)

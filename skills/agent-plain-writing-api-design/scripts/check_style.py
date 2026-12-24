@@ -45,11 +45,21 @@ def load_banned(lang, doc_type):
         if m:
             section = [s.strip() for s in m.group(1).split(",")]
             continue
-        if "all" in section or doc_type in section:
+        if "warn" in section:
+            # `[warn]` warns for every type; `[warn,api-design]` only for the named types.
+            types = [s for s in section if s != "warn"]
+            if not types or doc_type in types:
+                warns.append(line.lower())
+        elif "all" in section or doc_type in section:
             out.append(line.lower())
-        elif "warn" in section:
-            warns.append(line.lower())
     return out, warns
+
+
+def load_shipped(lang, doc_type, proj):
+    """Shipped banned and warning phrases, minus whole entries in the project's `allow` list."""
+    allowed = {normalize_for_match(str(a), lang) for a in proj.get("allow") or []}
+    return tuple([p for p in phrases if normalize_for_match(p, lang) not in allowed]
+                 for phrases in load_banned(lang, doc_type))
 
 
 def load_report_labels(lang):
@@ -532,7 +542,12 @@ def load_terms(lang):
     ]
 
 
-def clean(text):
+QUOTED_RE = re.compile(r'"[^"\n]*"|“[^”\n]*”|「[^」\n]*」|『[^』\n]*』')
+BOLD_RE = re.compile(r"\*\*(?=\S)[^\n]*?(?<=\S)\*\*")
+
+
+def clean(text, mask_for=None):
+    """Strip markup. With `mask_for` (a doc type), also hide text that phrase matching must skip."""
     text = unicodedata.normalize("NFC", text).replace("’", "'")
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
     text = re.sub(r"```.*?```", "", text, flags=re.S)
@@ -540,6 +555,11 @@ def clean(text):
     text = re.sub(r"https?://\S+?(?=[.,!?;:)\]]*(?:\s|$))", "URL", text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"<[^>]+>", "", text)
+    if mask_for:
+        # A user guide must bold exact screen labels. Elsewhere bold often carries slop, so it stays.
+        if mask_for == "user-guide":
+            text = BOLD_RE.sub(" X ", text)
+        text = QUOTED_RE.sub(" X ", text)
     # Turn `*` bullets into `-` before the emphasis marks go. A `* * *` rule stays as it is.
     text = re.sub(r"(?m)^([ \t]*)\*[ \t]+(?!\*[ \t]+\*)", r"\1- ", text)
     text = re.sub(r"\*{1,3}", "", text)
@@ -663,7 +683,7 @@ def find_project_config(start):
     return None
 
 
-CONFIG_KEYS = ("default_lang", "default_type", "terms", "banned", "limits")
+CONFIG_KEYS = ("default_lang", "default_type", "terms", "banned", "allow", "limits")
 LIMIT_KEYS = ("sentence", "paragraph", "terms", "steps")
 
 
@@ -676,7 +696,7 @@ def invalid_config_field(data):
     for key in data:
         if key not in CONFIG_KEYS:
             return f"{key} is not a known field. Use: {', '.join(CONFIG_KEYS)}"
-    for key in ("banned", "terms"):
+    for key in ("banned", "allow", "terms"):
         if data.get(key) is not None and not isinstance(data[key], list):
             return f"{key} must be a list"
     limits = data.get("limits")
@@ -764,6 +784,24 @@ def rhythm_variance_warning(sent_lengths, prof):
     return None
 
 
+# Groups of three digits. A leading zero (`0.125`) and dotted chains such as versions do not match.
+GROUPED_RES = [
+    re.compile(r"(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?!\d)"),
+    re.compile(r"(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?!\d|\.\d)"),
+]
+DECIMAL_COMMA_RE = re.compile(r"(?<![\d.,])(\d+),(\d{1,2})(?!\d|[.,]\d)")
+
+
+def normalize_numbers(text):
+    """Write equal numbers one way: `10,000` and `10.000` become `10000`, `1,5` becomes `1.5`.
+
+    `1.234` may be a decimal or a thousands value. The draft and the source are normalized alike,
+    so that ambiguity is accepted."""
+    for pattern in GROUPED_RES:
+        text = pattern.sub(lambda m: re.sub(r"[.,]", "", m.group(0)), text)
+    return DECIMAL_COMMA_RE.sub(r"\1.\2", text)
+
+
 def extract_numbers(text):
     """Return distinct numeric tokens from text, ignoring markdown list/heading numbers."""
     cleaned = clean(text)
@@ -797,6 +835,7 @@ def extract_numbers(text):
         return tok
 
     joined = re.sub(r"\b[A-Za-z0-9_]+(?:-[A-Za-z0-9_]+)+\b", _strip_hyphenated_id, joined)
+    joined = normalize_numbers(joined)
     return set(
         re.findall(r"(?<![A-Za-z0-9_])(?<!\d\.)\d+(?:\.\d+)?(?!(?:\.\d|[A-Za-z0-9_]))", joined)
     )
@@ -827,7 +866,10 @@ def list_counts(text):
 
 def source_grounding_issues(raw, source_text):
     """Flag numeric tokens present in raw that do not appear in source_text."""
-    source_nums = extract_numbers(source_text) | list_counts(source_text)
+    # `clean()` drops code. A source fact may sit in code (`limit=50`, a JSON sample), so read that too.
+    unwrapped = re.sub(r"(?m)^[ \t]*```.*$", "", source_text).replace("`", " ")
+    unwrapped = re.sub(r"(?m)^[ \t]+", "", unwrapped)
+    source_nums = extract_numbers(source_text) | extract_numbers(unwrapped) | list_counts(source_text)
     draft_nums = extract_numbers(raw)
     unsourced = sorted(draft_nums - source_nums, key=lambda x: (float(x), x))
     if not unsourced:
@@ -925,7 +967,7 @@ def format_rules(lang, doc_type, prof, cfg, proj=None):
         lines.append(f"controlled_patterns: {pats} (max_per_doc={controlled.get('max_per_doc', 2)})")
 
     proj = proj or {}
-    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    banned_phrases, warn_phrases = load_shipped(lang, doc_type, proj)
     seen_banned = {p.lower() for p in banned_phrases}
     for p in (str(x).strip().lower() for x in (proj.get("banned") or []) if str(x).strip()):
         if p not in seen_banned:
@@ -958,7 +1000,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "Procedure title",
         "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
-        "guide_trouble": "Troubleshooting",
+        "guide_trouble": "If something goes wrong",
         "guide_cols": ("You see", "What to do"),
     },
     "vi": {
@@ -969,7 +1011,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "Tiêu đề thao tác",
         "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
-        "guide_trouble": "Xử lý lỗi thường gặp",
+        "guide_trouble": "Nếu gặp lỗi",
         "guide_cols": ("Bạn thấy", "Cách xử lý"),
     },
     "ja": {
@@ -980,7 +1022,7 @@ _SCAFFOLD_TEXT = {
         "guide_title": "手順タイトル",
         "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
-        "guide_trouble": "トラブルシューティング",
+        "guide_trouble": "うまくいかないとき",
         "guide_cols": ("表示内容", "対処方法"),
     },
 }
@@ -1276,14 +1318,15 @@ def main():
         issues.append("Empty document: no countable units found")
 
     lower = normalize_for_match(text, lang)
-    banned_phrases, warn_phrases = load_banned(lang, doc_type)
+    phrase_text = normalize_for_match(clean(raw, mask_for=doc_type), lang)
+    banned_phrases, warn_phrases = load_shipped(lang, doc_type, proj)
     hints = load_banned_hints(lang)
     extra_banned = [str(p).strip().lower() for p in (proj.get("banned") or []) if str(p).strip()]
     for phrase in dict.fromkeys(banned_phrases + extra_banned):
         norm_phrase = normalize_for_match(phrase, lang)
         if not norm_phrase:
             continue
-        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), phrase_text))
         if c:
             hint = lookup_hint(phrase, hints, lang)
             suffix = f" -> use: {hint}" if hint else ""
@@ -1293,7 +1336,7 @@ def main():
         norm_phrase = normalize_for_match(phrase, lang)
         if not norm_phrase:
             continue
-        c = len(re.findall(phrase_pattern(norm_phrase, boundary), lower))
+        c = len(re.findall(phrase_pattern(norm_phrase, boundary), phrase_text))
         if c:
             hint = lookup_hint(phrase, hints, lang)
             suffix = f" -> use: {hint}" if hint else ""

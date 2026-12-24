@@ -220,11 +220,11 @@ Thứ tự kiểm tra: giờ mở cửa, rồi trùng lịch. Khi hai phép ki�
 
 ## Lỗi
 
-| HTTP | Mã | Điều kiện |
+| Điều kiện | Mã HTTP | Mã lỗi |
 |---|---|---|
-| 400 | `OUTSIDE_HOURS` | Khung giờ nằm ngoài giờ mở cửa |
-| 403 | `FORBIDDEN` | Người gọi có role khác |
-| 409 | `ROOM_TAKEN` | Một lượt đặt khác trùng khung giờ |
+| Khung giờ nằm ngoài giờ mở cửa | 400 | `OUTSIDE_HOURS` |
+| Người gọi có role khác | 403 | `FORBIDDEN` |
+| Một lượt đặt khác trùng khung giờ | 409 | `ROOM_TAKEN` |
 
 ## Tác dụng phụ
 

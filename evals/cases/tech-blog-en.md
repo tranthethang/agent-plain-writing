@@ -13,7 +13,7 @@ Independent bakery and cafe owners who manage daily stock on spreadsheets and ar
 ## Brief
 
 ### Summary
-Last month a small bakery switched from paper order slips to a shared online sheet with automatic low-stock alerts. Before the switch, the shop ran out of flour twice in 3 weeks and threw away 18 kg of unsold dough in those 3 weeks. The first alert, set at 10 kg, came too late because the supplier needs 2 days to deliver and the shop uses about 8 kg a day. After moving the alert to 20 kg, waste dropped to 4 kg per week and the shop had no stockout in the next 4 weeks. In the first week, staff forgot to update the sheet twice, so the owner taped a printed reminder next to the till.
+Last month a small bakery switched from paper order slips to a shared online sheet with automatic low-stock alerts. The sheet is a free online spreadsheet, and 3 staff members update it. Before the switch, the shop ran out of flour twice in 3 weeks and threw away 18 kg of unsold dough in those 3 weeks. It also took 2 emergency trips to a wholesale store for flour, 40 minutes each. The first alert, set at 10 kg, came too late, and flour ran out once more in the first week, because the supplier needs 2 days to deliver and the shop uses about 8 kg a day. After moving the alert to 20 kg, waste dropped to 4 kg per week and the shop had 0 stockouts in the next 4 weeks. In the first week, staff forgot to update the sheet twice, so the owner taped a printed reminder next to the till.
 
 ### Main points
 1. Paper slips hide what is running low until the shelf is empty.

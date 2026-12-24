@@ -81,7 +81,8 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 | Voice family text | `shared/families/<family>.md` | none |
 | Voice, structure, length policy, sentence rhythm | `shared/doc-types/<type>.md` | none |
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
-| Staged run and how to extend the skill | `shared/references/` | none |
+| Staged run and user customization (`extend.md`, through `PLAIN-WRITING.md`) | `shared/references/` | contributor steps: `docs/04-customize.en.md` |
+| Version | the top `## X.Y.Z` entry of `CHANGELOG.md` | `metadata.version` in each `SKILL.md`, written by `sync_shared.py` |
 | API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the template in `shared/doc-types/api-design.md` |
 | Fallback handoff between sub-skills | `shared/doc-types/common.md` | none |
 | Units and numeric limits | `shared/languages/<lang>/profile.json` | the "Units" table in `README.md` only. `profile.md` and `doc-types/` point to the key and do not repeat the number |
@@ -116,7 +117,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 
 ### The script (`shared/scripts/check_style.py`)
 
-- Use Python 3.15+ with built-in modules only. Do not add dependencies.
+- Use Python 3.9+ with built-in modules only. Do not add dependencies.
 - Keep exit codes: `0` clean, `1` violations, `2` usage, config, or checker error.
 - Read limits and word lists from `languages/<lang>/` next to the script. Do not hard-code them.
 - When you change an option, update `shared/skill-core.md` and `README.md` together. Then run `sync_shared.py`.
@@ -143,6 +144,8 @@ They cover:
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
 - API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
+- Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
+- Equal number formats in the `--source` check (`tests/test_source_numbers.py`)
 
 Run them from the project root:
 
@@ -152,7 +155,7 @@ python3 scripts/sync_shared.py --check
 ```
 
 GitHub Actions (`.github/workflows/test.yml`) runs both commands on `main`.
-It uses Python 3.15.2 for pushes and pull requests.
+It uses Python 3.9 and 3.15 for pushes and pull requests.
 
 Run these manual checks for everything else:
 

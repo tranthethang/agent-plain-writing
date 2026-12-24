@@ -17,7 +17,7 @@ A writer remembers the first week of moving to a new city for university. The ro
 
 ### Main points
 1. The rented room felt empty for the first 3 days.
-2. The father said nothing about money and only explained how to change the fuse.
+2. The father said nothing about money and only explained how to change the fuse if the motor runs hot.
 3. The fan turning on was the moment the room felt like home.
 
 ### Reader

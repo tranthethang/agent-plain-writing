@@ -1,0 +1,171 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "common-rewrite-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0285178,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý như nhau, nhưng bản A trả lời ngay nguyên nhân lỗi ở câu đầu, còn bản B mở đầu bằng câu \"Mình đã xem test bị lỗi\" không mang thêm thông tin cho lập trình viên."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.020210600000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ như nhau, nhưng B trả lời ngay nguyên nhân test lỗi ở câu đầu tiên, còn A mở đầu bằng câu thừa \"Mình đã xem test bị lỗi\"."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "common-rewrite-vi",
+      "repeat": 1,
+      "group": "common-rewrite"
+    },
+    "api-design-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0384938,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B gives developers and QA a clear caller-by-time-limit table and ready-to-use test scenarios including staff and boundary cases, which outweighs A's more thorough list of open items such as error precedence and response body."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0305546,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A lets developers and QA find the rules faster through a caller-by-time-limit table and ready-to-use test scenarios with expected results, which outweighs B's more thorough list of open items such as error precedence and response body."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-messy-en",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "essay-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0232186,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で罠も避けているが、Aはのりを塗る場面や5分を数える場面を情景として描き、曲げ戻す手の像で余韻を残して終わるため、メモの事実を短く並べたBよりエッセイとして読者に深く届く。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0271666,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aがメモの項目を短文で並べた印象にとどまるのに対し、Bは釘を踏んだ午後から月曜日までを時系列で追い、のりを塗る場面や5分を数える場面を情景として描き、スプーンを曲げ戻す手の像で教訓なしに締めるため、エッセイ欄の読者により深く届く。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-ja",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "tech-blog-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0298866,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives a non-technical owner a numbered set of steps and a worked reorder calculation (2 days at 8 kg is 16 kg, plus a cushion) that they can apply directly, while A leaves the method more general and scattered through the story."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0341826,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A serves a non-technical shop owner better because it shows the 2 days x 8 kg = 16 kg calculation behind the 20 kg alert and ends with a numbered set of steps to copy, while B leaves the method looser and scattered through the text."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    }
+  },
+  "claude_version": "2.1.319"
+}

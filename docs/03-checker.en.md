@@ -23,7 +23,7 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 ## What it checks
 
 - Sentence length, paragraph length, banned phrases (with inline `-> use:` replacement hints from `banned-guide.md`), jargon count, text length. A text longer than the upper length limit prints a warning and does not change the exit code. A shorter text is fine; never pad.
-- Number grounding when `--source <brief.md>` is passed.
+- Number grounding when `--source <brief.md>` is passed. `10,000`, `10.000` and `10000` are equal, and so are `1.5` and `1,5`. Numbers inside code in the source count as sourced. Unit conversions, number words, `5万` and other time formats are not matched: write the number in the source form.
 - Report labels (such as `Result:`) at the start of any line outside code blocks.
 - Line breaks made with trailing spaces.
 - Pattern checks configured in `profile.json`: em and en dashes, middle dots, curly quotes (enabled for `en` only), count openings at paragraph start, negative parallelism, and consecutive question sentences.
@@ -34,6 +34,13 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 - Before matching banned phrases, warnings, and jargon terms, runs of whitespace and line breaks collapse to a single space. For `vi`, old-style syllable-end tone placements (such as `oá` and `uỳ`) normalize to the canonical form in `banned.txt`.
 
 It skips code blocks, tables and headings. For `api-design`, it checks each table cell for sentence length. It checks list items for sentence length, but not for paragraph length.
+
+## Which text phrase matching covers
+
+- Banned and warning phrases inside quotes (`"…"`, `“…”`, `「…」`, `『…』`) on one line are not matched.
+- In `user-guide`, bold text is not matched either, because screen labels are bold. Other types still match it.
+- A `[warn]` header in `banned.txt` warns for every type. `[warn,api-design]` warns for that type only. A warning does not change the exit code.
+- `allow` in `PLAIN-WRITING.md` removes a shipped phrase from the check and from `--rules`. It matches a whole entry. A phrase in your own `banned` list stays banned.
 
 ## What it does not check
 

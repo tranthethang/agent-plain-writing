@@ -1,4 +1,5 @@
 # One phrase per line (case-insensitive). [name] = applies only to that document type. [all] = every type. [warn] = warning only.
+# [warn,type] = warning for that type only. Quoted text is not matched; bold text is not matched in user-guide.
 # Keep in sync with banned-guide.md. Phrases match from the start of a word.
 # [report] = report labels that must not start any line of the document outside code blocks.
 [all]
@@ -31,13 +32,10 @@ the brief does not
 the brief doesn't
 the brief says
 in the brief
-matters
 worth noting
 a testament to
 pivotal
-quietly
 tapestry
-landscape
 boasts
 carries weight
 as we move forward
@@ -47,6 +45,11 @@ not only
 not just
 furthermore
 moreover
+matters
+landscape
+quietly
+[warn,api-design]
+secure
 [api-design]
 appropriate
 as needed
@@ -56,7 +59,6 @@ quickly
 easily
 flexible
 efficient
-secure
 user-friendly
 [user-guide]
 carry out

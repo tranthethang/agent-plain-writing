@@ -13,7 +13,18 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
 - Use `workspace` instead of `project folder`.
 - Avoid internal code names in user-facing text.
 
+## Writing samples
+
+<!-- The AI imitates the samples in this section instead of the shipped examples. The pair below is inside this comment, so it is not a sample yet. To add one, copy the Bad and Good lines below the comment and rewrite them in the language you write in. A full paragraph you wrote yourself works too.
+
+**Bad:** In order to view your invoices, navigate to the billing area.
+
+**Good:** To see your invoices, open **Billing**.
+-->
+
 ## Checker settings
+
+`allow` exempts a shipped phrase, matched as a whole entry. A phrase in your own `banned` list stays banned.
 
 ```plain-writing
 {
@@ -26,6 +37,9 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
   "banned": [
     "synergy",
     "best-in-class"
+  ],
+  "allow": [
+    "robust"
   ],
   "limits": {
     "api-design": {

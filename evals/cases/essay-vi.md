@@ -17,7 +17,7 @@ Một người viết nhớ tuần đầu tiên chuyển lên thành phố học
 
 ### Main points
 1. Căn phòng thuê trống trong 3 ngày đầu.
-2. Bố không nhắc chuyện tiền, chỉ dặn cách thay cầu chì.
+2. Bố không nhắc chuyện tiền, chỉ dặn cách thay cầu chì nếu động cơ nóng.
 3. Lúc quạt quay là lúc căn phòng giống một mái nhà.
 
 ### Reader

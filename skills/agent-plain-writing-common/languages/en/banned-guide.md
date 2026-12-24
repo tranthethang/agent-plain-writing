@@ -21,8 +21,8 @@ The agent reads this file, not `banned.txt`. Each table heading names the docume
 | furthermore, moreover *(warn)* | (delete), or use a heading | |
 | very, really | (delete), or use a number from the source | |
 | the brief does not, the brief doesn't, the brief says, in the brief | state the fact; in a spec, write `TBD-n` with its question; otherwise leave the point out. The reader never saw the brief | "The brief does not say whether flour ran out again" → (delete) |
-| matters, worth noting, carries weight | state what changed or why the reader cares | "This matters because..." → state the concrete effect |
-| a testament to, pivotal, quietly, tapestry, landscape, boasts | state the concrete fact or delete the word | "boasts 10 endpoints" → "has 10 endpoints" |
+| matters *(warn)*, worth noting, carries weight | state what changed or why the reader cares | "This matters because..." → state the concrete effect |
+| a testament to, pivotal, quietly *(warn)*, tapestry, landscape *(warn)*, boasts | state the concrete fact or delete the word | "boasts 10 endpoints" → "has 10 endpoints" |
 | as we move forward, for the time being | delete, or give a date or condition from the source | |
 
 ## Vague words in API design
@@ -34,7 +34,7 @@ The agent reads this file, not `banned.txt`. Each table heading names the docume
 | etc. | list everything, or point to an appendix |
 | quickly, easily | a number from the source (ms, number of steps). If the source has none: a visible detail, `TBD-n` in a spec, or delete the word |
 | flexible | what can be configured, and how |
-| efficient, secure | a measurable criterion |
+| efficient, secure *(warn)* | a measurable criterion |
 | user-friendly | the concrete property (one button per screen) |
 
 ## Words common in user guides
@@ -61,6 +61,7 @@ The agent reads this file, not `banned.txt`. Each table heading names the docume
 
 ## General rules
 
+- The checker does not match phrases inside quotes on one line. In `user-guide` it also skips bold text, such as screen labels.
 - A banned phrase may stay when it is a **direct quote** or a proper name.
 - Banning a phrase does not ban the idea. "The system is fast" is still needed. Give a number only when the source has one. Otherwise state a visible detail, write `TBD-n` in a spec, or delete the word.
 - If you catch yourself repeating a phrase three times, replace two of them.
