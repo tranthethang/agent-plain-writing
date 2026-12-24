@@ -50,4 +50,3 @@ on Monday I rode to school.
 - Saying that the neighbor glued the patch
 - Giving the neighbor a name
 - Saying that the puncture happened on the way to school
-- Ending with a stated lesson
