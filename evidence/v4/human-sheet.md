@@ -120,7 +120,7 @@ Use this to have your feeder drop food by itself at the times you choose.
 | Food drops at the wrong time, such as 3 in the morning | Tap **Set clock** on your feeder screen. |
 | "Lid open" after you tap **Save** | Push the lid down until it clicks. Then tap **Try again**. |
 
-Winner 1: 
+Winner 1: A
 
 ---
 
@@ -249,7 +249,7 @@ Create a code that your guest can use between the times you choose.
 | You can't make or delete a code | Ask the lock owner to do it. |
 | You need another code, but the lock has 10 | Delete an old code. Then add the new one. |
 
-Winner 2: 
+Winner 2: A
 
 ---
 
@@ -369,7 +369,7 @@ Nguyên nhân gần như luôn là đồng hồ của máy chưa được chỉn
 1. Ấn nắp máy xuống cho tới khi nghe tiếng "tách".
 2. Chạm **Thử lại**.
 
-Winner 3: 
+Winner 3: B
 
 ---
 
@@ -488,7 +488,7 @@ Nguyên nhân gần như lúc nào cũng là giờ của máy chưa được ch�
 1. Ấn nắp máy xuống đến khi nghe tiếng "tách".
 2. Chạm **Thử lại**.
 
-Winner 4: 
+Winner 4: A
 
 ---
 
@@ -608,7 +608,7 @@ Set up a schedule so your feeder drops food by itself.
 | **Lid open** after you tap **Save** | Push the lid down until it clicks. Then tap **Try again**. |
 | Food drops at the wrong time | Open your feeder screen and tap **Set clock**. |
 
-Winner 5: 
+Winner 5: A
 
 ---
 
@@ -738,7 +738,7 @@ You can create a 6-digit door code for a guest in the LumoLock app. The code has
 
 Stand within 2 meters of the door and tap **Sync** again.
 
-Winner 6: 
+Winner 6: B
 
 ---
 
@@ -865,7 +865,7 @@ Tạo mã 6 số cho khách, có ngày giờ bắt đầu và kết thúc do b�
 | "Đồng bộ thất bại" | Đứng cách cửa trong vòng 2 mét, rồi chạm **Đồng bộ**. |
 | Khóa đã có 10 mã | Xóa mã cũ, rồi tạo mã mới. |
 
-Winner 7: 
+Winner 7: A
 
 ---
 
@@ -987,7 +987,7 @@ Sau khi lưu, bữa ăn sẽ hiện ở mục **Bữa sắp tới**.
 
 Nguyên nhân gần như luôn là do đồng hồ của máy chưa được chỉnh. Mở màn hình máy của bạn (Bước 1) rồi chạm **Chỉnh giờ máy**.
 
-Winner 8: 
+Winner 8: B
 
 ---
 
@@ -1115,7 +1115,7 @@ Làm theo bài này để tạo mã 6 số cho khách mở cửa trong khoảng 
 | Khách báo "mã không chạy" | Kiểm tra ngày giờ bắt đầu trước, vì đây là nguyên nhân thường gặp nhất: chưa tới giờ. Cũng kiểm tra bạn đã chạm **Đồng bộ** sau khi **Lưu**. |
 | "Đồng bộ thất bại" | Đứng cách cửa trong vòng 2 mét, rồi chạm **Đồng bộ**. |
 
-Winner 9: 
+Winner 9: A
 
 ---
 
@@ -1234,4 +1234,4 @@ Set up meals so your feeder drops food by itself.
 | Food drops at the wrong time, such as 3 in the morning | Open your feeder's screen in **NomNest**, then tap **Set clock**. |
 | **Lid open** after you tap **Save** | Push the lid down until it clicks. Then tap **Try again**. |
 
-Winner 10: 
+Winner 10: tie

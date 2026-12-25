@@ -37,7 +37,7 @@ The steps are in [evals/README.md](../evals/README.md).
 
 ## Honest limits
 
-- The judge is an AI. In runs `v3` and `v4`, no human checked its choices.
+- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there.
 - The sample is small, and the cases use simulated data.
 - `score.py` tells whether an output passes the mechanical rules. In runs `v3` and `v4`, outputs that passed often lost to outputs that did not.
 - Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for all five skills at version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`.

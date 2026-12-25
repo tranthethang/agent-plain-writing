@@ -33,7 +33,9 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 | Old: guest door code | 0 / 4 / 5 |
 | Both | 0 / 6 / 12: revise |
 
-Limits: one AI judge with no human check, two simulated stories, and a writer and a judge from one model family. The old skill never ran on the new story.
+One human agreed with the judge on 6 of 10 sampled pairs. That is below the 70% limit, so the judge is not reliable in this run. The human gave the skill 1 win, 8 losses and 1 tie.
+
+Limits: a human check that may not be fully blind, two simulated stories, and a writer and a judge from one model family. The old skill never ran on the new story.
 
 ### `v3/`
 

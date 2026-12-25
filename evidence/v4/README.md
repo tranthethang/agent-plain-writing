@@ -2,11 +2,11 @@
 
 This run compares the same model with and without the `user-guide` skill, version `1.1.0`. That version continues the step numbers when it splits a long procedure. All cases use simulated data.
 
-**No human check exists.** Nobody filled in the blind sheet (`human-score.json`: 0 of 10 items compared). Read every result below as the opinion of one AI judge.
+**The judge is not reliable in this run.** One human judged 10 of the 18 pairs and agreed with the judge on 6 (60%). `thresholds.json` asks for at least 70%. The human was harder on the skill than the judge was. See "Human check".
 
 ## Result
 
-The result is **revise**: 0 wins, 6 losses and 12 ties. In `thresholds.json`, ties in more than half of the pairs give "revise". The skill still never wins.
+The judge's counts give **revise**: 0 wins, 6 losses and 12 ties. In `thresholds.json`, ties in more than half of the pairs give "revise". Treat this result with care, because the human saw fewer ties and more losses.
 
 | Story | Wins | Losses | Ties |
 |---|---|---|---|
@@ -32,9 +32,23 @@ Each cell shows wins / losses / ties over three repeats.
 
 All 18 skill outputs split the procedure under two or three headings. **None of them restarts at 1.** In `v3`, all 9 skill outputs restarted.
 
+### Human check
+
+The sheet has 10 pairs in Vietnamese and English. This table shows both opinions on those same pairs.
+
+| On the 10 sampled pairs | Wins | Losses | Ties |
+|---|---|---|---|
+| Human | 1 | 8 | 1 |
+| Judge | 0 | 5 | 5 |
+
+- The human agreed with all 5 losses that the judge gave.
+- The 4 disagreements are all pairs that the judge called a tie. The human picked the output without the skill in 3 of them, and the output with the skill in 1 (`user-guide-feeder-messy-vi.3`).
+- By story, the human gave 1 win, 4 losses and 1 tie on the new one, and 0 wins and 4 losses on the old one.
+- **The check may not be fully blind.** The answers arrived after the judge had run and after the user had read a summary. That summary gave the counts and described how the two arms handle troubleshooting.
+
 ### Compared with `v3`
 
-On the old story, `v3` had 0 wins, 9 losses and 0 ties with version `1.0.0`. This run has 0 wins, 4 losses and 5 ties on the same story. That fits the idea that the restart caused some losses, but does not prove it: both arms were written again, and the judge ran in a newer Claude Code version (2.1.352, not 2.1.319).
+On the old story, `v3` had 0 wins, 9 losses and 0 ties with version `1.0.0`. This run has 0 wins, 4 losses and 5 ties on the same story. That fits the idea that the restart caused some losses, but does not prove it: both arms were written again, and the judge ran in a newer Claude Code version (2.1.352, not 2.1.319). The human check also weakens it: the human gave the skill 4 losses in the 4 old-story pairs on the sheet, and the judge called one of them a tie.
 
 The old skill never ran on the new story. That story cannot show what the new rule changed.
 
@@ -70,6 +84,8 @@ In this reply, B is the output with the skill.
 
 Change the troubleshooting rule: when the brief gives a likely cause, each table row states it before the fix. This is the only point that the judge names in both losses of the new story, and it also appears in 3 of 4 losses of the old one.
 
+The human agreed with the judge on both of those losses. The reasons still come only from the judge, because the sheet does not ask for any.
+
 This is a hypothesis. Test it alone, on a story that did not shape it.
 
 Do not remove the split rule on this evidence. The judge names the unbroken list only on the old story. On the new story, 8 of 9 outputs without the skill also split the procedure.
@@ -94,7 +110,7 @@ The pilot cost another $0.24. No pair was left out. There was no trigger eval, b
 - **Small sample.** There are two stories in three languages, with three repeats. The 18 pairs are not 18 independent tests.
 - **Simulated stories.** We wrote them to look like real notes. No real user wrote them.
 - **One model family.** `claude-sonnet-5-6` writes and `claude-opus-5-6` judges. They may share tastes.
-- **No human check.** See the top of this page.
+- **Weak human check.** One person judged 10 pairs, none in Japanese, and may not have been blind. See "Human check".
 - **No native Japanese review.** No native reader has checked the new Japanese story.
 - **No old skill on the new story.** See "Compared with `v3`".
 
@@ -106,5 +122,5 @@ The pilot cost another $0.24. No pair was left out. There was no trigger eval, b
 | `run-meta.json` | Model, versions, cost, time and loaded skills for each output |
 | `judgments.json`, `summary.json` | Every judge reply, then the counts and the result |
 | `compliance.json` | Checker results from `evals/score.py`. They do not affect the result |
-| `human-sheet.md`, `human-key.json`, `human-score.json` | Blind sheet (not filled in), its key, and its score |
+| `human-sheet.md`, `human-key.json`, `human-score.json` | Blind sheet with the human's answers, its key, and its score |
 | `pilot/` | The pilot run. Its pair is not counted here |

@@ -235,7 +235,7 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 
   - "Reconsider" means that the skill lost more pairs than it won. We have not changed these skills yet.
   - "Revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
-  - The sample is small and simulated. The judge and the writer come from one model family, and no human checked the judge.
+  - The sample is small and simulated. The judge and the writer come from one model family. No human checked the judge in `v3`. In `v4`, one human agreed with it on only 6 of 10 pairs, below our 70% limit, and preferred the output without the skill in 8 of them.
   - All 72 outputs with the skills in `v3` and `v4` pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
