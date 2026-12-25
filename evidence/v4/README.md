@@ -78,7 +78,7 @@ In this reply, A is the output with the skill.
 
 In this reply, B is the output with the skill.
 
-**What helped.** In `user-guide-feeder-messy-ja.2`, one order preferred the skill output for its single run of numbers from 1 to 10. In `user-guide-messy-en.1`, one order preferred its table of problems and fixes. Both pairs are ties.
+**What helped.** In `user-guide-feeder-messy-ja.2` and `user-guide-feeder-messy-vi.2`, one order preferred the skill output for its single run of numbers from 1 to 10. In `user-guide-messy-en.1`, one order preferred its table of problems and fixes. All three pairs are ties.
 
 ## Recommended next change
 
@@ -88,7 +88,7 @@ The human agreed with the judge on both of those losses. The reasons still come 
 
 This is a hypothesis. Test it alone, on a story that did not shape it.
 
-Do not remove the split rule on this evidence. The judge names the unbroken list only on the old story. On the new story, 8 of 9 outputs without the skill also split the procedure.
+Do not remove the split rule on this evidence. The judge counts the split list against the skill only on the old story. On the new story, 8 of 9 outputs without the skill also split the procedure, and all 8 restart at 1.
 
 ## Compliance
 
