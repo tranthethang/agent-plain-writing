@@ -1,0 +1,36 @@
+{
+  "baseline": "none",
+  "candidate": "skills",
+  "groups": {
+    "user-guide": {
+      "pairs": 18,
+      "wins": 0,
+      "losses": 6,
+      "ties": 12,
+      "errors": 0,
+      "order_disagreements": 7,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    }
+  },
+  "skills": {
+    "user-guide": {
+      "wins": 0,
+      "losses": 6,
+      "ties": 12,
+      "errors": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "result": "revise"
+    }
+  },
+  "excluded_pairs": []
+}

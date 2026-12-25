@@ -23,6 +23,18 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 ## Runs
 
+### `v4/`
+
+6 messy `user-guide` cases (one old story and one new), two arms and three repeats, written on 2026-12-24 and judged on 2026-12-25 with version `1.1.0`. The models are the same as in `v3`. See [v4/README.md](v4/README.md).
+
+| Story | Wins / losses / ties |
+|---|---|
+| New: feeding schedule | 0 / 2 / 7 |
+| Old: guest door code | 0 / 4 / 5 |
+| Both | 0 / 6 / 12: revise |
+
+Limits: one AI judge with no human check, two simulated stories, and a writer and a judge from one model family. The old skill never ran on the new story.
+
 ### `v3/`
 
 18 messy and rewrite cases, two arms and three repeats, run on 2026-12-23 with version `1.0.0`. The writer is `claude-sonnet-5-6` and the judge is `claude-opus-5-6`. See [v3/README.md](v3/README.md).

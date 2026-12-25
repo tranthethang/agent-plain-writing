@@ -223,19 +223,20 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 - **Breaking changes:** `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `api-design`, `user-guide`, and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Mixed eval results:** A blind eval of version `1.0.0` compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each skill, and 18 for `common`. See the [full report](evidence/v3/README.md).
+- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each skill, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md) and [`v4`](evidence/v4/README.md).
 
-  | Skill | Wins / losses / ties with the skill | Result |
-  | --- | --- | --- |
-  | `essay` | 7 / 0 / 2 | keep |
-  | `common` | 9 / 4 / 5 | keep; only reply rewrites have more wins than losses |
-  | `api-design` | 0 / 9 / 0 | reconsider |
-  | `tech-blog` | 0 / 8 / 1 | reconsider |
-  | `user-guide` | 0 / 9 / 0 | reconsider |
+  | Skill | Version | Wins / losses / ties with the skill | Result |
+  | --- | --- | --- | --- |
+  | `essay` | `1.0.0` | 7 / 0 / 2 | keep |
+  | `common` | `1.0.0` | 9 / 4 / 5 | keep; only reply rewrites have more wins than losses |
+  | `api-design` | `1.0.0` | 0 / 9 / 0 | reconsider |
+  | `tech-blog` | `1.0.0` | 0 / 8 / 1 | reconsider |
+  | `user-guide` | `1.1.0` | 0 / 6 / 12 | revise |
 
   - "Reconsider" means that the skill lost more pairs than it won. We have not changed these skills yet.
+  - "Revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
   - The sample is small and simulated. The judge and the writer come from one model family, and no human checked the judge.
-  - All 54 outputs with the skills pass the checker, so passing it does not show better writing.
+  - All 72 outputs with the skills in `v3` and `v4` pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support
