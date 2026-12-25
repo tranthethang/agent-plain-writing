@@ -35,7 +35,7 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 One human agreed with the judge on 6 of 10 sampled pairs. That is below the 70% limit, so the judge is not reliable in this run. The human gave the skill 1 win, 8 losses and 1 tie.
 
-Limits: a human check that may not be fully blind, two simulated stories, and a writer and a judge from one model family. The old skill never ran on the new story.
+Limits: a human check by one person on 10 pairs, two simulated stories, and a writer and a judge from one model family. The old skill never ran on the new story.
 
 ### `v3/`
 

@@ -44,7 +44,7 @@ The sheet has 10 pairs in Vietnamese and English. This table shows both opinions
 - The human agreed with all 5 losses that the judge gave.
 - The 4 disagreements are all pairs that the judge called a tie. The human picked the output without the skill in 3 of them, and the output with the skill in 1 (`user-guide-feeder-messy-vi.3`).
 - By story, the human gave 1 win, 4 losses and 1 tie on the new one, and 0 wins and 4 losses on the old one.
-- **The check may not be fully blind.** The answers arrived after the judge had run and after the user had read a summary. That summary gave the counts and described how the two arms handle troubleshooting.
+- **The human reports a blind check.** The answers arrived after the judge had run and after a summary of its results was sent. The human says that they chose all 10 answers before they read that summary. The saved files cannot confirm this.
 
 ### Compared with `v3`
 
@@ -110,7 +110,7 @@ The pilot cost another $0.24. No pair was left out. There was no trigger eval, b
 - **Small sample.** There are two stories in three languages, with three repeats. The 18 pairs are not 18 independent tests.
 - **Simulated stories.** We wrote them to look like real notes. No real user wrote them.
 - **One model family.** `claude-sonnet-5-6` writes and `claude-opus-5-6` judges. They may share tastes.
-- **Weak human check.** One person judged 10 pairs, none in Japanese, and may not have been blind. See "Human check".
+- **Weak human check.** One person judged 10 pairs, none in Japanese. Only their own word shows that they had not seen the results. See "Human check".
 - **No native Japanese review.** No native reader has checked the new Japanese story.
 - **No old skill on the new story.** See "Compared with `v3`".
 
