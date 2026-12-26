@@ -80,7 +80,7 @@ In this reply, A is the output without the skill.
 
 Retire the skill in a separate run, and move its word and voice rules to `common`. That run removes a skill folder, so it is a breaking change.
 
-An example rule might change the result, but this run did not test it. The stop rule was set to avoid another round of changes to this skill.
+A rule that asks for a JSON example might change the result, but this run did not test it. The stop rule does not wait for that test.
 
 ## Compliance
 
