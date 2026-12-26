@@ -295,10 +295,6 @@ def _split_md_row(line):
     return [c.strip() for c in re.split(r"(?<!\\)\|", inner)]
 
 
-def _is_sep_row(cells):
-    return all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c)
-
-
 def _count_mermaid_nodes(block):
     """Count distinct node/participant identifiers in a mermaid diagram block."""
     nodes = set()

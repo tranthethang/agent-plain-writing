@@ -74,7 +74,7 @@ The judge names the JSON example in both orders of both Vietnamese losses. It al
 
 In this reply, A is the output without the skill.
 
-**Where the skill helped.** In `en.1` and `ja.3`, the output without a skill returns `parcel_not_changeable` for every parcel that is not `scheduled`. The brief gives that error only for `out_for_delivery`. The skill outputs ask an open question instead.
+**Where the skill helped.** In `en.1`, `en.3` and `ja.3`, the output without a skill returns `parcel_not_changeable` for every parcel that is not `scheduled`. The brief gives that error only for `out_for_delivery`. The skill outputs ask an open question instead.
 
 ## Next step
 
