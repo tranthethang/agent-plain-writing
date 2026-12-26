@@ -12,7 +12,7 @@ Use when you write the design of one API endpoint: purpose, request, rules, resp
 - Sentence limit is tighter than in `tech-blog` (see profile).
 - Jargon is allowed without limit, but **one concept gets one name**.
 - No long prose. Use tables, bullets and numbered steps.
-- Write a gap as an open question in plain words. The rule on `TBD-n` below replaces every other `TBD-n` rule in this skill.
+- Write a gap as an open question in plain words. Use `TBD-n` only as the rule under "Open questions" allows.
 
 ## Principles
 

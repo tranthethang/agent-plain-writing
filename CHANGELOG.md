@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.1
+
+Run `v5` measured version `1.2.0`, before these fixes.
+
+### Fixed
+
+- `api-design`: the complete sample in `vi`, `en` and `ja` now shows a valid uuid for `room_id`, which its table types as `uuid`.
+- The shared voice rules no longer tell a spec to write `TBD-n` for every gap. A spec uses an open question, as the `api-design` rules say. The rule for guides is the same as before.
+
+### Removed
+
+- An unused table helper in `check_style.py`.
+
 ## 1.2.0
 
 ### Changed

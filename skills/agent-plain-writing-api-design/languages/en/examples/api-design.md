@@ -183,7 +183,7 @@ Creates a reservation for one meeting room. The booking web app calls this endpo
 | `note` | string | No | At most 200 characters |
 
 ```json
-{"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+{"room_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
 ```
 
 ## Permissions and business rules

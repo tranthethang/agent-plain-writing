@@ -185,7 +185,7 @@ sequenceDiagram
 | `note` | string | 任意 | 200文字以内 |
 
 ```json
-{"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+{"room_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
 ```
 
 ## 権限と業務ルール

@@ -184,7 +184,7 @@ Tạo lượt đặt cho một phòng họp. Web app đặt phòng gọi endpoin
 | `note` | string | Không | Tối đa 200 ký tự |
 
 ```json
-{"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
+{"room_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
 ```
 
 ## Quyền và quy tắc nghiệp vụ
