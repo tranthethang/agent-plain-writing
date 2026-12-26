@@ -120,6 +120,14 @@ class JudgeTest(unittest.TestCase):
                          "banned", "violation", "baseline", "arm "):
                 self.assertNotIn(term, prompt, f"{doc_type}: {term}")
 
+    def test_api_design_prompt_allows_both_forms_of_open_question(self):
+        blank = {"audience": "", "brief": "", "facts": ""}
+        allowed = "An open question about a detail the brief does not give is allowed, in plain words or marked `TBD-n`."
+        for doc_type in run_arms.TYPES:
+            with self.subTest(type=doc_type):
+                prompt = jp.render_prompt({**blank, "type": doc_type}, "", "")
+                self.assertEqual(allowed in prompt, doc_type == "api-design")
+
     def test_placeholder_inside_an_output_is_not_expanded(self):
         prompt = jp.render_prompt(jp.load_case("common-en"), "keep {{FACTS}} here", "b")
         self.assertIn("keep {{FACTS}} here", prompt)
