@@ -40,33 +40,18 @@ Teams differ. Before writing a design document or a manual for a Japanese team o
 
 Many Japanese design documents state default behaviour with plain 「〜する」. Use the requirement words only where the strength of the requirement matters, and keep one form per level. Confirm the team convention.
 
-## Required-flag labels (API design)
-
-Use in the field table of an API. The labels follow the document language.
-
-| Level | Label |
-|---|---|
-| Required (or Response field always returned) | 必須 |
-| Not required | 任意 |
-| Unknown-schema Response placeholder row (`TBD-n`) | 該当なし |
-| Depends on a rule | 条件付き（<条件>） |
-
-Direction labels (the Direction column): `リクエスト`, `レスポンス`.
-
-Empty-cell label (and empty Side effects section): `なし`.
-
-## Section titles (API design)
+## Suggested section titles (API design)
 
 | Section | Title |
 |---|---|
-| Identity | 識別情報 |
-| DTO and field mapping | DTOとフィールド対応 |
-| Endpoint | エンドポイント |
-| Processing | 処理 |
+| Overview | 概要 |
+| Endpoint and request | エンドポイントとリクエスト |
+| Permissions and business rules | 権限と業務ルール |
+| Success response | 成功時のレスポンス |
 | Errors | エラー |
-| Side effects | 副作用 |
-| Open items | 未決事項 |
-
+| Processing and side effects | 処理と副作用 |
+| Test cases | テストケース |
+| Open questions | 未決事項 |
 
 ## Jargon
 

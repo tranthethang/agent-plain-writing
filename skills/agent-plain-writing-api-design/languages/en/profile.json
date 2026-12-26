@@ -29,16 +29,9 @@
     "count_opening": "^(?:one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s+(?:things|ways|reasons|steps|points|lessons|tips|rules|mistakes|notes|items)\\b[^.!?\\n]*[.!?]?",
     "negative_parallel": "\\bnot\\s+(?:just|only)\\b[^.!?;\\n]{1,80}(?:,\\s*it'?s\\b|,\\s*it\\s+is\\b|\\bbut\\b)"
   },
-  "api_sections": ["Identity", "DTO and field mapping", "Endpoint", "Processing", "Errors", "Side effects", "Open items"],
+  "api_sections": ["Overview", "Endpoint and request", "Permissions and business rules", "Success response", "Errors", "Processing and side effects", "Test cases", "Open questions"],
   "api_rules": {
-    "dto_columns": ["Field", "Direction", "Type", "Required", "Constraint"],
-    "dto_direction": ["Request", "Response"],
-    "dto_required": ["Yes", "No", "N/A", "None"],
-    "conditional_prefix": "Conditional",
-    "rfc_forbidden": ["shall", "needs to", "is required to"],
-    "processing_prefix": "the system must",
-    "execution_order_labels": ["execution order"],
-    "side_effects_none": "None"
+    "rfc_forbidden": ["shall", "needs to", "is required to"]
   },
   "types": {
     "tech-blog":  {"sentence": 20,   "paragraph": 3,    "length": [600, 800], "length_short": [300, 500], "terms": null},

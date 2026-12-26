@@ -69,7 +69,7 @@ class WritingRunTests(unittest.TestCase):
             "tech-blog": ("- Scenes / Sections:", "No meta-report opening"),
             "common": ("- Fact / Step list:", "No telegram-style staccato"),
             "user-guide": ("- Fact / Step list:", "No internal-mechanism leaks"),
-            "api-design": ("- Rule ownership map:", "No TBD-n inflation"),
+            "api-design": ("- Test cases:", "Tests from rules"),
         }
         with tempfile.TemporaryDirectory() as d:
             for doc_type, (pitch_marker, lens_marker) in expected.items():
@@ -91,8 +91,8 @@ class WritingRunTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
-            self.assertIn("- [ ] No TBD-n inflation:", review_text)
-            self.assertIn("- [ ] No leaked checks:", review_text)
+            self.assertIn("- [ ] Tests from rules:", review_text)
+            self.assertIn("- [ ] Plain open questions:", review_text)
 
     def test_review_lens_loaded_from_packaged_skill_md(self):
         packaged_cli = ROOT / "skills" / "agent-plain-writing-api-design" / "scripts" / "writing_run.py"
@@ -104,8 +104,8 @@ class WritingRunTests(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
-            self.assertIn("- [ ] No TBD-n inflation:", review_text)
-            self.assertIn("- [ ] No leaked checks:", review_text)
+            self.assertIn("- [ ] Tests from rules:", review_text)
+            self.assertIn("- [ ] Plain open questions:", review_text)
 
 
 class EnforcedCheckTests(unittest.TestCase):

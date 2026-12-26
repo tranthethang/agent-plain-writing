@@ -27,7 +27,7 @@ STAGE_FILES = {
 
 PITCH_NARRATIVE = "# Pitch & Outline\n\n- Angle:\n- Tone:\n- Scenes / Sections:\n"
 PITCH_NOTICE_GUIDE = "# Pitch & Outline\n\n- Main takeaway / Task:\n- Person & Reader:\n- Fact / Step list:\n"
-PITCH_SPEC = "# Pitch & Outline\n\n- Endpoint & Actors:\n- Rule ownership map:\n- Gaps to mark TBD-n:\n"
+PITCH_SPEC = "# Pitch & Outline\n\n- Endpoint & Actors:\n- Rules, limits and errors:\n- Test cases:\n- Open questions:\n"
 
 PITCH_TEMPLATES = {
     "essay": PITCH_NARRATIVE,

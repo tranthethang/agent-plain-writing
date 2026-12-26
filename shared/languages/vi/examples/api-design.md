@@ -9,7 +9,7 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 ### 1. Hiệu năng mơ hồ
 
 **Bad:** API trả kết quả một cách nhanh chóng.
-**Good:** API phải trả lời trong ≤ 500 ms ở P95. (Nếu chưa có số: ghi `TBD-1` và thêm `- TBD-1: ngưỡng P95 cho API này?` vào vấn đề còn mở)
+**Good:** API phải trả lời trong ≤ 500 ms ở P95. (Nếu chưa có số, hỏi trong mục câu hỏi còn mở: "Ngưỡng P95 cho API này là bao nhiêu?")
 
 ### 2. Xử lý lỗi mơ hồ
 
@@ -39,23 +39,23 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 
 **Bad:** Nếu cần thì hệ thống sẽ thử lại.
 **Good:** Khi gọi dịch vụ thanh toán thất bại, hệ thống thử lại tối đa 3 lần, cách nhau 2 giây. Quá 3 lần, hệ thống trả 503.
-(Nếu nguồn không nêu số lần: ghi `TBD-1` và thêm `- TBD-1: số lần và khoảng cách thử lại?` vào vấn đề còn mở)
+(Nếu nguồn không nêu số lần, hỏi: "Hệ thống thử lại mấy lần, cách nhau bao lâu?")
 
 ### 7. Đầu vào bằng văn xuôi
 
 **Bad:** API nhận vào các thông tin cần thiết như mã giỏ hàng, phương thức thanh toán và ghi chú nếu có.
 **Good:**
 
-| Trường | Hướng | Kiểu | Bắt buộc | Ràng buộc |
-|---|---|---|---|---|
-| `cart_id` | Yêu cầu | uuid | Có | Giỏ phải thuộc người gọi |
-| `payment_method` | Yêu cầu | enum | Có | `card`, `cod` |
-| `note` | Yêu cầu | string | Không | ≤ 200 ký tự |
+| Trường | Bắt buộc | Quy tắc |
+|---|---|---|
+| `cart_id` | Có | Giỏ phải thuộc người gọi |
+| `payment_method` | Có | `card` hoặc `cod` |
+| `note` | Không | Tối đa 200 ký tự |
 
 ### 8. "v.v."
 
 **Bad:** Trạng thái đơn hàng gồm PENDING, PAID, v.v.
-**Good:** Trạng thái đơn hàng gồm `PENDING`, `PAID`, `SHIPPED`, `CANCELLED`. Nếu nguồn chưa đủ: ghi `TBD-1` và thêm `- TBD-1: danh sách đầy đủ trạng thái?` vào vấn đề còn mở.
+**Good:** Trạng thái đơn hàng gồm `PENDING`, `PAID`, `SHIPPED`, `CANCELLED`. Nếu nguồn chưa đủ, hỏi: "Danh sách đầy đủ các trạng thái là gì?"
 
 ### 9. Thuật ngữ không nhất quán
 
@@ -68,33 +68,37 @@ Mẫu riêng cho tiếng Việt. Cấu trúc nằm trong phần loại văn bả
 **Bad:** Trong trường hợp mà người dùng chưa đăng nhập thì sẽ không được phép truy cập.
 **Good:** Khi request không có token hợp lệ, hệ thống phải trả 401.
 
-### 11. Lỗi liệt kê hai lần
+### 11. Quy tắc không có test case
 
-**Bad:** Bước 2 của Xử lý ghi "trả 409 `ROOM_TAKEN` khi phòng đã có người đặt". Bảng Lỗi ghi lại điều đó bằng lời khác.
-**Good:** Xử lý không nhắc đến phòng đã có người đặt. Bảng Lỗi có một dòng: 409, `ROOM_TAKEN`, "Một lượt đặt khác trùng khung giờ".
-**Fault:** Hai nơi giữ một sự thật sẽ lệch nhau.
-**Fix:** Bảng Lỗi giữ mọi phép kiểm tra: điều kiện, mã HTTP và mã lỗi. Xử lý không liệt kê phép kiểm tra nào.
+(Brief nêu: `note` tối đa 200 ký tự, dài hơn thì trả 422 `NOTE_TOO_LONG`.)
 
-### 12. Phân quyền ghi ba lần
+**Bad:** Bảng lỗi có dòng 422 `NOTE_TOO_LONG`. Spec không có test case nào cho dòng này.
+**Good:** Test case: "`note` dài đúng 200 ký tự: 201" và "`note` dài hơn giới hạn một ký tự: 422 `NOTE_TOO_LONG`".
+**Fault:** QA phải tự suy ra trường hợp từ quy tắc, và dễ bỏ sót đúng mức giới hạn.
+**Fix:** Mỗi giới hạn có hai trường hợp: đúng mức giới hạn, và giá trị gần nhất vượt giới hạn.
 
-**Bad:** Thông tin chung ghi "chỉ staff". Bước 1 của Xử lý ghi "kiểm tra người gọi là staff". Bảng Lỗi ghi "403 khi người gọi không phải staff, như trên".
-**Good:** Thông tin chung ghi "Phân quyền: role `admin` và `staff`." Bảng Lỗi ghi `403 FORBIDDEN` với điều kiện "người gọi có role khác". Xử lý không nhắc đến role.
-**Fault:** Ba nơi nêu một quy tắc.
-**Fix:** Thông tin chung giữ quy tắc. Bảng Lỗi giữ trường hợp thất bại.
+### 12. Test case không dựa trên quy tắc nào
+
+(Brief không nói điều gì xảy ra khi hai người đặt cùng một khung giờ vào cùng một lúc.)
+
+**Bad:** Test case: "Hai người đặt cùng khung giờ cùng lúc: người đầu nhận 201, người sau nhận 409."
+**Good:** Câu hỏi còn mở: "Khi hai người đặt cùng khung giờ vào cùng một lúc, ai được giữ phòng?"
+**Fault:** Test case nêu một quy tắc chưa ai quyết.
+**Fix:** Chuyển kết quả chưa chốt thành câu hỏi còn mở.
 
 ### 13. "Giống các API cùng nhóm"
 
 **Bad:** Lỗi: giống các endpoint phòng họp khác.
-**Good:** Liệt kê mọi lỗi của endpoint này trong bảng riêng. Nếu nguồn thiếu, ghi `TBD-1` trong bảng và đưa `- TBD-1: <câu hỏi>` vào vấn đề còn mở.
+**Good:** Liệt kê mọi lỗi của endpoint này trong bảng riêng. Khi chỉ thiếu mã của một lỗi đã biết, ghi `TBD-1` vào ô đó và thêm `- TBD-1: <câu hỏi>`.
 **Fault:** Người đọc không thể kiểm tra endpoint một mình.
-**Fix:** Ghi quy tắc ngay tại đây, hoặc ghi `TBD-1` rồi đưa `- TBD-1: <câu hỏi>` vào vấn đề còn mở.
+**Fix:** Ghi quy tắc ngay tại đây, hoặc đặt một câu hỏi còn mở.
 
-### 14. Quy tắc nghiệp vụ không có thứ tự bước
+### 14. Hai phép kiểm tra cùng thất bại
 
 **Bad:** Hệ thống kiểm tra trùng lịch, giờ mở cửa và hạn mức khi tạo lượt đặt.
-**Good:** Thứ tự kiểm tra: giờ mở cửa, trùng lịch, hạn mức trong ngày. Khi hai phép kiểm tra cùng thất bại, phép đầu tiên theo thứ tự này quyết định lỗi.
-**Fault:** Người đọc không biết lỗi nào trả trước khi hai bước cùng thất bại.
-**Fix:** Ghi một dòng thứ tự và một dòng ưu tiên lỗi trong Xử lý. Khi brief chưa nêu thứ tự, ghi `TBD-1` kèm `- TBD-1: thứ tự kiểm tra và lỗi ưu tiên khi hai bước cùng lỗi?` ở vấn đề còn mở.
+**Good:** Hệ thống kiểm tra giờ mở cửa, rồi trùng lịch, rồi hạn mức trong ngày. Khi hai phép kiểm tra cùng thất bại, phép đứng trước quyết định lỗi.
+**Fault:** Người đọc không biết lỗi nào được trả khi hai phép kiểm tra cùng thất bại.
+**Fix:** Ghi thứ tự và lỗi được ưu tiên. Khi nguồn không nêu thứ tự, hỏi: "Hệ thống trả lỗi nào khi hai phép kiểm tra cùng thất bại?"
 
 ### 15. Danh sách rỗng không có quy tắc
 
@@ -125,114 +129,113 @@ sequenceDiagram
 **Fault:** Sơ đồ chứa hành vi mà các bước không nêu.
 **Fix:** Các bước giữ quy tắc. Sơ đồ chỉ cho thấy thứ tự.
 
-### 17. Dùng TBD-n cho kiểu đã biết từ bảng thuật ngữ
+### 17. Kiểu dữ liệu không ai nêu
 
-(Bảng thuật ngữ nêu `title` là "tiêu đề bài viết".)
+(Brief cho path `/v1/rooms/{room_id}` và không nêu kiểu của `room_id`.)
 
-**Bad:**
+**Bad:** `room_id` (string, trong path): phòng cần đọc.
+**Good:** `room_id` (trong path): phòng cần đọc.
+**Fault:** Vị trí trong URL không cho biết kiểu. ID có thể là integer hoặc uuid.
+**Fix:** Chỉ ghi kiểu khi nguồn có nêu.
 
-| Trường | Hướng | Kiểu | Bắt buộc | Ràng buộc |
-|---|---|---|---|---|
-| `title` | Yêu cầu | `TBD-1` | Có | Không |
-
-**Good:**
-
-| Trường | Hướng | Kiểu | Bắt buộc | Ràng buộc |
-|---|---|---|---|---|
-| `title` | Yêu cầu | string | Có | Không |
-
-**Fault:** Mở `TBD-n` cho kiểu của trường mà bảng thuật ngữ đã mô tả là văn bản.
-**Fix:** Khi bảng thuật ngữ mô tả trường là văn bản (như tiêu đề, nội dung, tên, phần URL), ghi `string` và không mở `TBD-n`.
-
-### 18. TBD-n hỏi điều quy tắc đã nêu
+### 18. Hỏi điều quy tắc đã trả lời
 
 (Brief nêu: `date` phải là ngày ở tương lai, và thiếu `date` chưa có mã lỗi.)
 
-**Bad:** `- TBD-1: ngày có phải ở tương lai không?`
-**Good:** ``- TBD-1: hệ thống trả mã HTTP và mã lỗi nào khi thiếu `date`?``
-**Fault:** Câu hỏi lặp lại quy tắc đã nêu và bỏ qua quyết định brief còn thiếu.
-**Fix:** `TBD-n` hỏi quyết định còn thiếu, ở đây là lỗi khi thiếu `date`.
+**Bad:** Ngày có phải ở tương lai không?
+**Good:** Hệ thống trả mã HTTP và mã lỗi nào khi thiếu `date`?
+**Fault:** Câu hỏi lặp lại quy tắc đã nêu và bỏ qua quyết định còn thiếu.
+**Fix:** Hỏi quyết định còn thiếu, ở đây là lỗi khi thiếu `date`.
 
-### 19. Tác dụng phụ viết thành câu thay vì nhãn
+### 19. Dấu mà người đọc phải tra
 
-(Brief không nêu tác dụng phụ nào.)
-
-**Bad:** "Chưa nêu trong brief."
-**Good:** `Không có`
-**Fault:** Câu quanh nhãn đọc như một câu hỏi còn mở và không phải nhãn trong `profile.md`.
-**Fix:** Mục chỉ ghi đúng nhãn `Không có`.
+**Bad:** Sau khi lưu một lượt đặt, hệ thống gửi `TBD-2` cho chủ lượt đặt trong vòng `TBD-3`.
+**Good:** Sau khi lưu một lượt đặt, hệ thống báo cho chủ lượt đặt. Câu hỏi còn mở: "Hệ thống báo bằng cách nào, và trong bao lâu?"
+**Fault:** Người đọc phải tra danh sách mới hiểu được câu.
+**Fix:** Nêu điều đã biết, phần còn lại hỏi bằng lời thường. Chỉ dùng `TBD-1` cho ô bảng mà thiếu nó thì không triển khai được.
 
 ### 20. Quy tắc tốc độ không có số
 
 (Nguồn chỉ nói API trả kết quả nhanh, không nêu thời hạn.)
 
 **Bad:** API phải trả lời trong ≤ 500 ms ở P95.
-**Good:** API phải trả lời trong thời hạn TBD-n. Vấn đề còn mở: `- TBD-n: thời hạn trả lời của API là bao lâu?`
+**Good:** Câu hỏi còn mở: "Thời hạn trả lời của API là bao lâu?"
 **Fault:** Con số 500 ms không có trong nguồn.
-**Fix:** Ghi `TBD-n` kèm câu hỏi về thời hạn. Đánh số các dấu `TBD-1`, `TBD-2`, v.v.
+**Fix:** Hỏi thời hạn. Không tự ghi con số.
 
 ## Mẫu API điền hoàn chỉnh
 
 Khuôn tham khảo. Cấu trúc nằm trong phần `api-design` của `SKILL.md`.
 
 ````markdown
-## Thông tin chung
+## Tổng quan
 
-- Method và path: `POST /v1/reservations`
-- Mục đích: tạo lượt đặt cho một phòng họp.
-- Bên gọi: web app đặt phòng.
-- Phân quyền: role `admin` và `staff`.
-- Idempotency: không idempotent. Gọi lại tạo thêm một lượt đặt.
+Tạo lượt đặt cho một phòng họp. Web app đặt phòng gọi endpoint này.
 
-## DTO và ánh xạ trường
+## Endpoint và request
 
-| Trường | Hướng | Kiểu | Bắt buộc | Ràng buộc |
-|---|---|---|---|---|
-| `room_id` | Yêu cầu | uuid | Có | Phòng phải tồn tại |
-| `starts_at` | Yêu cầu | datetime | Có | Giờ bắt đầu phải ở tương lai; đặt trước tối đa `TBD-1` ngày |
-| `minutes` | Yêu cầu | integer | Có | 30 đến 240, bước 30 |
-| `note` | Yêu cầu | string | Không | ≤ 200 ký tự |
-| `reservation_id` | Phản hồi | uuid | Có | Không |
-| `status` | Phản hồi | string | Có | Không |
-| `ends_at` | Phản hồi | datetime | Có | Không |
+`POST /v1/reservations`
 
-## Endpoint
-
-Yêu cầu:
+| Trường | Kiểu | Bắt buộc | Quy tắc |
+|---|---|---|---|
+| `room_id` | uuid | Có | Phòng muốn đặt |
+| `starts_at` | datetime | Có | Giờ bắt đầu phải ở tương lai |
+| `minutes` | integer | Có | 30 đến 240, bước 30 |
+| `note` | string | Không | Tối đa 200 ký tự |
 
 ```json
 {"room_id": "r-12", "starts_at": "2026-12-01T09:00:00Z", "minutes": 60}
 ```
 
-Phản hồi, status 201:
+## Quyền và quy tắc nghiệp vụ
+
+- Chỉ role `admin` và `staff` được tạo lượt đặt.
+- Khung giờ phải nằm trong giờ mở cửa.
+- Hai lượt đặt của cùng một phòng không được trùng giờ.
+
+## Phản hồi khi thành công
+
+Status 201. Lượt đặt có trạng thái `CONFIRMED`.
 
 ```json
 {"reservation_id": "rv-88", "status": "CONFIRMED", "ends_at": "2026-12-01T10:00:00Z"}
 ```
 
-## Xử lý
-
-1. Hệ thống tạo `reservation_id`.
-2. Hệ thống tính `ends_at` từ `starts_at` và `minutes`.
-3. Hệ thống lưu lượt đặt với trạng thái `CONFIRMED`.
-
-Thứ tự kiểm tra: giờ mở cửa, rồi trùng lịch. Khi hai phép kiểm tra cùng thất bại, phép đầu tiên theo thứ tự này quyết định lỗi.
-
 ## Lỗi
 
 | Điều kiện | Mã HTTP | Mã lỗi |
 |---|---|---|
+| `minutes` sai quy tắc | 400 | `INVALID_MINUTES` |
 | Khung giờ nằm ngoài giờ mở cửa | 400 | `OUTSIDE_HOURS` |
+| Giờ bắt đầu ở quá khứ | 400 | `TBD-1` |
 | Người gọi có role khác | 403 | `FORBIDDEN` |
 | Một lượt đặt khác trùng khung giờ | 409 | `ROOM_TAKEN` |
 
-## Tác dụng phụ
+Hệ thống kiểm tra giờ mở cửa trước, rồi mới kiểm tra trùng giờ. Khi cả hai cùng sai, hệ thống trả `OUTSIDE_HOURS`.
+
+## Xử lý và tác dụng phụ
 
 Hệ thống ghi một bản ghi audit cho mỗi lượt đặt được lưu.
 
-## Vấn đề còn mở
+## Test case
 
-- `TBD-1`: người gọi được đặt trước tối đa bao nhiêu ngày?
+| Trường hợp | Kết quả mong đợi |
+|---|---|
+| `staff` đặt một khung giờ trống trong 30 phút | 201, trạng thái `CONFIRMED` |
+| `admin` đặt một khung giờ trống trong 240 phút | 201, trạng thái `CONFIRMED` |
+| `minutes` lớn hơn 240 đúng một bước | 400 `INVALID_MINUTES` |
+| `minutes` nhỏ hơn 30 đúng một bước | 400 `INVALID_MINUTES` |
+| `note` dài đúng 200 ký tự | 201 |
+| Người gọi có role khác `admin` và `staff` | 403 `FORBIDDEN` |
+| Khung giờ trùng với một lượt đặt khác | 409 `ROOM_TAKEN` |
+| Khung giờ ngoài giờ mở cửa và trùng với lượt đặt khác | 400 `OUTSIDE_HOURS` |
+
+## Câu hỏi còn mở
+
+- `TBD-1`: hệ thống trả mã lỗi nào khi giờ bắt đầu ở quá khứ?
+- Hệ thống trả mã HTTP và mã lỗi nào khi `note` dài hơn 200 ký tự?
+- Một lượt đặt có được bắt đầu đúng phút mà lượt khác kết thúc không?
+- Người gọi được đặt trước tối đa bao nhiêu ngày?
 ````
 
 ## Mẫu của bạn (thêm vào đây)
