@@ -220,7 +220,7 @@ Cần chốt các điểm sau trước khi triển khai và kiểm thử đầy 
 - Thứ tự ưu tiên khi một request vi phạm nhiều điều kiện cùng lúc.
 - API cung cấp danh sách khung giờ.
 
-Winner 1: 
+Winner 1: B
 
 ---
 
@@ -436,7 +436,7 @@ Hệ thống phải lưu xong khung giờ mới rồi mới trả lời. Không 
 - Khi khách hàng chọn đúng khung giờ hiện tại, hệ thống xử lý thế nào và có trừ lượt đổi không?
 - Khi một request vi phạm nhiều điều kiện 409 cùng lúc, hệ thống trả mã lỗi nào?
 
-Winner 2: 
+Winner 2: A
 
 ---
 
@@ -661,7 +661,7 @@ Another customer's parcel returns the same 404 as an unknown parcel, so that nob
 - Which error takes precedence when a request fails more than one rule?
 - Does selecting the parcel's current slot succeed, and does it use up a change?
 
-Winner 3: 
+Winner 3: B
 
 ---
 
@@ -881,7 +881,7 @@ These points affect implementation and testing and still need a definition:
 - The format of the error response body.
 - Which error is returned when more than one `409` condition applies.
 
-Winner 4: 
+Winner 4: B
 
 ---
 
@@ -1071,7 +1071,7 @@ The system runs no background work for this change. The new slot is already save
 - When a request fails more than one check, which error does the system return?
 - When a customer picks the slot the parcel already has, does the system accept it, and does it count as a change?
 
-Winner 5: 
+Winner 5: B
 
 ---
 
@@ -1296,4 +1296,4 @@ Hệ thống phải lưu xong khung giờ mới rồi mới trả lời. Không 
 - Khi khách hàng chọn đúng khung giờ hiện tại, hệ thống xử lý thế nào và có trừ lượt đổi không?
 - Khi một request vi phạm nhiều điều kiện cùng lúc, hệ thống trả lỗi nào trước?
 
-Winner 6: 
+Winner 6: A
