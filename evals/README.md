@@ -1,107 +1,121 @@
 # Run the evals
 
-This guide shows you how to run the checks for `agent-plain-writing` skills. All cases under `cases/` use simulated data. No real customer names or metrics are included.
+This guide shows you how to compare the `agent-plain-writing` skills with the same model without them. All cases under `cases/` use simulated data.
+
+**Warning:** these commands call paid models. Add `--dry-run` to see the planned calls. Run `v3` had a recorded list price of $12.16.
 
 ## Before you start
 
-- Both tests exit `0`: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
-- All five skills are installed: `npx skills add tranthethang/agent-plain-writing -g`.
-- You picked a run folder name, such as `20261124-101500`.
+- `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check` both exit `0`.
+- Claude Code is installed and logged in (`claude --version` works).
+- You have a run folder name, such as `v4`, and two full model IDs: one to write and one to judge.
+- `thresholds.json` is committed. Do not change it after you see results.
+
+You do not need to install the skills. The runner copies them from `skills/`.
 
 ## Run an eval
 
-Each run has two branches that share one template from `evals/generate_baseline.py`. The baseline branch (`without_skill`) saves files from Gemini. The skill branch (`with_skill`) uses Antigravity or Claude Code.
-
-Pairwise comparison between the two branches stays separate.
-
-1. Create the shared prompts without an API key:
+1. Write one case in both arms, as a trial:
    ```bash
-   python3 evals/generate_baseline.py --run <run> --prompts-only
+   python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run>/pilot --cases tech-blog-messy-en
    ```
-   You get `evidence/<run>/prompts.md` with 5 smoke cases (`common-vi`, `api-design-en`, `tech-blog-ja`, `essay-vi`, `user-guide-ja`). Add `--all` for all 18 cases.
+   You get `<case>.none.1.md`, `<case>.skills.1.md` and `run-meta.json`, which holds the cost of each call.
 
-2. Optional: preview the baseline run with no network call:
+2. Write the cases you want, three times each. Without `--cases`, all 42 cases run:
    ```bash
-   python3 evals/generate_baseline.py --run <run> --dry-run
+   python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run> --repeats 3
    ```
+   A second run of the same command skips the files that exist.
 
-3. Optional: generate the baseline files (`without_skill`):
+3. Make the blind sheet, and fill it in before you read any result:
    ```bash
-   python3 evals/generate_baseline.py --run <run>
+   python3 evals/judge_pairs.py --run <run> --human sheet --langs vi en
    ```
-   The script reads `GEMINI_API_KEY`, `GEMINI_API_MODEL`, and `GEMINI_API_URL` from your shell or `evals/.env`. It defaults to `gemini-4-helium` and accepts `--model` and `--temperature`. It skips saved files unless you pass `--force`, writing `evidence/<run>/<case>.without_skill.md` and `evidence/<run>/baseline-meta.json`.
+   With `--langs`, list only the languages that you know well. Without it, the sheet takes pairs from all three languages.
 
-4. Run each block from `evidence/<run>/prompts.md` in a fresh chat. Use Antigravity or Claude Code. Save each output to `evidence/<run>/<case>.with_skill.md`.
-
-5. Score one output file:
+4. Judge the pairs. You get `judgments.json` and `summary.json`:
    ```bash
-   python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md
+   python3 evals/judge_pairs.py --run <run> --model claude-opus-5-6
    ```
 
-6. Save all scores into `evidence/<run>/results.json`:
+5. Compare your sheet with the judge. You get `human-score.json`:
    ```bash
-   python3 - <<'PY' > evidence/<run>/results.json
+   python3 evals/judge_pairs.py --run <run> --human score
+   ```
+
+6. Check which skill loads when a request names none. You get `triggers.json`:
+   ```bash
+   python3 evals/run_triggers.py --model claude-sonnet-5-6 --run <run>
+   ```
+
+7. Save the compliance scores:
+   ```bash
+   python3 - <<'PY' > evidence/<run>/compliance.json
    import json, subprocess, sys
    from pathlib import Path
    run = Path("evidence/<run>")
    rows = []
-   for out in sorted(run.glob("*.with_skill.md")):
-       case = Path("evals/cases") / (out.name.replace(".with_skill.md", "") + ".md")
-       r = subprocess.run([sys.executable, "evals/score.py", str(case), str(out)], capture_output=True, text=True, check=True)
-       rows.append(json.loads(r.stdout))
+   for name, info in sorted(json.loads((run / "run-meta.json").read_text())["outputs"].items()):
+       if info["status"] == "error":
+           continue
+       case = f"evals/cases/{info['case']}.md"
+       r = subprocess.run([sys.executable, "evals/score.py", case, str(run / name)], capture_output=True, text=True, check=True)
+       rows.append({**json.loads(r.stdout), "arm": info["arm"], "repeat": info["repeat"]})
    print(json.dumps(rows, ensure_ascii=False, indent=2))
    PY
    ```
 
-7. Print the AI judge instructions for one output:
-   ```bash
-   python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md --judge-prompt
-   ```
+8. Write `evidence/<run>/README.md`. Use only numbers from the saved files, and state the limits.
 
-## How scoring works
+## How judging works
 
-The score is a compliance check: it tells whether an output passes the mechanical rules. It does not tell whether the writing is better.
+The judge sees the brief, the answer key and two outputs named A and B. It does not see the arm, the skill rules or the compliance score. The `<!-- report -->` note after an output is removed first.
 
-`score.py` drops text after the last `<!-- report -->` line outside code fences. A `---` line cuts nothing.
+The judge lists wrong claims and missing facts, then picks A, B or a tie. It sees each pair twice, with the order swapped. Two different winners count as a tie.
+
+`thresholds.json` gives each skill one result: `keep`, `revise` or `reconsider`. `common` counts its rewrite pairs too, but `summary.json` also lists them apart.
+
+## How compliance scoring works
+
+`score.py` tells whether an output passes the mechanical rules. It does not tell whether the writing is better, and it does not affect the result of a skill.
 
 A number is sourced if it appears in the case. It also counts when it equals one list size.
 
 For `api-design`, `score.py` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline`.
 
-The judge adds semantic keys by type:
-
-- `api-design`: `invented_gaps`, `lost_rules`, `repeated_facts`, `misframed_tbd`, and `template_violations`.
-- `tech-blog`: `narrator_shift`, `lost_causal_link`, and `mismatched_comparison`.
-- `essay`: `explained_ending`, `flat_restatement`, and `no_inner_voice`.
-
 ## Case layout
 
-Each file in `cases/` (`<type>-<lang>.md`) has five parts:
+| Cases | Brief |
+|---|---|
+| `<type>-<lang>`, `api-design-speed-<lang>` (18) | A clean summary with subsections |
+| `<type>-messy-<lang>`, `api-design-parcel-messy-<lang>` (21) | Unsorted notes with repeats, side topics and traps |
+| `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
 
-- Frontmatter: `lang` (`vi`, `en`, `ja`) and `type` (`tech-blog`, `essay`, `api-design`, `user-guide`, `common`). Also set `non_tech` (`true` or `false`). Optional `short_brief: true` checks length against `length_short` in `profile.json` and reports `short_brief`.
+Each file has these parts:
+
+- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `api-design`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `short_brief: true` checks length against `length_short`, and `mode: rewrite` marks a reply to rewrite.
 - A `# SIMULATED DATA` heading.
-- `## Audience` describing the reader.
-- `## Brief` with subsections by type:
-  - `tech-blog` and `essay`: `### Summary`, `### Main points`, `### Reader`, `### Voice`, `### Sample paragraph`, `### Words to use or avoid`.
-  - `api-design`: `### Idea`, `### Business rules`, `### Glossary` (no `### Template`).
-  - `user-guide`: `### Feature`, `### Steps` (with exact button labels), `### Reader`, `### Common errors`.
-  - `common`: `### Summary`, `### Reader`, `### Words to use or avoid`.
-- `## Facts` listing every number and proper name from the brief.
+- `## Audience`: the reader.
+- `## Brief`: all that the writer sees, together with `## Audience`.
+- `## Facts`: the answer key for the judge. Every fact here must also be in `## Brief`. A `### Traps` part may list likely mistakes.
 
 ## Add a case from a real brief
 
 1. Copy a matching case (`tech-blog-*.md`, `essay-*.md`, `api-design-*.md`, `user-guide-*.md`, or `common-*.md`).
 2. Remove personal data and customer names.
 3. Set `lang`, `type`, and `non_tech` in the frontmatter.
-4. Fill `## Audience`, `## Brief`, and `## Facts` with exact numbers and names.
+4. Fill `## Audience`, `## Brief`, and `## Facts` with exact numbers and names. Every fact under `## Facts` must also be in `## Brief`.
 5. Update the top heading to mark the data as anonymized or simulated.
 
 ## If something goes wrong
 
 | You see | What to do |
 |---|---|
-| `Error: Missing GEMINI_API_KEY` | Add `GEMINI_API_KEY` to your shell or `evals/.env`, or pass `--prompts-only`. |
-| `Error: Invalid --run name` or `--run must stay inside` | Use a plain folder name like `20261124-101500` inside `evidence/`. |
-| `skip: <case> (exists: ...)` | Pass `--force` to overwrite the existing `.without_skill.md` file. |
-| `Gemini API HTTP 429` or `5xx` error | Wait and re-run the same command. Saved files are skipped. |
-| `empty text output` or `non-STOP finishReason` | Check the printed error, then re-run that case. |
+| `Error: --model needs a full model ID` | Use a full ID that starts with `claude-`, not a short name. |
+| `Error: --run must stay inside ...` | Use a folder name inside `evidence/`, such as `v4`. |
+| `Error: This run used <model>` | Pick a new `--run` name. One run holds one writer model. |
+| `Error: The arm without skills lists: ...` | The harness found a plain-writing skill that the arm must not have. Do not use the outputs. Check for skills that Claude Code loads outside your user settings. |
+| `skip: <file> (exists)` | Nothing. To write a file again, delete it first. If its pair was judged, also remove that pair from `judgments.json`, or the old result stays. |
+| `error: <file> ...` | Read the message, then run the same command again. Saved files are skipped. |
+| `Error: judgments.json compares ...` | One `judgments.json` holds one pair of arms. Move it away before you compare other arms. |
+| `Error: ... It may hold your answers` | A filled sheet is never replaced. Move it away first if you want a new one. |

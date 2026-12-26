@@ -222,7 +222,7 @@ def _normalize_question(text):
 
 
 def tbd_stats(text):
-    """Return TBD-n ids, ids without an Open items question, ids in code blocks, and duplicate question groups."""
+    """Return TBD-n ids, ids without a question, ids in code blocks, and duplicate question groups."""
     ids, in_code, asked = set(), set(), set()
     by_question = {}
     fenced = False
@@ -258,7 +258,7 @@ def tbd_stats(text):
 
 
 def tbd_without_inline(text):
-    """Return TBD-n ids that have an Open items question but appear nowhere else outside code blocks."""
+    """Return TBD-n ids that have a question but appear nowhere else outside code blocks."""
     asked, inline = set(), set()
     fenced = False
     for line in text.splitlines():
@@ -323,41 +323,11 @@ def _count_mermaid_nodes(block):
     return len(nodes)
 
 
-def _section_lines(raw, section_names):
-    """Collect (lineno, line) pairs per canonical section name outside fenced code blocks."""
-    known = {t.lower(): t for t in section_names}
-    sections = {}
-    current = None
-    for lineno, line in lines_outside_fences(raw):
-        m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
-        if m:
-            h = m.group(1).strip().lower()
-            current = known.get(h)
-            if current is not None:
-                sections.setdefault(current, [])
-            continue
-        if current is not None:
-            sections[current].append((lineno, line))
-    return sections
-
-
-def _is_allowed_dto_val(val, allowed_low, cond_prefix_low):
-    v = val.strip().strip("`").strip()
-    vl = v.lower()
-    if not v or re.fullmatch(r"TBD-\d+", v):
-        return True
-    if vl in allowed_low:
-        return True
-    if cond_prefix_low and vl.startswith(cond_prefix_low):
-        return True
-    return False
-
-
 def api_design_issues(raw, prof):
-    """Check the fixed API template. Return (issues, warnings).
+    """Check requirement words, tables, `TBD` marks and diagrams. Return (issues, warnings).
 
-    A text with no template heading is a fragment, so only its tables and `TBD` marks are checked."""
-    issues, warnings, headings = [], [], []
+    The sections are guidance, so their set, titles and order are not checked."""
+    issues, warnings = [], []
     rules = prof.get("api_rules") or {}
     boundary = prof["boundary"]
     rfc_forbidden = rules.get("rfc_forbidden") or []
@@ -370,9 +340,6 @@ def api_design_issues(raw, prof):
             cells = _split_md_row(s)
             if any(not c.strip() for c in cells):
                 issues.append(f"Empty table cell (line {lineno})")
-        m = re.match(r"##\s+(?:\d+[.)]\s*)?(.+?)\s*#*$", line)
-        if m:
-            headings.append(m.group(1).strip())
         line_low = line.lower()
         for syn in rfc_forbidden:
             pat = phrase_pattern(syn.lower(), boundary, end_boundary=boundary)
@@ -384,109 +351,9 @@ def api_design_issues(raw, prof):
         if n_nodes < 3:
             warnings.append(f"Mermaid block has only {n_nodes} node(s) (recommend 3+)")
 
-    want = prof["api_sections"]
-    known = {t.lower(): t for t in want}
-    found = [known[h.lower()] for h in headings if h.lower() in known]
-    if not found:
-        warnings.append("No template section found: the API structure was not checked")
-        return issues, warnings
-    missing = [t for t in want if t not in found]
-    extra = [h for h in headings if h.lower() not in known]
-    if missing:
-        issues.append(f'Missing section: {", ".join(missing)}')
-    if extra:
-        issues.append(f'Section outside the template: {", ".join(extra)}')
-    if len(found) != len(set(found)):
-        issues.append("A template section appears more than once")
-    elif found != [t for t in want if t in found]:
-        issues.append(f'Sections out of order. Use: {", ".join(want)}')
-
-    sections = _section_lines(raw, want)
-
-    # DTO table columns and Direction / Required cell checks.
-    dto_sec = sections.get(want[1], []) if len(want) > 1 else []
-    dto_cols = rules.get("dto_columns") or []
-    if dto_sec and dto_cols:
-        in_table = False
-        cols_ok = False
-        allowed_dir = [x.lower() for x in (rules.get("dto_direction") or [])]
-        allowed_req = [x.lower() for x in (rules.get("dto_required") or [])]
-        cond_prefix = (rules.get("conditional_prefix") or "").lower()
-        for lineno, line in dto_sec:
-            s = line.strip()
-            if not s.startswith("|"):
-                in_table = False
-                cols_ok = False
-                continue
-            cells = _split_md_row(s)
-            if _is_sep_row(cells):
-                continue
-            if not in_table:
-                in_table = True
-                got_low = [c.lower() for c in cells]
-                want_low = [c.lower() for c in dto_cols]
-                cols_ok = got_low == want_low
-                if not cols_ok:
-                    issues.append(
-                        f'DTO table columns mismatch (line {lineno}): expected {" | ".join(dto_cols)}'
-                    )
-                continue
-            if cols_ok and len(cells) >= 5:
-                if allowed_dir and not _is_allowed_dto_val(cells[1], allowed_dir, ""):
-                    issues.append(
-                        f'Invalid DTO Direction "{cells[1]}" (line {lineno}): '
-                        f'use {", ".join(rules["dto_direction"])} or TBD-n'
-                    )
-                if allowed_req and not _is_allowed_dto_val(cells[3], allowed_req, cond_prefix):
-                    issues.append(
-                        f'Invalid DTO Required "{cells[3]}" (line {lineno}): '
-                        f'use {", ".join(rules["dto_required"])}, {rules.get("conditional_prefix", "Conditional")}, or TBD-n'
-                    )
-
-    # Processing boilerplate and execution order vs numbered steps.
-    proc_sec = sections.get(want[3], []) if len(want) > 3 else []
-    if proc_sec:
-        proc_items = []
-        has_numbered = False
-        has_exec_order_tbd = False
-        exec_labels = [x.lower() for x in (rules.get("execution_order_labels") or [])]
-        for lineno, line in proc_sec:
-            s = line.strip()
-            if re.match(r"^\d+[.)．）]\s+", s):
-                has_numbered = True
-            im = ITEM.match(s)
-            if im:
-                proc_items.append(im.group(1).strip())
-            for lbl in exec_labels:
-                if re.search(re.escape(lbl) + r"\s*[:：]\s*`?TBD-\d+`?", s, re.IGNORECASE):
-                    has_exec_order_tbd = True
-        if has_exec_order_tbd and has_numbered:
-            issues.append("Numbered steps in Processing alongside unconfirmed execution order (TBD)")
-        prefix = (rules.get("processing_prefix") or "").lower()
-        if prefix and len(proc_items) >= 3:
-            hits = sum(1 for item in proc_items if item.lower().startswith(prefix))
-            if hits > len(proc_items) / 2:
-                warnings.append(
-                    f'Processing repeats "{rules["processing_prefix"]}" on {hits}/{len(proc_items)} items'
-                )
-
-    # Side effects prose around None label.
-    side_sec = sections.get(want[5], []) if len(want) > 5 else []
-    none_label = rules.get("side_effects_none") or ""
-    if side_sec and none_label:
-        non_empty = [line.strip() for _, line in side_sec if line.strip()]
-        if len(non_empty) == 1:
-            bare = non_empty[0].strip("`").strip().rstrip(".。").strip()
-            if bare and bare.lower() != none_label.lower():
-                pat = phrase_pattern(none_label.lower(), boundary, end_boundary=boundary)
-                if re.search(pat, bare.lower()):
-                    issues.append(
-                        f'Side effects adds prose around "{none_label}"; write only "{none_label}" when there are none'
-                    )
-
     _, no_question, in_code, duplicates = tbd_stats(raw)
     if no_question:
-        issues.append(f'No question under Open items: {", ".join(no_question)}')
+        issues.append(f'No question for: {", ".join(no_question)}')
     no_inline = tbd_without_inline(raw)
     if no_inline:
         issues.append(f'Question with no inline mark: {", ".join(no_inline)}')
@@ -993,10 +860,9 @@ def format_rules(lang, doc_type, prof, cfg, proj=None):
 
 _SCAFFOLD_TEXT = {
     "en": {
-        "api_id_cols": ("Field", "Value"),
-        "api_dto_cols": ("Field", "Direction", "Type", "Required", "Constraint"),
+        "api_req_cols": ("Field", "Required", "Rule"),
+        "api_test_cols": ("Case", "Expected result"),
         "api_err_cols": ("Condition", "HTTP status", "Error code"),
-        "api_tbd": "TBD-1",
         "guide_title": "Procedure title",
         "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
@@ -1004,10 +870,9 @@ _SCAFFOLD_TEXT = {
         "guide_cols": ("You see", "What to do"),
     },
     "vi": {
-        "api_id_cols": ("Trường", "Giá trị"),
-        "api_dto_cols": ("Trường", "Hướng", "Kiểu", "Bắt buộc", "Ràng buộc"),
+        "api_req_cols": ("Trường", "Bắt buộc", "Quy tắc"),
+        "api_test_cols": ("Trường hợp", "Kết quả mong đợi"),
         "api_err_cols": ("Điều kiện", "Mã HTTP", "Mã lỗi"),
-        "api_tbd": "TBD-1",
         "guide_title": "Tiêu đề thao tác",
         "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
@@ -1015,10 +880,9 @@ _SCAFFOLD_TEXT = {
         "guide_cols": ("Bạn thấy", "Cách xử lý"),
     },
     "ja": {
-        "api_id_cols": ("項目", "値"),
-        "api_dto_cols": ("項目", "方向", "型", "必須", "制約"),
+        "api_req_cols": ("項目", "必須", "ルール"),
+        "api_test_cols": ("ケース", "期待結果"),
         "api_err_cols": ("条件", "HTTPステータス", "エラーコード"),
-        "api_tbd": "TBD-1",
         "guide_title": "手順タイトル",
         "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
@@ -1032,53 +896,17 @@ def format_scaffold(lang, doc_type, prof):
     """Return a localized Markdown skeleton for api-design or user-guide."""
     s = _SCAFFOLD_TEXT.get(lang, _SCAFFOLD_TEXT["en"])
     if doc_type == "api-design":
-        secs = prof["api_sections"]
-        rules = prof.get("api_rules") or {}
-        dto_cols = rules.get("dto_columns") or s["api_dto_cols"]
-        sample_dir = (rules.get("dto_direction") or ["Request"])[0]
-        sample_req = (rules.get("dto_required") or ["Yes"])[0]
-        id_c = " | ".join(s["api_id_cols"])
-        id_sep = " | ".join("---" for _ in s["api_id_cols"])
-        dto_c = " | ".join(dto_cols)
-        dto_sep = " | ".join("---" for _ in dto_cols)
-        err_c = " | ".join(s["api_err_cols"])
-        err_sep = " | ".join("---" for _ in s["api_err_cols"])
-        tbd = s["api_tbd"]
-        return "\n".join([
-            f"## {secs[0]}",
-            "",
-            f"| {id_c} |",
-            f"| {id_sep} |",
-            f"| name | {tbd} |",
-            "",
-            f"## {secs[1]}",
-            "",
-            f"| {dto_c} |",
-            f"| {dto_sep} |",
-            f"| field_name | {sample_dir} | string | {sample_req} | {tbd} |",
-            "",
-            f"## {secs[2]}",
-            "",
-            f"- {tbd}",
-            "",
-            f"## {secs[3]}",
-            "",
-            f"- {tbd}",
-            "",
-            f"## {secs[4]}",
-            "",
-            f"| {err_c} |",
-            f"| {err_sep} |",
-            f"| {tbd} | {tbd} | {tbd} |",
-            "",
-            f"## {secs[5]}",
-            "",
-            f"- {tbd}",
-            "",
-            f"## {secs[6]}",
-            "",
-            f"- `{tbd}`: ...",
-        ])
+        # One body per section, in the order of `api_sections`. `None` gives a `...` bullet.
+        bodies = [None, s["api_req_cols"], None, None, s["api_err_cols"], None, s["api_test_cols"], None]
+        lines = []
+        for title, cols in zip(prof["api_sections"], bodies):
+            lines += [f"## {title}", ""]
+            if cols:
+                lines += [f"| {' | '.join(row)} |" for row in (cols, ["---"] * len(cols), ["..."] * len(cols))]
+            else:
+                lines.append("- ...")
+            lines.append("")
+        return "\n".join(lines[:-1])
     if doc_type == "user-guide":
         g_c = " | ".join(s["guide_cols"])
         g_sep = " | ".join("---" for _ in s["guide_cols"])

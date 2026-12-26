@@ -1,0 +1,263 @@
+{
+  "model": "claude-sonnet-5-6",
+  "outputs": {
+    "essay-messy-en.none.1.md": {
+      "case": "essay-messy-en",
+      "arm": "none",
+      "time": "2026-12-23T15:48:15.892040+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0317578,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 6.1,
+      "repeat": 1
+    },
+    "essay-messy-ja.none.1.md": {
+      "case": "essay-messy-ja",
+      "arm": "none",
+      "time": "2026-12-23T15:48:27.706626+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0312744,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 7.7,
+      "repeat": 1
+    },
+    "essay-messy-en.skills.1.md": {
+      "case": "essay-messy-en",
+      "arm": "skills",
+      "time": "2026-12-23T15:48:22.001906+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.11094900000000002,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 18.7,
+      "repeat": 1
+    },
+    "essay-messy-vi.none.1.md": {
+      "case": "essay-messy-vi",
+      "arm": "none",
+      "time": "2026-12-23T15:48:40.687322+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0348058,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 7.2,
+      "repeat": 1
+    },
+    "essay-messy-ja.skills.1.md": {
+      "case": "essay-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-23T15:48:35.358338+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1272107,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 25.2,
+      "repeat": 1
+    },
+    "essay-messy-vi.skills.1.md": {
+      "case": "essay-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-23T15:48:47.841338+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1497967,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 28.6,
+      "repeat": 1
+    },
+    "essay-messy-en.none.2.md": {
+      "case": "essay-messy-en",
+      "arm": "none",
+      "time": "2026-12-23T15:52:38.351740+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0286446,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 6.3,
+      "repeat": 2
+    },
+    "essay-messy-ja.none.2.md": {
+      "case": "essay-messy-ja",
+      "arm": "none",
+      "time": "2026-12-23T15:52:47.539614+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.030022399999999998,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 7.0,
+      "repeat": 2
+    },
+    "essay-messy-en.skills.2.md": {
+      "case": "essay-messy-en",
+      "arm": "skills",
+      "time": "2026-12-23T15:52:44.695648+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.103726,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 19.8,
+      "repeat": 2
+    },
+    "essay-messy-vi.none.2.md": {
+      "case": "essay-messy-vi",
+      "arm": "none",
+      "time": "2026-12-23T15:53:04.500384+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0319967,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 7.6,
+      "repeat": 2
+    },
+    "essay-messy-ja.skills.2.md": {
+      "case": "essay-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-23T15:52:54.568242+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1112565,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 21.6,
+      "repeat": 2
+    },
+    "essay-messy-vi.skills.2.md": {
+      "case": "essay-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-23T15:53:12.082482+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.13723410000000003,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 25.9,
+      "repeat": 2
+    },
+    "essay-messy-en.none.3.md": {
+      "case": "essay-messy-en",
+      "arm": "none",
+      "time": "2026-12-23T15:56:50.778271+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.026692599999999997,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.0,
+      "repeat": 3
+    },
+    "essay-messy-ja.none.3.md": {
+      "case": "essay-messy-ja",
+      "arm": "none",
+      "time": "2026-12-23T15:56:55.821097+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0271744,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.1,
+      "repeat": 3
+    },
+    "essay-messy-en.skills.3.md": {
+      "case": "essay-messy-en",
+      "arm": "skills",
+      "time": "2026-12-23T15:56:55.350111+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.11260810000000002,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 20.5,
+      "repeat": 3
+    },
+    "essay-messy-ja.skills.3.md": {
+      "case": "essay-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-23T15:57:00.904252+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.11315360000000001,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 21.9,
+      "repeat": 3
+    },
+    "essay-messy-vi.none.3.md": {
+      "case": "essay-messy-vi",
+      "arm": "none",
+      "time": "2026-12-23T15:57:15.807749+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0324507,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 8.3,
+      "repeat": 3
+    },
+    "essay-messy-vi.skills.3.md": {
+      "case": "essay-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-23T15:57:22.842634+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-essay"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1246449,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 22.3,
+      "repeat": 3
+    }
+  },
+  "claude_version": "2.1.319",
+  "skill_versions": {
+    "none": null,
+    "skills": "1.0.0"
+  },
+  "git_commit": "e0db7e203b95d8c23957e6f96a9ca26a3fbac869"
+}

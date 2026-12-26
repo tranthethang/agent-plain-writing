@@ -27,9 +27,9 @@ def sections(lang):
     return prof["api_sections"]
 
 
-def spec(lang="en", titles=None, processing="TBD-1", question="- TBD-1: which code?"):
+def spec(lang="en", titles=None, errors="TBD-1", question="- TBD-1: which code?"):
     titles = titles or sections(lang)
-    bodies = {sections(lang)[3]: processing, sections(lang)[-1]: question}
+    bodies = {sections(lang)[4]: errors, sections(lang)[-1]: question}
     return "\n\n".join(f"## {t}\n\n{bodies.get(t, 'X')}" for t in titles) + "\n"
 
 
@@ -39,114 +39,70 @@ class ApiDesignTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn(part, r.stdout)
 
-    def test_full_template_passes(self):
+    def test_sections_are_guidance(self):
         for lang in LANGS:
-            r = run(spec(lang), "api-design", lang)
-            self.assertEqual(r.returncode, 0, f"{lang}: {r.stdout}{r.stderr}")
+            t = sections(lang)
+            layouts = {
+                "full": t,
+                "missing": t[:5] + t[6:],
+                "extra": [*t[:7], "Changelog", t[7]],
+                "renamed": ["Purpose", *t[1:]],
+                "reordered": [t[1], t[0], *t[2:]],
+                "no known title": ["A", "B"],
+            }
+            for name, titles in layouts.items():
+                with self.subTest(lang=lang, layout=name):
+                    text = "Text.\n" if name == "no known title" else spec(lang, titles)
+                    text = f"## A\n\n{text}" if name == "no known title" else text
+                    r = run(text, "api-design", lang)
+                    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                    self.assertNotIn("section", r.stdout.lower())
 
-    def test_section_faults(self):
-        t = sections("en")
-        self.assert_issue(spec(titles=t[:4] + t[5:]), "Missing section: Errors")
-        self.assert_issue(spec(titles=t + ["Changelog"]), "Section outside the template: Changelog")
-        self.assert_issue(spec(titles=[t[1], t[0], *t[2:]]), "Sections out of order")
+    def test_tables_and_steps_are_free(self):
+        text = spec(errors="TBD-1").replace(
+            "## Endpoint and request\n\nX",
+            "## Endpoint and request\n\n| Type | Field |\n|---|---|\n| string | `x` |",
+        ).replace(
+            "## Processing and side effects\n\nX",
+            "## Processing and side effects\n\nExecution order: `TBD-1`\n\n1. Check a.\n2. Check b.\n\nThere are none.",
+        )
+        r = run(text, "api-design")
+        self.assertEqual(r.returncode, 0, r.stdout)
 
     def test_tbd_faults(self):
-        self.assert_issue(spec(processing="TBD-1 and TBD"), "Bare TBD")
-        self.assert_issue(spec(processing="TBD-1 and TBD-2"), "No question under Open items: TBD-2")
-        self.assert_issue(spec(processing="None"), "Question with no inline mark: TBD-1")
+        self.assert_issue(spec(errors="TBD-1 and TBD"), "Bare TBD")
+        self.assert_issue(spec(errors="TBD-1 and TBD-2"), "No question for: TBD-2")
+        self.assert_issue(spec(errors="X"), "Question with no inline mark: TBD-1")
 
     def test_empty_cell(self):
         self.assert_issue("| a | b |\n|---|---|\n| x |  |\n", "Empty table cell (line 3)")
         self.assertEqual(run("| a | b |\n|---|---|\n| x \\| y | z |\n", "api-design").returncode, 0)
 
-    def test_fragment_gets_a_warning_only(self):
-        r = run("The client sends the id.\n", "api-design")
+    def test_words_and_diagram(self):
+        self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
+        self.assert_issue("The system handles this in the appropriate way.\n", "appropriate")
+        r = run("The API saves it.\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```\n", "api-design")
         self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertIn("structure was not checked", r.stdout)
+        self.assertIn("Mermaid block has only 2 node(s)", r.stdout)
+
+    def test_unsourced_number_still_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            draft, brief = Path(d) / "t.md", Path(d) / "brief.md"
+            brief.write_text("The note has at most 200 characters.\n", encoding="utf-8")
+            for text, code in (("The note is one character over 200.\n", 0), ("The note has 201 characters.\n", 1)):
+                draft.write_text(text, encoding="utf-8")
+                r = subprocess.run([sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "api-design",
+                                    "--source", str(brief)], capture_output=True, text=True)
+                self.assertEqual(r.returncode, code, r.stdout + r.stderr)
 
     def test_titles_match_their_mirrors(self):
         body = (SHARED / "doc-types" / "api-design.md").read_text(encoding="utf-8")
-        body = body.split("## Template")[1].split("\n## ")[0]
+        body = body.split("## Sections")[1].split("\n## ")[0]
         self.assertEqual(re.findall(r"^\d\. \*\*(.+?)\.\*\*", body, re.M), sections("en"))
         for lang in ("vi", "ja"):
             text = (SHARED / "languages" / lang / "profile.md").read_text(encoding="utf-8")
             table = dict(re.findall(r"^\| (.+?) \| (.+?) \|$", text, re.M))
             self.assertEqual([table[t] for t in sections("en")], sections(lang), lang)
-
-    def test_dto_columns_and_values(self):
-        t = sections("en")
-        bad_cols = spec(titles=t).replace(
-            f"## {t[1]}\n\nX",
-            f"## {t[1]}\n\n| Type | Field | Direction | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| string | x | Request | Yes | None |",
-        )
-        self.assert_issue(bad_cols, "DTO table columns mismatch")
-        bad_val = spec(titles=t).replace(
-            f"## {t[1]}\n\nX",
-            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| x | Sideways | string | Maybe | None |",
-        )
-        self.assert_issue(bad_val, "Invalid DTO Direction")
-        self.assert_issue(bad_val, "Invalid DTO Required")
-        bad_dir_cond = spec(titles=t).replace(
-            f"## {t[1]}\n\nX",
-            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| x | Conditional | string | Yes | None |",
-        )
-        self.assert_issue(bad_dir_cond, "Invalid DTO Direction")
-        two_tables = spec(titles=t).replace(
-            f"## {t[1]}\n\nX",
-            f"## {t[1]}\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| a | Request | string | Yes | None |\n\n| Field | Direction | Type | Required | Constraint |\n| --- | --- | --- | --- | --- |\n| b | Response | string | Yes | None |",
-        )
-        r_two = run(two_tables, "api-design")
-        self.assertEqual(r_two.returncode, 0, r_two.stdout)
-
-        # Renamed Vietnamese api_sections are active.
-        vi_titles = sections("vi")
-        self.assertEqual(vi_titles[5], "Tác dụng phụ")
-        self.assertEqual(vi_titles[6], "Vấn đề còn mở")
-
-        # Response Required N/A labels pass in en/ja/vi, while invalid labels are rejected.
-        na_labels = {"en": ("Request", "Response", "Yes", "N/A", "None"),
-                     "ja": ("リクエスト", "レスポンス", "必須", "該当なし", "なし"),
-                     "vi": ("Yêu cầu", "Phản hồi", "Có", "Không áp dụng", "Không")}
-        for lang, (d_req, d_res, r_yes, r_na, empty) in na_labels.items():
-            lt = sections(lang)
-            prof = json.loads((SHARED / "languages" / lang / "profile.json").read_text(encoding="utf-8"))
-            cols = " | ".join(prof["api_rules"]["dto_columns"])
-            sep = " | ".join(["---"] * 5)
-            dto_tbl = (
-                f"| {cols} |\n| {sep} |\n"
-                f"| `id` | {d_res} | string | {r_yes} | {empty} |\n"
-                f"| `TBD-1` | {d_res} | TBD-1 | {r_na} | {empty} |"
-            )
-            doc = spec(lang, titles=lt).replace(f"## {lt[1]}\n\nX", f"## {lt[1]}\n\n{dto_tbl}")
-            r_na_ok = run(doc, "api-design", lang)
-            self.assertEqual(r_na_ok.returncode, 0, f"{lang}: {r_na_ok.stdout}")
-
-            bad_dash_tbl = dto_tbl.replace(r_na, "—")
-            bad_doc = spec(lang, titles=lt).replace(f"## {lt[1]}\n\nX", f"## {lt[1]}\n\n{bad_dash_tbl}")
-            r_dash = run(bad_doc, "api-design", lang)
-            self.assertEqual(r_dash.returncode, 1, f"{lang}: {r_dash.stdout}")
-            self.assertIn("Invalid DTO Required", r_dash.stdout)
-
-    def test_rfc_forbidden_and_processing_and_side_effects(self):
-        self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
-        self.assert_issue(
-            spec(processing="Execution order: TBD-1\n1. Check a.\n2. Check b."),
-            "Numbered steps in Processing",
-        )
-        t = sections("en")
-        side_prose = spec(titles=t).replace(f"## {t[5]}\n\nX", f"## {t[5]}\n\nThere are none documented.")
-        self.assert_issue(side_prose, "Side effects adds prose")
-        side_multi = spec(titles=t).replace(
-            f"## {t[5]}\n\nX",
-            f"## {t[5]}\n\n- Publishes order.created event.\n- Cache invalidation: none.",
-        )
-        r_side = run(side_multi, "api-design")
-        self.assertEqual(r_side.returncode, 0, r_side.stdout)
-        rep = spec(processing="- The system must a.\n- The system must b.\n- The system must c. TBD-1\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```")
-        r = run(rep, "api-design")
-        self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertIn("Processing repeats", r.stdout)
-        self.assertIn("Mermaid block has only 2 node(s)", r.stdout)
 
     def test_prose_structure_essay_and_common(self):
         r_essay = run("## Section one\n\nA thought.\n", "essay")
@@ -250,6 +206,18 @@ class UserGuideTests(unittest.TestCase):
 
     def test_step_one_starts_a_new_procedure(self):
         self.assertEqual(run(self.guide(5, 5), "user-guide").returncode, 0)
+
+    def test_numbers_continue_across_parts(self):
+        def split(first, last):
+            parts = [("Open it", 1, first), ("Finish it", first + 1, last)]
+            return "# Change it\n\n" + "\n".join(
+                f"## {title}\n\n" + "".join(f"{i}. Tap **A**.\n" for i in range(start, end + 1))
+                for title, start, end in parts) + self.TABLE
+        r = run(split(6, 10), "user-guide")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        r = run(split(6, 14), "user-guide")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("8 steps (max 7)", r.stdout)
 
     def test_missing_table(self):
         r = run(self.guide(3).replace(self.TABLE, ""), "user-guide")

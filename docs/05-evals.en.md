@@ -1,43 +1,45 @@
 # Evals
 
-`evals/` tests the skills with a real agent. It is a small kit, not a benchmark.
+`evals/` compares the skills with the same model without them. It is a small kit, not a benchmark.
 
 | File | Role |
 |---|---|
-| `cases/` | 18 cases: `tech-blog`, `essay`, `api-design`, `user-guide`, and `common`, each in `vi`, `en`, `ja`, plus 3 extra `api-design-speed` cases. All data is simulated |
-| `smoke-prompts.md` | The Smoke set: 5 prompts for a quick check after a change |
-| `generate_baseline.py` | Generates `without_skill` baseline outputs via Gemini HTTP API (default `gemini-4-helium`) and writes the matching manual prompt pack `evidence/<run>/prompts.md` |
-| `score.py` | Compliance check, not a quality score. Counts numbers not found in the case, and for `api-design` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline` |
-| `judge-prompt.md` | Prompt for an AI judge (clarity, coverage, and per-type semantic checks for `api-design`, `tech-blog`, `essay`, `user-guide`, and `common`) |
+| `cases/` | 42 simulated cases in `vi`, `en` and `ja` (see "Case types") |
+| `run_arms.py` | Writes each case in two arms, with and without the skills, through `claude -p` |
+| `judge_pairs.py`, `judge-prompt.md` | Compares the two arms, pair by pair and blind. Applies the thresholds. Also makes and scores the human sheet |
+| `thresholds.json` | The rules that turn wins, losses and ties into `keep`, `revise` or `reconsider` |
+| `run_triggers.py`, `triggers.json` | Checks which skill loads when a request names none |
+| `score.py` | Compliance check, not a quality score. Counts checker violations and numbers not found in the case. For `api-design`, it also checks the `TBD-n` markers |
 
-## Workflow
+## How it works
 
-Evals use two branches that share one prompt template from `evals/generate_baseline.py`:
+1. **Two arms, one harness.** Both arms use the same model, tools and brief. Each call runs in a new temp folder that hides your own skills and settings. The skill arm's prompt adds one line that names the skill.
+2. **Blind judge.** An AI judge sees the brief, the answer key and two outputs, A and B. It does not know which arm wrote them. It lists wrong claims first, then picks a winner.
+3. **Both orders.** The judge sees each pair twice, with A and B swapped. Two different winners count as a tie.
+4. **Thresholds.** Commit `thresholds.json` before a full run. Do not change it after you see results.
+5. **Human check.** You judge a small blind sample. When you agree with the judge on fewer than 70% of the pairs, treat the judge as not reliable.
 
-- **Baseline (`without_skill`):** `generate_baseline.py` calls the Gemini HTTP API (`GEMINI_API_KEY` from env or `evals/.env`) and writes `evidence/<run>/<case>.without_skill.md` plus `evidence/<run>/baseline-meta.json`.
-- **Skill (`with_skill`):** run the generated prompts from `evidence/<run>/prompts.md` manually in Antigravity or Claude Code to produce `evidence/<run>/<case>.with_skill.md`.
+Triggering is a separate eval, because the quality eval names the skill.
 
-Automated pairwise comparison between the two branches stays separate.
+## Case types
 
-1. Local gate: `python3 -m unittest discover -s tests` and `python3 scripts/sync_shared.py --check`.
-2. Install all five skills: `npx skills add tranthethang/agent-plain-writing -g`.
-3. Generate the prompt pack (no API key needed): `python3 evals/generate_baseline.py --run <run> --prompts-only` (add `--all` for all 18 cases).
-4. Optional: run the API baseline: `python3 evals/generate_baseline.py --run <run>` (supports `--dry-run`, `--force`, `--model`, `--temperature`).
-5. Run the prompts from `evidence/<run>/prompts.md` in your IDE agent. Each prompt writes its output to `evidence/<run>/<case>.with_skill.md`.
-6. Score each output and save the results in `evidence/<run>/results.json`:
+| Cases | Brief |
+|---|---|
+| `<type>-<lang>`, `api-design-speed-<lang>` (18) | A clean summary with subsections |
+| `<type>-messy-<lang>`, `api-design-parcel-messy-<lang>` (21) | Unsorted notes with repeats, side topics and traps |
+| `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
 
-```bash
-python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md
-python3 evals/score.py evals/cases/tech-blog-en.md evidence/<run>/tech-blog-en.with_skill.md --judge-prompt
-```
+## Cost
 
-`evals/README.md` has a short script that scores every output of a run into one `results.json`.
+**Every run calls a paid model.** Run `v3` has 18 cases, two arms and three repeats. Its recorded list price was $12.16, and 62 trigger calls reported no cost. Run `v4` has 6 cases and no trigger eval. It cost $3.71, plus $0.24 for the pilot. Run `v5` has 3 cases, three arms and three comparisons. It cost $6.05, plus $0.29 for the pilot. Add `--dry-run` to see the planned calls first. Try one case before a full run.
+
+The steps are in [evals/README.md](../evals/README.md).
 
 ## Honest limits
 
-- Run outputs are saved in `evidence/` and tracked by git. Each run has its own summary in [evidence/](../evidence/README.md). A run has a compliance check only (does the output pass the mechanical rules), so it does not prove that the skill improves writing.
-- The cases in `evals/cases/` cover every document type. Which cases a run covered is in that run's `README.md`.
-- The judge is an AI. Its scores are not verified against human readers.
-- Cases use simulated data. To add a case from a real brief, see `evals/README.md`.
+- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, so the human's answers decide.
+- The sample is small, and the cases use simulated data.
+- `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4` and `v5`, outputs that passed often lost to outputs that did not.
+- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for all five skills at version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`, and [evidence/v5/](../evidence/v5/README.md) for `api-design` at version `1.2.0`.
 
 Next: [06-limitations](06-limitations.en.md).

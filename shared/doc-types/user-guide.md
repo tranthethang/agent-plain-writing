@@ -10,7 +10,8 @@ Use for guides written for general users who are not technical.
 ## Overrides to the core rules
 
 - Short sentences (see profile). Each step is one action.
-- Steps per procedure stay within `steps` in `profile.json`. Split a longer procedure under its own heading.
+- The steps under one heading stay within `steps` in `profile.json`. Split a longer procedure into parts, each under its own heading.
+- Continue the step numbers across the parts of one procedure. When the first part ends at step 6, the next part starts at step 7. Start again at 1 only for a separate task.
 - Jargon stays within `terms` in `profile.json`. Replace each term with an everyday word, or explain it in one sentence.
 - Address the reader directly ("you" or the language's equivalent).
 - Button and menu names use the exact label on the screen, in bold.
@@ -30,7 +31,7 @@ Use for guides written for general users who are not technical.
 1. **Title**: the task.
 2. **Goal** (one sentence): when to use it and what you get.
 3. **Before you start** (if needed, at most 3 lines).
-4. **Steps** (numbered, within `steps`).
+4. **Steps** (numbered, within `steps` under each heading).
 5. **If something goes wrong** (table).
 
 ## Review lens
@@ -38,6 +39,7 @@ Use for guides written for general users who are not technical.
 When reviewing a `user-guide` draft before you finish, check:
 - **Task title:** The title names what the user wants to do.
 - **One action per step:** Each numbered step contains one action (verb + object + where to click) within the sentence limit.
+- **Continuous step numbers:** When one procedure has several parts, each part continues the numbers of the part before it.
 - **Exact bolded UI labels:** Button and menu names match the screen labels exactly and appear in bold.
 - **No internal-mechanism leaks:** State only what the user sees and gets; drop backend internals and unreplaced jargon.
 - **Troubleshooting table present:** End with an `If something goes wrong` table mapping what the user sees to what to do.

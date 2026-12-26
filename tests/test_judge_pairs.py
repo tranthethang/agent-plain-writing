@@ -120,9 +120,23 @@ class JudgeTest(unittest.TestCase):
                          "banned", "violation", "baseline", "arm "):
                 self.assertNotIn(term, prompt, f"{doc_type}: {term}")
 
+    def test_api_design_prompt_allows_both_forms_of_open_question(self):
+        blank = {"audience": "", "brief": "", "facts": ""}
+        allowed = "An open question about a detail the brief does not give is allowed, in plain words or marked `TBD-n`."
+        for doc_type in run_arms.TYPES:
+            with self.subTest(type=doc_type):
+                prompt = jp.render_prompt({**blank, "type": doc_type}, "", "")
+                self.assertEqual(allowed in prompt, doc_type == "api-design")
+
     def test_placeholder_inside_an_output_is_not_expanded(self):
         prompt = jp.render_prompt(jp.load_case("common-en"), "keep {{FACTS}} here", "b")
         self.assertIn("keep {{FACTS}} here", prompt)
+
+    def test_judgments_of_other_arms_are_refused(self):
+        self.run_main(prefers("BETTER"))
+        code, judge, out = self.run_main(prefers("BETTER"), "--baseline", "skills", "--candidate", "cut")
+        self.assertEqual((code, judge.call_count), (2, 0))
+        self.assertIn("compares none and skills", out)
 
     def test_dry_run_makes_no_call(self):
         code, judge, out = self.run_main(prefers("BETTER"), "--dry-run")
@@ -172,6 +186,31 @@ class JudgeTest(unittest.TestCase):
         score = self.load("human-score.json")
         self.assertEqual((score["compared"], score["agreed"], score["agreement"]), (5, 4, 0.8))
         self.assertTrue(score["judge_reliable"])
+
+    def test_langs_filters_the_human_sheet(self):
+        self.make_run([f"{name}-{lang}" for name in ("essay", "user-guide") for lang in ("vi", "en", "ja")])
+        self.assertEqual(self.run_main(prefers("BETTER"), "--human", "sheet", "--langs", "vi", "en")[0], 0)
+        pairs = {entry["pair"] for entry in self.load("human-key.json").values()}
+        self.assertEqual(pairs, {"essay-vi.1", "essay-en.1", "user-guide-vi.1", "user-guide-en.1"})
+
+    def test_sheet_without_langs_picks_the_same_items(self):
+        run = self.make_run([f"{name}-{lang}" for name in ("essay", "user-guide") for lang in ("vi", "en", "ja")])
+        expected = [p["key"] for p in jp.sample_pairs(jp.find_pairs(run, "none", "skills")[0], 4, 1)]
+        self.run_main(prefers("BETTER"), "--human", "sheet", "--sample", "4")
+        self.assertEqual([entry["pair"] for entry in self.load("human-key.json").values()], expected)
+
+    def test_bad_langs_exit_2_and_write_nothing(self):
+        before = sorted(p.name for p in (self.evidence / "r1").iterdir())
+        with self.assertRaises(SystemExit) as caught:
+            self.run_main(prefers("BETTER"), "--human", "sheet", "--langs", "fr")
+        self.assertEqual(caught.exception.code, 2)
+        for extra, message in ((("--human", "sheet", "--langs", "ja"), "No pair"),
+                               (("--langs", "en"), "only with --human sheet"),
+                               (("--human", "score", "--langs", "en"), "only with --human sheet")):
+            code, judge, out = self.run_main(prefers("BETTER"), *extra)
+            self.assertEqual((code, judge.call_count), (2, 0), extra)
+            self.assertIn(message, out)
+        self.assertEqual(sorted(p.name for p in (self.evidence / "r1").iterdir()), before)
 
 
 if __name__ == "__main__":

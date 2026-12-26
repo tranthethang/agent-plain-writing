@@ -5,7 +5,7 @@ Ask in plain words and give a good brief. Name a sub-skill such as `agent-plain-
 ```
 Use agent-plain-writing-common to shorten this text: ...
 Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...
-Rewrite this API design in English. Use the api-design template. Mark missing facts as `TBD-n`.
+Rewrite this API design in English. List missing facts as open questions.
 Shorten this tech blog post. My own paragraph is attached as the model for rhythm.
 ```
 
@@ -33,6 +33,8 @@ Each file in `shared/doc-types/` lists the brief the AI needs for that type: sum
 
 Anything else goes to `common` (`plain` family, `shared/doc-types/common.md`, `languages/<lang>/examples/common.md`).
 
-For `api-design`, the AI uses a fixed template of seven sections. When the brief lacks a fact, it writes `TBD-n` only for a gap the brief names or one that blocks implementation. Known field types (from the brief, glossary, allowed-value enum, or id list) are written directly without `TBD-n`. Each `TBD-n` has one question under Open items, and no two `TBD-n` ask the same question.
+For `api-design`, the AI follows a list of eight suggested sections. It always covers the overview, the endpoint and request, the success response, the errors and the test cases. Permissions and business rules, processing and side effects, and open questions appear only when there is something to say. It may rename, merge, drop or add a section.
+
+Test cases come only from rules in the brief. The AI writes a field type only when the brief or the glossary gives it. It writes a gap as an open question in plain words. It uses `TBD-n` only for a table cell whose missing value blocks implementation, and each `TBD-n` has one question.
 
 Next: [03-checker](03-checker.en.md).
