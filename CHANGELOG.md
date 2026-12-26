@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0
+
+### Changed
+
+- `api-design`: the fixed template of seven sections is now a list of eight suggested sections. They are Overview, Endpoint and request, Permissions and business rules, Success response, Errors, Processing and side effects, Test cases, and Open questions. The writer may rename, merge, drop or add a section.
+- `api-design`: the spec now has test cases. They come only from rules in the brief.
+- `api-design`: a gap is now an open question in plain words. `TBD-n` is only for a table cell whose missing value blocks implementation.
+- `api-design`: a field type appears only when the brief or the glossary gives it. The rule that typed a part of a URL as `string` is gone.
+- `--scaffold` for `api-design` prints the eight sections.
+
+### Removed
+
+- `check_style.py` no longer checks these parts of an `api-design` text: the section set and order, the columns and labels of the field table, repeated wording and numbered steps in Processing, and the text of Side effects.
+- `api_rules` in `profile.json` keeps only `rfc_forbidden`.
+
 ## 1.1.0
 
 ### Changed

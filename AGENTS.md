@@ -90,7 +90,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
 | Staged run and user customization (`extend.md`, through `PLAIN-WRITING.md`) | `shared/references/` | contributor steps: `docs/04-customize.en.md` |
 | Version | the top `## X.Y.Z` entry of `CHANGELOG.md` | `metadata.version` in each `SKILL.md`, written by `sync_shared.py` |
-| API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the template in `shared/doc-types/api-design.md` |
+| API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the section list in `shared/doc-types/api-design.md` |
 | Fallback handoff between sub-skills | `shared/doc-types/common.md` | none |
 | Units and numeric limits | `shared/languages/<lang>/profile.json` | the "Units" table in `README.md` only. `profile.md` and `doc-types/` point to the key and do not repeat the number |
 | Actual banned phrases | `shared/languages/<lang>/banned.txt` | `banned-guide.md` (the same phrases with their replacements, no rule prose) |
@@ -150,7 +150,7 @@ They cover:
 - Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
-- API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
+- API spec checks, user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
 - Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
 - Equal number formats in the `--source` check (`tests/test_source_numbers.py`)
 - Eval cases: parallel set, and fact numbers present in the brief (`tests/test_eval_cases.py`)
