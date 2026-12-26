@@ -23,6 +23,19 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 ## Runs
 
+### `v5/`
+
+One new messy `api-design` story in three languages, three arms and three repeats, run on 2026-12-26. The arms are no skill, version `1.1.0` and version `1.2.0`. The models are the same as in `v3`. See [v5/README.md](v5/README.md).
+
+| Version `1.2.0` against no skill | Wins / losses / ties |
+|---|---|
+| Human, 6 pairs (decides) | 1 / 5 / 0 |
+| Judge, 9 pairs | 4 / 3 / 2: revise |
+
+Outcome: retire the skill, in a separate change. The human and the judge agreed on 3 of 6 pairs, so the human's answers decide. Neither side gives "keep". Version `1.2.0` beat version `1.1.0` in all 9 pairs, by the judge.
+
+Limits: one simulated story, one human with no Japanese pairs, and a writer and a judge from one model family.
+
 ### `v4/`
 
 6 messy `user-guide` cases (one old story and one new), two arms and three repeats, written on 2026-12-24 and judged on 2026-12-25 with version `1.1.0`. The models are the same as in `v3`. See [v4/README.md](v4/README.md).

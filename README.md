@@ -223,20 +223,22 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 - **Breaking changes:** `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `api-design`, `user-guide`, and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each skill, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md) and [`v4`](evidence/v4/README.md).
+- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md) and [`v5`](evidence/v5/README.md).
 
   | Skill | Version | Wins / losses / ties with the skill | Result |
   | --- | --- | --- | --- |
   | `essay` | `1.0.0` | 7 / 0 / 2 | keep |
   | `common` | `1.0.0` | 9 / 4 / 5 | keep; only reply rewrites have more wins than losses |
   | `api-design` | `1.0.0` | 0 / 9 / 0 | reconsider |
+  | `api-design` | `1.2.0` | 4 / 3 / 2 | retire: a human preferred no skill in 5 of 6 pairs |
   | `tech-blog` | `1.0.0` | 0 / 8 / 1 | reconsider |
   | `user-guide` | `1.1.0` | 0 / 6 / 12 | revise |
 
-  - "Reconsider" means that the skill lost more pairs than it won. We have not changed these skills yet.
+  - "Reconsider" means that the skill lost more pairs than it won. We have not changed `tech-blog` yet.
+  - "Retire" follows a stop rule set before run `v5`. The human check decides there, because the human and the judge agreed on only 3 of 6 pairs. The judge alone gives "revise". The skill still ships until a separate change removes it.
   - "Revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
   - The sample is small and simulated. The judge and the writer come from one model family. No human checked the judge in `v3`. In `v4`, one human agreed with it on only 6 of 10 pairs, below our 70% limit, and preferred the output without the skill in 8 of them.
-  - All 72 outputs with the skills in `v3` and `v4` pass the checker, so passing it does not show better writing.
+  - All 90 outputs with the skills in `v3`, `v4` and `v5` pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support

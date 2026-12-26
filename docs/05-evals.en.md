@@ -31,15 +31,15 @@ Triggering is a separate eval, because the quality eval names the skill.
 
 ## Cost
 
-**Every run calls a paid model.** Run `v3` has 18 cases, two arms and three repeats. Its recorded list price was $12.16, and 62 trigger calls reported no cost. Run `v4` has 6 cases and no trigger eval. It cost $3.71, plus $0.24 for the pilot. Add `--dry-run` to see the planned calls first. Try one case before a full run.
+**Every run calls a paid model.** Run `v3` has 18 cases, two arms and three repeats. Its recorded list price was $12.16, and 62 trigger calls reported no cost. Run `v4` has 6 cases and no trigger eval. It cost $3.71, plus $0.24 for the pilot. Run `v5` has 3 cases, three arms and three comparisons. It cost $6.05, plus $0.29 for the pilot. Add `--dry-run` to see the planned calls first. Try one case before a full run.
 
 The steps are in [evals/README.md](../evals/README.md).
 
 ## Honest limits
 
-- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there.
+- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, so the human's answers decide.
 - The sample is small, and the cases use simulated data.
-- `score.py` tells whether an output passes the mechanical rules. In runs `v3` and `v4`, outputs that passed often lost to outputs that did not.
-- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for all five skills at version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`.
+- `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4` and `v5`, outputs that passed often lost to outputs that did not.
+- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for all five skills at version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`, and [evidence/v5/](../evidence/v5/README.md) for `api-design` at version `1.2.0`.
 
 Next: [06-limitations](06-limitations.en.md).

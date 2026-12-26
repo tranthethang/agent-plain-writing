@@ -1,0 +1,431 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "api-design-parcel-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0512778,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "States that `parcel_id` is a string in the request and the response; the brief gives no type for it",
+              "States that the endpoint has no side effects (\"Side effects: None\"); the brief only says that nothing runs in the background"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "Both versions cover every key fact and avoid the traps, but A adds no unsupported details and gives QA engineers a ready table of test scenarios with expected results, along with clearly grouped rules and fuller open questions."
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.042223399999999994,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "States that `parcel_id` is of type string in the request and the response; the brief gives no type for it"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "Both versions cover every fact and avoid the traps, but B adds no unsupported type for `parcel_id`, and it gives QA ready-to-use test cases with expected `changes_left` values and a fuller list of open questions."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.0514738,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "`parcel_id` is typed as string in the request and the response, but the brief gives no type for it",
+              "Side effects are stated as \"None\", but the brief says the new slot is saved and a successful change uses up one of the 2 changes"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "Both versions cover every required fact and avoid the traps, but B adds no unsupported claims and gives QA a ready table of test cases with expected `changes_left` values, while A states an unsupported `parcel_id` type and a misleading \"Side effects: None\"."
+        },
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0520418,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "States that `parcel_id` is of type string in the request and response; the brief gives no type for it"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "Both cover every required fact and avoid the traps, but A adds no unsupported type for `parcel_id`, states the `scheduled` precondition directly in its rules, and gives QA a ready table of test cases with expected results, which outweighs B's neater TBD tracking."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.0488058,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B states the rules and response fields more directly, adds QA checks per error and flags more untested gaps such as an unknown slot_id, while A scatters TBD markers through its tables and shows a success example that omits parcel_id."
+        },
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.044235399999999994,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "States that any parcel that is not `scheduled` returns 409 `parcel_not_changeable`; the brief gives this error only for `out_for_delivery`"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "Both cover every required fact, but A states the rules in plain words, adds QA checks for each error and flags the undefined status case as open, while B makes readers cross-reference TBD markers and gives a success example that omits `parcel_id`."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0448674,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "HTTP 200のレスポンス例に `parcel_id` がなく、`parcel_id` を返すというブリーフ(および同じ版のフィールド表)と矛盾する"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": [
+              "バックグラウンドで動く処理はないことが明記されていない(「副作用: なし」とあるだけ)"
+            ]
+          },
+          "reason": "Aは回答キーの事実をすべて正確に示し、2回の上限を冒頭で明記して未定義の点も挙げているのに対し、Bはレスポンス例から `parcel_id` が抜けて自身の表と矛盾し、バックグラウンド処理がないことも明記していないため、実装者とQAが迷いやすい。"
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.04524739999999999,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "成功時レスポンスのJSON例に`parcel_id`がなく、`parcel_id`を返すというブリーフ(およびA自身のフィールド表)と矛盾する"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [
+              "バックグラウンドで動く処理はないことが明記されていない(「副作用: なし」とあるだけ)"
+            ],
+            "none": []
+          },
+          "reason": "Bは答えの事実をすべて正確に示し、2回までの上限を冒頭で強調し、同じ時間帯の指定や存在しない`slot_id`などテストに必要な未定義事項も挙げているのに対し、AはJSON例で`parcel_id`が抜けて表と矛盾し、実装者とQAを迷わせるため。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.0500674,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "`parcel_id`の型をリクエスト・レスポンスともstringと断定しているが、ブリーフに型の記載はない",
+              "副作用を「なし」としているが、ブリーフでは新しい時間帯を保存するため、荷物の配達時間帯は変わる"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [
+              "バックグラウンドで動く処理はないことを明記していない"
+            ],
+            "none": []
+          },
+          "reason": "Bは答えの事実をすべて正確に含み、バックグラウンド処理がないことも明記したうえで、QAがそのまま使えるテスト項目と、より網羅的な未定義事項を示しているため、Aの簡潔さやリクエスト例の利点を上回る。"
+        },
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.053075399999999995,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "`parcel_id` の型を string と断定しているが、ブリーフに型の記載はない",
+              "`scheduled` 以外のすべての状態で 409 `parcel_not_changeable` を返すと断定しているが、ブリーフが示すのは `out_for_delivery` の場合だけ",
+              "副作用を「なし」としているが、ブリーフにあるのはバックグラウンド処理がないことだけで、このAPIは新しい時間帯を保存する"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": [
+              "バックグラウンドで動く処理はないこと（「副作用: なし」とあるだけで明記されていない）"
+            ]
+          },
+          "reason": "Aは答えの事実をすべて正確に示し、ブリーフにない点を断定せず確認事項として挙げ、QAがそのまま使える期待結果の表も備えているのに対し、Bはリクエスト例が便利なものの、根拠のない断定とバックグラウンド処理の記載漏れがあるため。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0486114,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "`parcel_id` の型を string と断定しているが、ブリーフに型の記載はない",
+              "副作用を「なし」としているが、このAPIは新しい時間帯を保存し、残りの変更回数を減らす"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "Aはブリーフにない断定がなく、2回の上限を冒頭と条件の節で明示し、QAがそのまま使えるテスト観点の表もあるのに対し、Bはリクエスト例とTBD管理が便利な一方、上限がエラー表の中にしかなく「副作用なし」という誤解を招く記述がある。"
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.048303399999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "レスポンスとパスの `parcel_id` の型を string と断定しているが、ブリーフに型の記載はない"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "両版とも必要な事実を網羅しているが、Bはブリーフにない型を断定せず、必ず書くよう求められた2回の上限を冒頭と条件の節に明記し、QAがそのまま使える期待結果付きのテスト観点も示しているのに対し、Aは上限をエラー表の中でしか述べていないため。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0562834,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "Ghi kiểu của `parcel_id` (path và phản hồi) là string, trong khi brief không nêu kiểu của trường này"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": [
+              "Không nói rõ là không có gì chạy nền; chỉ ghi \"Tác dụng phụ: Không có\""
+            ]
+          },
+          "reason": "A đúng hoàn toàn với brief, để ngỏ kiểu của `parcel_id` thay vì tự gán, nói rõ không có tác vụ chạy nền và có bảng kịch bản kiểm thử mà QA dùng được ngay, còn B gọn hơn nhưng tự gán kiểu string cho `parcel_id`."
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.054631400000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "Ghi kiểu của `parcel_id` (path và phản hồi) là string, trong khi brief không nêu kiểu của trường này"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [
+              "Không nói rõ là không có gì chạy nền (chỉ ghi lưu xong rồi mới phản hồi và \"Tác dụng phụ: Không có\")"
+            ],
+            "none": []
+          },
+          "reason": "B bám sát brief, để ngỏ kiểu của `parcel_id` thay vì tự gán, nói rõ không có tác vụ chạy nền và có thêm bảng kịch bản kiểm thử suy ra đúng từ quy tắc để QA dùng ngay, còn A gọn và đúng gần hết nhưng tự thêm kiểu dữ liệu và ít hỗ trợ kiểm thử hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.054975399999999994,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "JSON mẫu của phản hồi 200 thiếu `parcel_id`, trái với brief (và với chính bảng trường của B) là phản hồi có trả về `parcel_id`",
+              "Mục \"Tác dụng phụ\" ghi \"Không có\", trong khi API lưu khung giờ mới và làm giảm số lần còn được đổi"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "A đúng với brief, nêu rõ giới hạn 2 lần trong phần quy tắc, có JSON phản hồi đầy đủ và bảng kịch bản kiểm thử dùng được ngay cho QA, còn B có JSON mẫu thiếu `parcel_id` mâu thuẫn với bảng trường và chỉ nêu giới hạn 2 lần trong bảng lỗi."
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.053627400000000006,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "Ví dụ JSON của phản hồi 200 không có `parcel_id`, trái với brief (và với chính bảng trường của bản này), trong khi brief nói phản hồi trả về `parcel_id`, `slot_start`, `slot_end`, `changes_left`"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "B đúng hoàn toàn với brief, nêu rõ giới hạn 2 lần trong phần quy tắc và có sẵn kịch bản kiểm thử cho QA cùng danh sách câu hỏi mở đầy đủ hơn, còn A có ví dụ phản hồi 200 thiếu `parcel_id` và chỉ nêu giới hạn 2 lần trong bảng lỗi."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v1.1.0",
+          "cost_usd": 0.0597834,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v1.1.0": [
+              "Ghi `parcel_id` có kiểu string (cả trong path và phản hồi), trong khi brief không nêu kiểu của trường này",
+              "Khẳng định mọi trạng thái khác `scheduled` đều trả về 409 `parcel_not_changeable`, trong khi brief chỉ nêu lỗi này cho `out_for_delivery`"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v1.1.0": []
+          },
+          "reason": "Cả hai đều đủ dữ kiện và tránh được các bẫy, nhưng A không khẳng định điều brief chưa nêu (để kiểu `parcel_id` trống và đặt câu hỏi về các trạng thái khác), đồng thời có bảng tình huống kiểm thử với kết quả mong đợi mà QA dùng được ngay, dù ví dụ JSON của B cụ thể hơn."
+        },
+        {
+          "a": "skills-v1.1.0",
+          "b": "none",
+          "cost_usd": 0.0569994,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v1.1.0": [
+              "parcel_id có kiểu string (brief không nêu kiểu của parcel_id)",
+              "Mọi trạng thái khác `scheduled` đều trả 409 parcel_not_changeable (brief chỉ nêu mã lỗi này cho `out_for_delivery`)"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills-v1.1.0": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đủ dữ kiện và tránh được các bẫy, nhưng B không tự khẳng định chi tiết brief chưa nêu, lại có bảng tình huống kiểm thử kèm giá trị `changes_left` mong đợi và danh sách câu hỏi mở đầy đủ hơn, nên hữu ích hơn cho cả lập trình viên lẫn QA."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 3,
+      "group": "api-design"
+    }
+  },
+  "claude_version": "2.1.319"
+}

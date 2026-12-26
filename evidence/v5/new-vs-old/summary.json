@@ -1,0 +1,36 @@
+{
+  "baseline": "skills-v1.1.0",
+  "candidate": "skills",
+  "groups": {
+    "api-design": {
+      "pairs": 9,
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "skills-v1.1.0": 11.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "skills-v1.1.0": 3.0,
+        "skills": 0.0
+      }
+    }
+  },
+  "skills": {
+    "api-design": {
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "errors": 0,
+      "claim_errors": {
+        "skills-v1.1.0": 11.0,
+        "skills": 0.0
+      },
+      "result": "keep"
+    }
+  },
+  "excluded_pairs": []
+}

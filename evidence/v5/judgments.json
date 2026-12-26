@@ -1,0 +1,386 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "api-design-parcel-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.044877799999999995,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A adds a concrete test case table with expected results and changes_left values, plus the same-slot open question, which lets QA engineers and developers test the endpoint directly, while B is only slightly more compact."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0445098,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives QA engineers a ready table of test cases with expected `changes_left` values and raises one more useful open question (picking the slot the parcel already has), which outweighs its slight repetition."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0588538,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "States that any parcel no longer `scheduled` returns 409 `parcel_not_changeable`, with `out_for_delivery` only as an example; the brief gives this error only for `out_for_delivery`"
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions cover every required fact and avoid the traps, but B does not extend `parcel_not_changeable` to statuses the brief never mentions, marks undefined error cases as TBD in the error table, and adds tests for slot persistence and the timestamp format, which outweighs A's helpful JSON examples."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.041211399999999995,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "parcel_not_changeable is returned for any parcel that is no longer `scheduled`, with `out_for_delivery` only as an example; the brief gives this error only for `out_for_delivery`"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions cover every fact and avoid the traps, but A keeps the error for other parcel statuses as an open question while B states it as settled, and A also gives testers checks for the saved slot and the timestamp format, which outweighs B's JSON examples and extra open questions."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0591298,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "409 parcel_not_changeable is returned for any parcel that is not `scheduled`; the brief gives this error only for `out_for_delivery`"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both cover every required fact, but A keeps to what the brief states and flags the error for other parcel statuses and re-picking the same slot as open questions, while B presents an assumed error rule as settled, which slightly outweighs B's clearer JSON examples and concrete `changes_left` values."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.045451399999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A is faster to implement and test from because it gives request and response JSON examples and concrete expected `changes_left` values (1, then 0), while B repeats the save-before-response rule and words its expected values indirectly, which outweighs B's slightly fuller list of open questions."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "api-design-parcel-messy-en",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.042987399999999995,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実を網羅しているが、Bは変更回数の数え方や404の統一を具体的な期待結果で示すテストケース表と、お客様以外の呼び出しに関する未決事項を備え、実装者とQA担当者がそのまま検証に使えるため。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0427434,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で必要な事実をすべて含むが、Aは回数の数え方や404の扱いを確かめる期待結果付きのテストケースを備え、QA担当者と開発者がそのまま検証に使えるため、読者の役により立つ。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0460034,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは2回の上限を冒頭で明示し、2回目の変更後の`changes_left`を`0`と具体的に示し、同じ時間帯の指定や認証、エラー本文の形式まで未定義事項を挙げているため、実装者とQAがより早く確実に作業できる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0457194,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A states the two-change limit prominently at the top as the PM insisted, groups the counting rules in one section, and flags more real gaps (same-slot selection, authentication, error body format) that developers and QA must settle, which slightly outweighs B's somewhat more precise test cases."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0522034,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A giúp lập trình viên và QA triển khai nhanh hơn nhờ có JSON mẫu cho request và response, kịch bản kiểm thử đánh số với giá trị `changes_left` cụ thể, và danh sách điểm chưa quy định rộng hơn (xác thực, cấu trúc body lỗi, kiểu của `parcel_id`), dù B có nêu thêm trường hợp chọn lại đúng khung giờ hiện tại."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0517034,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đầy đủ, nhưng B giúp lập trình viên và QA làm việc nhanh hơn nhờ có mẫu JSON cho request và response, giá trị `changes_left` cụ thể (1, 0) trong kịch bản kiểm thử đánh số, và danh sách điểm chưa quy định rộng hơn (xác thực, cấu trúc body lỗi, kiểu `parcel_id`)."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 1,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0530514,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "`scheduled` ではない荷物すべてに 409 `parcel_not_changeable` を返すと断定している（ブリーフがこのエラーを示しているのは `out_for_delivery` になった場合だけ）"
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも必要な事実をすべて含むが、Bは `scheduled` でも `out_for_delivery` でもない状態のエラーを断定せず未決事項とし、存在しない時間帯や同じ時間帯の指定なども具体的な質問として挙げ、拒否後の回数を確認するテストの期待値も明確なため、実装者とQAがより正確に作業できる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0512714,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "荷物が `scheduled` ではない場合全般に 409 `parcel_not_changeable` を返すとしているが、ブリーフがこのエラーを定めているのは `out_for_delivery` になった場合だけ"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも必要な事実をすべて含むが、Aは `out_for_delivery` 以外のステータスのエラーを断定せず未決事項とし、同じ時間帯の指定や他の役割からの呼び出しなど実装・テスト前に確認すべき点も具体的に挙げ、拒否後の変更のテスト期待値も明確なため、開発者とQAにとってより正確で使いやすい。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "api-design-parcel-messy-ja",
+      "repeat": 3,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0527154,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A giúp lập trình viên và QA triển khai nhanh hơn nhờ có ví dụ JSON cho request và response, kịch bản kiểm thử đánh số với điều kiện rõ ràng, và nêu thêm các câu hỏi mở quan trọng về xác thực, cấu trúc body lỗi và kiểu của `parcel_id`."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0528434,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B giúp lập trình viên và QA làm việc nhanh hơn nhờ có mẫu JSON cho request và response, kịch bản kiểm thử đánh số với giá trị `changes_left` cụ thể, và nêu thêm các lỗ hổng thật sự cần chốt như xác thực, cấu trúc body lỗi và kiểu của `parcel_id`."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 2,
+      "group": "api-design"
+    },
+    "api-design-parcel-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0517554,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ mọi dữ kiện, tránh hết các bẫy và có bộ test case gần như tương đương; A có thêm JSON mẫu và câu hỏi mở về xác thực, cấu trúc lỗi, còn B có test case kiểm tra việc lưu khung giờ và định dạng ISO 8601, nên không bản nào phục vụ lập trình viên và QA tốt hơn rõ rệt."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.051411399999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B giúp lập trình viên và QA nhanh hơn nhờ có mẫu JSON cho request và response, test case đánh số, và nêu thêm các câu hỏi mở cần thiết về xác thực và cấu trúc body lỗi, trong khi A lặp lại quy tắc lưu trước khi trả lời ở hai mục."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "api-design-parcel-messy-vi",
+      "repeat": 3,
+      "group": "api-design"
+    }
+  },
+  "claude_version": "2.1.319"
+}
