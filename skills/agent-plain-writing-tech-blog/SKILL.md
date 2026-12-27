@@ -152,30 +152,37 @@ Use for sharing posts, field notes and technical write-ups for peers.
 
 - First person. Speak to the reader directly ("you").
 - Talk as if telling a colleague at the next desk. Direct, opinionated, no preaching.
-- Vary sentence length and keep natural narrative flow (context, mistake, tension, fix, lesson). Do not restate the brief as a flat, bullet-like report, and do not chop sentences into uniform lengths.
+- Vary sentence length and keep natural narrative flow (context, mistake, fix, what is left). Do not restate the brief as a flat, bullet-like report, and do not chop sentences into uniform lengths.
 - Write flowing paragraphs around the `paragraph` soft target in `profile.json`.
 - Admit mistakes. A story about your own error is more convincing than a success story.
 - Stay in the person the brief asks for, from the first line to the last. Do not move from first person to third person, or the reverse, partway through.
 - When you cut a sentence, keep the one that explains why the change worked: the cause, the change and the result. Cut a sentence that only repeats the conclusion after the link is clear.
 - No emoji. No greeting to the audience.
-- No meta-report openings (a sentence about why you write the post) and no label closings (a closing line that starts with a label such as a lesson or a note). Start directly in the event or conclusion. The phrases for each language are in `banned-guide.md`, section "Phrases of tech-blog and essay" (shared with `essay`).
+- No meta-report openings (a sentence about why you write the post) and no label closings (a closing line that starts with a label such as a lesson or a note). The phrases for each language are in `banned-guide.md`, section "Phrases of tech-blog and essay" (shared with `essay`).
 - No throat-clearing lead-ins ("This is an important difference from the old approach:") and no references to the prompt ("The brief does not say..."). State what the system does in one concrete sentence instead of naming a pattern in one sentence and re-explaining it in the next. Keep one plain, consistent term for a mechanism.
 
 ## Structure
 
 1. **Title**: states the takeaway or what you did. Not "Everything about X". Keep both the action and the cause accurate to the facts, and do not claim you removed something you only changed or shortened.
-2. **Opening**: start directly in one concrete event or conclusion.
-3. **Body**: 3 to 5 sections, each with a short heading. Use *claim → example or story → lesson* when a section has its own example, not as a template that forces repeating the opening's incident or numbers. Move forward from the opening: state each fact or number once, explain each mechanism once, and keep a section to one short paragraph if it only has one point.
-4. **Closing**: end on one concrete result, takeaway, or practical observation from the brief. Add an imperative reader CTA only when the brief asks for one. Never recap earlier sections, summarize the incident, or restate the steps you just explained.
+2. **Opening**: open with what happened, the effect and the cause. Hold the cause back only when the post is about how you found it.
+3. **Body**: use as many sections as the content needs, each with a short heading. Move forward from the opening: the body adds what the opening left out and does not retell it. Explain each mechanism once.
+   - **Attempts**: for each thing you tried, say why it seemed right, what you checked and what came out. Use only what the brief gives. If the brief lacks one of these, leave it out.
+   - **Evidence**: show at least one piece of evidence from the brief: code, a log line or a measurement. You may add a short code sketch of a fix that the brief describes. Label it as a sketch. Never make up a log or a measurement.
+   - **Mechanism**: explain a mechanism right before the point that needs it.
+4. **Closing**: end with what changed, what it cost and what is still open, as far as the brief says. If the body already covered one of these, do not repeat it. Add a short checklist only when the post draws two or more lessons. Outside that checklist, tell the reader to do something only when the brief asks for it.
 
 ## Review lens
 
 When reviewing a `tech-blog` draft before you finish, check:
-- **No meta-report opening:** Start directly in one concrete event or conclusion, with no greeting or throat-clearing.
+- **No meta-report opening:** No greeting, no throat-clearing and no sentence about why you write the post.
+- **Opening content:** It gives what happened, the effect and the cause. The cause waits only when the post is about how you found it.
 - **Consistent person:** Stay in the same person from the first line to the last.
 - **Clear cause-change-result links:** Keep the link between cause, change, and result after every cut, and admit a limit or mistake if the brief has one.
-- **Natural rhythm and section focus:** Vary sentence length, keep one main point and at most one example per section, and never repeat opening numbers or facts.
-- **Concrete closing:** End on one concrete result, takeaway, or practical observation from the brief (add an imperative reader CTA only when the brief asks for one), not a summary or recap.
+- **Attempts:** Each one has its reason, its check and its result, as far as the brief gives them.
+- **Evidence:** At least one piece comes from the brief. Every code sketch has a label, and no log or measurement is made up.
+- **Mechanism:** Each explanation comes right before the point that needs it.
+- **Natural rhythm:** Vary sentence length, and do not retell the opening in the body.
+- **Closing:** It gives what changed, what it cost and what is still open, as far as the brief says. It is not a recap. A checklist appears only when the post draws two or more lessons.
 - **Checker clean:** `python3 <skill-dir>/scripts/check_style.py post.md --lang <lang> --type tech-blog` exits `0`.
 
 ## Brief the AI needs

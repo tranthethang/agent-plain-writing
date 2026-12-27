@@ -48,53 +48,70 @@ Details in the stories are made up to serve as models. In real work, use the aut
 **Bad:** `## The hidden cost of convenience`
 **Good:** `## Why shared state slowed the form`
 
-## Complete sample post (about 620 words)
+## Complete sample post
 
-```markdown
-# I dropped global state after one lost afternoon
+````markdown
+# One shared React context made our settings form lag by 1,800 ms
 
-My "Save" button reacted two seconds late every time a user typed into the settings form. I spent half an afternoon blaming our backend server before realizing the bug lived in my own global store.
+Typing one letter into our settings form took 1,800 ms to show up. All 40 inputs read from one shared React context, so each keystroke re-rendered every one of them, plus a live preview. I moved the state into each form, and the same keystroke now takes 12 ms.
 
-## Everything felt clean at first
+## How the page got there
 
-Three months ago, the settings page held four fields: name, email, timezone, and language. I put all four into one global state to avoid passing props down three nested levels.
+The page started with 4 fields. I put them in one context because I didn't want to pass props through three levels of components. It was convenient, so every new setting went to the same place. Two months later the page had 40 inputs, three date pickers and the preview.
 
-That shortcut worked well enough that I felt clever for choosing it. Each time product asked for a new option, I tossed another field into the same bucket. After all, the data belonged to the settings screen.
+None of us felt the lag, because our test accounts had almost nothing to preview. A QA colleague opened a copy of a real account, typed a name and sent us the screen recording.
 
-Nobody pushed back during code review because the page still felt fast on small test accounts. Local machines handled four fields in less than a millisecond. That early smoothness hid the cost for two full months.
+## The name check was fast
 
-By week eight, the page had grown to 40 fields, three date pickers, and a live preview panel. Still, nobody noticed until QA sent a screen recording where the text cursor froze on every keystroke. You typed a single letter and waited two seconds for it to appear.
+I suspected the server first. The week before, we had added a check that sends a request each time the name changes, so a slow request seemed like the obvious answer. But in the Network tab, every request came back in under 80 ms, and with the check turned off the letter took just as long. I had spent two hours on it.
 
-## Two hours looking in the wrong place
+## Why `React.memo` didn't help
 
-My first instinct was to open the Network tab and hunt for a slow API call. Every request returned in under 80 ms, and not a single 500 error showed up. I even pinged our backend engineer to ask if the database had a new lock.
+Then I recorded one keystroke in the React DevTools Profiler. Shortened, it looked like this:
 
-She checked the server logs and sent back a clean screenshot with zero slow queries. Even our heaviest lookup finished in 15 ms.
-
-Next, I blamed browser memory and disabled every extension I had installed. The "Save" button stayed just as sluggish as before.
-
-Around four o'clock, I finally opened React DevTools Profiler and recorded a single keystroke in the name box. The flame graph lit up bright red across all 40 inputs at once. Changing one letter in the name box forced the live preview and all three date pickers to recalculate from scratch.
-
-## How I split the state back up
-
-I closed my editor and sketched on paper which fields actually needed to talk to each other. Most groups on the page were completely independent. Only two permission toggles needed to read anything from the main account object.
-
-Instead of one giant store, I moved each form's state down into its own component. Shared values, the signed-in user and the active language, stayed in the global store. The live preview subscribed only to the form currently open on screen.
-
-The refactor took one morning, mostly deleting wiring hooks I should never have added. I kept every field name identical so unsaved drafts in browser storage still loaded cleanly after deploy. When I recorded the same keystroke in the Profiler afterward, render time dropped from 1,800 ms to 12 ms.
-
-## What still feels clumsy
-
-Splitting state fixed the lag, yet it is no silver bullet for every screen. When two tabs must cross-check each other before submit, I still write a small bridge in the parent.
-
-That bridge feels manual, and I have not found a cleaner pattern that avoids dragging everything back upstairs. If you have 20 independent forms on one screen, local state is the straightest line. If your whole page works like one connected spreadsheet, global state still earns its keep.
-
-## Ask who needs the data
-
-My mistake had nothing to do with the state library we picked. I had asked "where is it convenient to dump this data" instead of asking "who actually needs to read it."
-
-Try one thing today: open your current project and count the fields sitting in global state. If more than five belong to a single screen, start moving them down before your "Save" button pays the price.
+```text
+Keystroke in "name": 1,800 ms
+  SettingsPreview   1,310 ms
+  DatePicker x3       380 ms
+  40 inputs           110 ms
 ```
+
+Only the name had changed, so I wrapped the other components in `React.memo`. It skips a component when its props stay the same, which was the case here. The next recording showed 1,790 ms.
+
+What I had missed is that `React.memo` only compares props. A component that calls `useContext` renders again whenever the context value changes, and ours was a new object on every keystroke:
+
+```jsx
+setSettings({ ...settings, name: e.target.value });
+```
+
+All 44 components read that object, so all 44 rendered.
+
+## What we changed
+
+Each form now keeps its own draft and writes to the shared context only on save:
+
+```jsx
+function ProfileForm({ saved, onSave }) {
+  const [draft, setDraft] = useState(saved);
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onSave(draft); }}>
+      <input
+        value={draft.name}
+        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+      />
+    </form>
+  );
+}
+```
+
+The preview reads the draft of the open form, 300 ms after the user stops typing. On the same copied account, a keystroke went from 1,800 ms to 12 ms.
+
+## What it cost, and what is still open
+
+The change took a day. The preview now lags behind the text by those 300 ms, and two people have asked me if it was broken. The email and notification forms also have to agree before a save, so their parent component compares the two drafts. That is about 60 lines I would rather not have.
+
+I haven't tested the page on a slow phone yet. The date pickers are still the slowest part when their own form renders, and I don't know why.
+````
 
 ## Your own samples
 
