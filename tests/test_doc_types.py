@@ -16,7 +16,7 @@ _spec = importlib.util.spec_from_file_location("check_style", CHECKER)
 checker = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(checker)
 LANGS = ["vi", "en", "ja"]
-TYPES = {"tech-blog", "essay", "api-design", "user-guide", "common"}
+TYPES = {"tech-blog", "essay", "user-guide", "common"}
 UNITS_ROW = {"vi": "vi", "en": "en", "ja": "ja"}
 
 
@@ -66,9 +66,9 @@ class TypeSetTests(unittest.TestCase):
 
     def test_shared_header_applies_to_both_types(self):
         for lang in LANGS:
-            tech, essay, api = (set(checker.load_banned(lang, t)[0]) for t in ("tech-blog", "essay", "api-design"))
+            tech, essay, guide = (set(checker.load_banned(lang, t)[0]) for t in ("tech-blog", "essay", "user-guide"))
             self.assertEqual(tech, essay, lang)
-            self.assertTrue(tech - api, lang)
+            self.assertTrue(tech - guide, lang)
 
     def test_language_folders_match(self):
         sets = [
@@ -78,7 +78,7 @@ class TypeSetTests(unittest.TestCase):
         self.assertEqual(sets[0], sets[1])
         self.assertEqual(sets[0], sets[2])
         ex = [sorted(p.name for p in (SKILL / "languages" / l / "examples").iterdir()) for l in LANGS]
-        self.assertEqual(ex[0], ["api-design.md", "common.md", "essay.md", "tech-blog.md", "user-guide.md"])
+        self.assertEqual(ex[0], ["common.md", "essay.md", "tech-blog.md", "user-guide.md"])
         self.assertEqual(ex[0], ex[1])
         self.assertEqual(ex[0], ex[2])
 
@@ -111,18 +111,9 @@ TABLE = f"| Field | Notes |\n|---|---|\n| id | {LONG_CELL} |\n"
 
 
 class CheckerFeatureTests(unittest.TestCase):
-    def test_api_design_checks_table_cells(self):
-        r = run_checker(TABLE, "--lang", "en", "--type", "api-design")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("Sentence has", r.stdout)
-
-    def test_other_types_skip_tables(self):
+    def test_tables_are_skipped(self):
         r = run_checker(TABLE, "--lang", "en", "--type", "tech-blog")
         self.assertEqual(r.returncode, 0)
-
-    def test_separator_row_gives_no_cells(self):
-        self.assertEqual(checker.table_cells("|:---|---:|"), [])
-        self.assertEqual(checker.table_cells("| a | b |"), ["a", "b"])
 
     def test_report_label_in_middle_is_flagged(self):
         text = "One.\n\nTwo.\n\nThree.\n\nResult: done.\n\nFour.\n\nFive.\n\nSix.\n\nSeven.\n"
@@ -156,7 +147,7 @@ class ParityTests(unittest.TestCase):
         self.check_units(path.read_text(encoding="utf-8"), path.name)
 
     def check_units(self, readme, name):
-        order = ["tech-blog", "essay", "api-design", "user-guide", "common"]
+        order = ["tech-blog", "essay", "user-guide", "common"]
         for lang in LANGS:
             row = next(
                 l for l in readme.splitlines()

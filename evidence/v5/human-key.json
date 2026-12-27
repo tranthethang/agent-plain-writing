@@ -1,0 +1,32 @@
+{
+  "1": {
+    "pair": "api-design-parcel-messy-vi.1",
+    "A": "skills",
+    "B": "none"
+  },
+  "2": {
+    "pair": "api-design-parcel-messy-vi.3",
+    "A": "none",
+    "B": "skills"
+  },
+  "3": {
+    "pair": "api-design-parcel-messy-en.1",
+    "A": "skills",
+    "B": "none"
+  },
+  "4": {
+    "pair": "api-design-parcel-messy-en.3",
+    "A": "skills",
+    "B": "none"
+  },
+  "5": {
+    "pair": "api-design-parcel-messy-en.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "6": {
+    "pair": "api-design-parcel-messy-vi.2",
+    "A": "none",
+    "B": "skills"
+  }
+}

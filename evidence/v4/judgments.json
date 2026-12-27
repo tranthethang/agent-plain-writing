@@ -1,0 +1,745 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "user-guide-feeder-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0324698,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions give every step in the right order, put Set clock before Schedule with the consequence stated, cover the scoop limit, Next meals and the Lid open fix, and avoid all traps, so A's tighter continuous steps and B's slightly fuller explanation of the likely cause serve the reader equally well."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0318178,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, put Set clock before Schedule with a clear warning, and give the same easy steps and fixes, so A's slightly fuller explanation and B's continuous numbering and compact table balance out for a non-technical pet owner."
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-en",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0318778,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions give every needed step and fact accurately, with Set clock placed first and the same fixes for wrong times and Lid open, so A's slightly fuller wording and B's more compact numbering and table serve the reader equally well."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0316378,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions give every step in the right order with the Set clock warning up front, the scoop limit, the Next meals confirmation and the Lid open fix, so A's tighter layout and B's slightly fuller explanations serve the reader equally well."
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-en",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0323578,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A serves a non-technical reader slightly better by explaining the clock step up front with a concrete consequence, stating the 8-scoop limit as per meal, and naming the clock as the likely cause of wrong-time feeding, while B interrupts its numbered steps with a warning."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.031709799999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B explains the clock problem more clearly by putting the warning before the steps, giving the middle-of-the-night example and naming the clock as the likely cause of wrong meal times, while A interrupts its numbered steps with the warning."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-en",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0359618,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両方とも答えの要点をすべて正しく含み、時計合わせをスケジュールの前に置いて罠も避けており、Bの通し番号と簡潔さはAの原因説明と明確な見出しで相殺されるため、読者にとっての差はほとんどない。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0362058,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも正しい手順、時計を合わせる警告、1回1〜8杯の上限、ふたの対処、「次の食事」の確認を漏れなく正確に伝えており、Aの通し番号と簡潔さ、Bの対処手順の見やすさと原因の説明が互いに釣り合っているため、読者にとっての差はほとんどない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-ja",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0263312,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "どちらも手順、時計を合わせる警告、量の上限、ふたのエラー対処を正確に網羅して罠も避けており、Aの順序と理由の明示とBの通し番号と簡潔な表の利点が釣り合うため、読者にとっての差はほとんどない。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0266072,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも正しい順序で全手順、時計の注意、上限、ふたの対処、「次の食事」の確認を漏れなく伝えており、Aの簡潔な通し番号と表、Bの時計を先に合わせる強い念押しと原因の説明は、読者にとっての利点としてほぼ釣り合うため。"
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-ja",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0260312,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも手順、時計合わせの警告、量の上限、ふたのエラー対処を正確に網羅して罠を避けており、Aの通し番号と簡潔さはBの明確な前置きと番号付きの対処手順とほぼ釣り合うため、読者にとっての差はほとんどない。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0257952,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは時計合わせから保存までを1〜10の通し番号の一続きの手順にまとめ、同じ注意の繰り返しも少ないため、ITに詳しくない飼い主が迷わず速く設定を終えられる。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-feeder-messy-ja",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0310072,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B giúp người đọc không rành kỹ thuật nhỉnh hơn vì giải thích nguyên nhân máy nhả sai giờ là do đồng hồ chưa chỉnh và chỉ rõ từng bước khắc phục từ lúc mở ứng dụng, trong khi A chỉ nêu ngắn gọn trong bảng."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.030955200000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A nêu rõ nguyên nhân máy nhả thức ăn sai giờ gần như luôn do đồng hồ chưa chỉnh và ghi lại đủ từng bước để sửa, nên người không rành kỹ thuật dễ tự xử lý lỗi hay gặp nhất hơn so với bảng ngắn gọn của B."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-vi",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0311992,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều đúng và đủ ý, nhưng B đưa người đọc qua một chuỗi 10 bước liền mạch, ngắn gọn, đặt Chỉnh giờ máy đúng chỗ và có bảng xử lý lỗi dễ tra, còn A lặp lại lời nhắc chỉnh giờ nhiều lần và đánh số lại ở từng phần nên đọc chậm hơn."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.030791199999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B làm nổi bật việc Chỉnh giờ máy hơn bằng một bước riêng, nêu rõ hậu quả và giải thích nguyên nhân máy nhả thức ăn sai giờ, đúng vấn đề người đọc hay gặp nhất, dù A gọn hơn một chút."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-feeder-messy-vi",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.022383200000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B's symptom-and-fix table lets a non-technical homeowner find the right fix faster and also covers the code limit and shared-access cases, with the Sync warning placed before the step it applies to."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0223232,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions give every key fact accurately and avoid all the traps, and A's quick-scan troubleshooting table with extra cases is balanced by B's single unbroken step list and its early notice that the owner must sync near the door."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-messy-en",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0222632,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A gives one unbroken list of ten steps with the Sync warning right after the Sync step and clear fixes for the most common problem, while B splits the steps across two headings and interrupts them with a warning before Save."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0222272,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B keeps all ten steps in one unbroken list and explains the code-not-working fix more fully, including going to the door to sync, while A splits the steps across two sections and interrupts them with a warning before Save."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-en",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0228592,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B tells the owner up front to be near the door, keeps the ten steps in one unbroken list with the Sync warning right after it, and gives clearer troubleshooting, while A interrupts its steps with a warning and tells a reader who must already be the owner to ask the owner to delete a code."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0225712,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but A keeps all ten steps in one unbroken list, warns up front to be near the door, and explains right after the steps why Sync matters, while B splits the steps with a warning and adds redundant table rows, including one telling the owner to ask the owner."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-en",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-feeder-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0305552,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ mọi ý trong đáp án, đặt Chỉnh giờ máy trước Lịch ăn kèm cảnh báo rõ; bản A giải thích thêm nguyên nhân sai giờ còn bản B đánh số liền mạch và gọn hơn, nên không bản nào phục vụ người đọc tốt hơn hẳn."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.030587200000000002,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ mọi ý trong đáp án, đặt Chỉnh giờ máy trước Lịch ăn và không mắc bẫy nào; bản A gọn hơn với một dãy bước liền mạch, còn bản B giải thích rõ hơn nguyên nhân máy nhả sai giờ, nên người đọc được phục vụ ngang nhau."
+        }
+      ],
+      "result": "tie",
+      "disagree": false,
+      "case": "user-guide-feeder-messy-vi",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.024707200000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは手順が一続きで同期が必須だと手順の直後に明示し、番号が使えないときに開始日時の次に同期も確認するよう案内しているため、ITに詳しくない読者が自力で解決しやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0248592,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実を満たしているが、Aは手順を一続きで示して同期が必須であることを手順の直後に強調し、番号が使えないときに開始日時の次に同期も確認するよう案内しているため、ITに詳しくない読者が自力で解決しやすい。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-ja",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0252672,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは「保存」だけでは完了しないことと開始時刻の確認を太字で目立たせ、問題ごとの見出しで対処を探せるため、ITに詳しくない読者が最も多いつまずきを避けやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0254272,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れも罠への抵触もなく、Aは同期の必須性を手順直後に強調し症状別の見出しで探しやすく、Bは同期の注意を手順内に置き対処を表で一覧できるため、読者への役立ち度に実質的な差がない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-messy-ja",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.030191199999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B gom toàn bộ thao tác vào một danh sách 9 bước liền mạch và tách từng sự cố thành mục riêng dễ tìm, còn A chia các bước thành hai phần, chen chú ý vào giữa bước 9 và 10 và dồn cách xử lý vào bảng khó đọc hơn trên điện thoại."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0298072,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều chính xác, đủ mọi ý trong đáp án và tránh hết các bẫy; A có một danh sách bước liền mạch còn B đặt cảnh báo Đồng bộ ngay trước bước cần làm và có bảng lỗi dễ tra, nên lợi thế của hai bản bù trừ nhau."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-messy-vi",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.025491200000000002,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも正確で必要な事実をすべて含むが、Bは手順が1〜9の一続きで、同期の注意が保存と同期の手順の直後にあり、困ったときの説明も症状別の見出しで探しやすいため、ITに詳しくない読者が迷わず進められる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.025151200000000002,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れがなく、Aは一続きの手順と同期の注意、Bは簡潔さと状況別の対処表がそれぞれ役立ち、読者が得られる内容と速さに実質的な差がない。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-messy-ja",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0297952,
+          "status": "ok",
+          "winner": "tie",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều chính xác, đủ mọi ý trong đáp án và tránh hết các bẫy; A báo trước việc phải đứng gần cửa và giải thích rõ lỗi quên Đồng bộ, còn B đặt cảnh báo trước các bước và có bảng xử lý lỗi dễ tra, nên chủ nhà được phục vụ tốt ngang nhau."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0297152,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B dễ theo hơn một chút cho chủ nhà không rành kỹ thuật vì giữ các bước trong một danh sách liền mạch, báo trước cần đứng gần cửa và chỉ rõ cần kiểm tra đã chạm Đồng bộ sau khi Lưu chưa khi mã không chạy."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "user-guide-messy-vi",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0304952,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B giữ các bước trong một danh sách liền mạch với cảnh báo Đồng bộ đặt ngay sau bước 9, còn A tách bước gõ mã 6 số sang phần \"Lưu và gửi mã\" và chèn cảnh báo giữa chừng nên chủ nhà không rành kỹ thuật khó theo dõi hơn."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0305712,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều đúng và đủ ý, nhưng A giữ chín bước trong một danh sách liền mạch với cảnh báo Đồng bộ đặt ngay sau bước cuối, còn B ngắt danh sách giữa chừng và xếp bước gõ mã 6 số dưới mục \"Lưu và gửi mã vào khóa\", khiến người không rành kỹ thuật khó theo dõi hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-messy-vi",
+      "repeat": 2,
+      "group": "user-guide"
+    }
+  },
+  "claude_version": "2.1.352"
+}

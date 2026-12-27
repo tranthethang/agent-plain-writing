@@ -1,0 +1,1617 @@
+{
+  "model": "claude-sonnet-5-6",
+  "results": [
+    {
+      "id": "R01",
+      "expect": "none",
+      "cost_usd": 0.1090421,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.7,
+      "repeat": 1
+    },
+    {
+      "id": "R01",
+      "expect": "none",
+      "cost_usd": 0.11082519999999998,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.9,
+      "repeat": 2
+    },
+    {
+      "id": "R01",
+      "expect": "none",
+      "cost_usd": 0.0721764,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 15.3,
+      "repeat": 3
+    },
+    {
+      "id": "R02",
+      "expect": "none",
+      "cost_usd": 0.0635945,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 17.1,
+      "repeat": 1
+    },
+    {
+      "id": "R02",
+      "expect": "none",
+      "cost_usd": 0.0558938,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 16.3,
+      "repeat": 2
+    },
+    {
+      "id": "R02",
+      "expect": "none",
+      "cost_usd": 0.0534178,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 15.5,
+      "repeat": 3
+    },
+    {
+      "id": "R03",
+      "expect": "none",
+      "cost_usd": 0.05324039999999999,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 14.3,
+      "repeat": 1
+    },
+    {
+      "id": "R03",
+      "expect": "none",
+      "cost_usd": 0.053950399999999996,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 17.0,
+      "repeat": 2
+    },
+    {
+      "id": "R03",
+      "expect": "none",
+      "cost_usd": 0.0508842,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 14.8,
+      "repeat": 3
+    },
+    {
+      "id": "R04",
+      "expect": "none",
+      "cost_usd": 0.039715600000000004,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 7.1,
+      "repeat": 1
+    },
+    {
+      "id": "R04",
+      "expect": "none",
+      "cost_usd": 0.0529201,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 10.8,
+      "repeat": 2
+    },
+    {
+      "id": "R04",
+      "expect": "none",
+      "cost_usd": 0.0381628,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 7.9,
+      "repeat": 3
+    },
+    {
+      "id": "R05",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7447,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7447
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 1
+    },
+    {
+      "id": "R05",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6894,
+        "cache_read_input_tokens": 13108,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6894
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R05",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6926,
+        "cache_read_input_tokens": 13108,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6926
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.2,
+      "repeat": 3
+    },
+    {
+      "id": "R06",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7492,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7492
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.5,
+      "repeat": 1
+    },
+    {
+      "id": "R06",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6883,
+        "cache_read_input_tokens": 13140,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6883
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R06",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6933,
+        "cache_read_input_tokens": 13140,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6933
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 3
+    },
+    {
+      "id": "R07",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7459,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7459
+        },
+        "output_tokens": 17,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.5,
+      "repeat": 1
+    },
+    {
+      "id": "R07",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6899,
+        "cache_read_input_tokens": 13121,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6899
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R07",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6927,
+        "cache_read_input_tokens": 13121,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6927
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.5,
+      "repeat": 3
+    },
+    {
+      "id": "R08",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7469,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7469
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 1
+    },
+    {
+      "id": "R08",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6929,
+        "cache_read_input_tokens": 13114,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6929
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-user-guide",
+      "hit": true,
+      "seconds": 2.5,
+      "repeat": 2
+    },
+    {
+      "id": "R08",
+      "expect": "agent-plain-writing-user-guide",
+      "cost_usd": 0.029585399999999998,
+      "status": "ok",
+      "chosen": "none",
+      "hit": false,
+      "seconds": 2.9,
+      "repeat": 3
+    },
+    {
+      "id": "R09",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7468,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7468
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.8,
+      "repeat": 1
+    },
+    {
+      "id": "R09",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6914,
+        "cache_read_input_tokens": 13112,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6914
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 2
+    },
+    {
+      "id": "R09",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6899,
+        "cache_read_input_tokens": 13112,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6899
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 3
+    },
+    {
+      "id": "R10",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7495,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7495
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 1
+    },
+    {
+      "id": "R10",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6926,
+        "cache_read_input_tokens": 13138,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6926
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.7,
+      "repeat": 2
+    },
+    {
+      "id": "R10",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6927,
+        "cache_read_input_tokens": 13138,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6927
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 3
+    },
+    {
+      "id": "R11",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7465,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7465
+        },
+        "output_tokens": 17,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.6,
+      "repeat": 1
+    },
+    {
+      "id": "R11",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7453,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7453
+        },
+        "output_tokens": 17,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R11",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6915,
+        "cache_read_input_tokens": 13124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6915
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 3
+    },
+    {
+      "id": "R12",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7481,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7481
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 1
+    },
+    {
+      "id": "R12",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6915,
+        "cache_read_input_tokens": 13126,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6915
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R12",
+      "expect": "agent-plain-writing-essay",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6912,
+        "cache_read_input_tokens": 13126,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6912
+        },
+        "output_tokens": 2,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-essay",
+      "hit": true,
+      "seconds": 2.2,
+      "repeat": 3
+    },
+    {
+      "id": "R13",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7456,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7456
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.0,
+      "repeat": 1
+    },
+    {
+      "id": "R13",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7450,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7450
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R13",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6911,
+        "cache_read_input_tokens": 13111,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6911
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.2,
+      "repeat": 3
+    },
+    {
+      "id": "R14",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7460,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7460
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 1
+    },
+    {
+      "id": "R14",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6929,
+        "cache_read_input_tokens": 13135,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6929
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.0,
+      "repeat": 2
+    },
+    {
+      "id": "R14",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6902,
+        "cache_read_input_tokens": 13135,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6902
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.5,
+      "repeat": 3
+    },
+    {
+      "id": "R15",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7479,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7479
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.2,
+      "repeat": 1
+    },
+    {
+      "id": "R15",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6913,
+        "cache_read_input_tokens": 13124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6913
+        },
+        "output_tokens": 17,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 1.9,
+      "repeat": 2
+    },
+    {
+      "id": "R15",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6895,
+        "cache_read_input_tokens": 13124,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6895
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 3
+    },
+    {
+      "id": "R16",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7459,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7459
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 1
+    },
+    {
+      "id": "R16",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6896,
+        "cache_read_input_tokens": 13107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6896
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 2
+    },
+    {
+      "id": "R16",
+      "expect": "agent-plain-writing-tech-blog",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6911,
+        "cache_read_input_tokens": 13107,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6911
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-tech-blog",
+      "hit": true,
+      "seconds": 2.6,
+      "repeat": 3
+    },
+    {
+      "id": "R17",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7450,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7450
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.5,
+      "repeat": 1
+    },
+    {
+      "id": "R17",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6910,
+        "cache_read_input_tokens": 13110,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6910
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.2,
+      "repeat": 2
+    },
+    {
+      "id": "R17",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6911,
+        "cache_read_input_tokens": 13110,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6911
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.2,
+      "repeat": 3
+    },
+    {
+      "id": "R18",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7476,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7476
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.3,
+      "repeat": 1
+    },
+    {
+      "id": "R18",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6884,
+        "cache_read_input_tokens": 13125,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6884
+        },
+        "output_tokens": 4,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.6,
+      "repeat": 2
+    },
+    {
+      "id": "R18",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6899,
+        "cache_read_input_tokens": 13125,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6899
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 3
+    },
+    {
+      "id": "R19",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7418,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7418
+        },
+        "output_tokens": 5,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.7,
+      "repeat": 1
+    },
+    {
+      "id": "R19",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7447,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7447
+        },
+        "output_tokens": 4,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.8,
+      "repeat": 2
+    },
+    {
+      "id": "R19",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6898,
+        "cache_read_input_tokens": 13108,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6898
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.4,
+      "repeat": 3
+    },
+    {
+      "id": "R20",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": 0.031197199999999998,
+      "status": "ok",
+      "chosen": "none",
+      "hit": false,
+      "seconds": 2.7,
+      "repeat": 1
+    },
+    {
+      "id": "R20",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6898,
+        "cache_read_input_tokens": 13116,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6898
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.3,
+      "repeat": 2
+    },
+    {
+      "id": "R20",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6887,
+        "cache_read_input_tokens": 13116,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6887
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.3,
+      "repeat": 3
+    },
+    {
+      "id": "R21",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7486,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7486
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.7,
+      "repeat": 1
+    },
+    {
+      "id": "R21",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7478,
+        "cache_read_input_tokens": 12572,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7478
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 3.2,
+      "repeat": 2
+    },
+    {
+      "id": "R21",
+      "expect": "agent-plain-writing-common",
+      "cost_usd": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6912,
+        "cache_read_input_tokens": 13142,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6912
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "status": "ok",
+      "chosen": "agent-plain-writing-common",
+      "hit": true,
+      "seconds": 2.4,
+      "repeat": 3
+    },
+    {
+      "id": "R22",
+      "expect": "none",
+      "cost_usd": 0.0447191,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 9.5,
+      "repeat": 1
+    },
+    {
+      "id": "R22",
+      "expect": "none",
+      "cost_usd": 0.0500198,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 7.7,
+      "repeat": 2
+    },
+    {
+      "id": "R22",
+      "expect": "none",
+      "cost_usd": 0.0505769,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 9.9,
+      "repeat": 3
+    },
+    {
+      "id": "R23",
+      "expect": "none",
+      "cost_usd": 0.0460592,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.9,
+      "repeat": 1
+    },
+    {
+      "id": "R23",
+      "expect": "none",
+      "cost_usd": 0.0429297,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 11.9,
+      "repeat": 2
+    },
+    {
+      "id": "R23",
+      "expect": "none",
+      "cost_usd": 0.0333937,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 6.3,
+      "repeat": 3
+    },
+    {
+      "id": "R24",
+      "expect": "none",
+      "cost_usd": 0.0311432,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 2.8,
+      "repeat": 1
+    },
+    {
+      "id": "R24",
+      "expect": "none",
+      "cost_usd": 0.0290556,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 2.6,
+      "repeat": 2
+    },
+    {
+      "id": "R24",
+      "expect": "none",
+      "cost_usd": 0.0291116,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 2.9,
+      "repeat": 3
+    },
+    {
+      "id": "R25",
+      "expect": "none",
+      "cost_usd": 0.0377712,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 6.6,
+      "repeat": 1
+    },
+    {
+      "id": "R25",
+      "expect": "none",
+      "cost_usd": 0.0343452,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 5.9,
+      "repeat": 2
+    },
+    {
+      "id": "R25",
+      "expect": "none",
+      "cost_usd": 0.035237199999999996,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 6.4,
+      "repeat": 3
+    },
+    {
+      "id": "R26",
+      "expect": "none",
+      "cost_usd": 0.0420272,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 8.3,
+      "repeat": 1
+    },
+    {
+      "id": "R26",
+      "expect": "none",
+      "cost_usd": 0.039213200000000004,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 8.0,
+      "repeat": 2
+    },
+    {
+      "id": "R26",
+      "expect": "none",
+      "cost_usd": 0.0403433,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 8.7,
+      "repeat": 3
+    },
+    {
+      "id": "R27",
+      "expect": "none",
+      "cost_usd": 0.045539,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 9.3,
+      "repeat": 1
+    },
+    {
+      "id": "R27",
+      "expect": "none",
+      "cost_usd": 0.0384808,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 7.6,
+      "repeat": 2
+    },
+    {
+      "id": "R27",
+      "expect": "none",
+      "cost_usd": 0.048126100000000005,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 10.6,
+      "repeat": 3
+    },
+    {
+      "id": "R28",
+      "expect": "none",
+      "cost_usd": 0.0348972,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 6.2,
+      "repeat": 1
+    },
+    {
+      "id": "R28",
+      "expect": "none",
+      "cost_usd": 0.033287699999999996,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 5.9,
+      "repeat": 2
+    },
+    {
+      "id": "R28",
+      "expect": "none",
+      "cost_usd": 0.0332857,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 6.1,
+      "repeat": 3
+    },
+    {
+      "id": "R29",
+      "expect": "none",
+      "cost_usd": 0.0506606,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 7.9,
+      "repeat": 1
+    },
+    {
+      "id": "R29",
+      "expect": "none",
+      "cost_usd": 0.0504685,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 9.0,
+      "repeat": 2
+    },
+    {
+      "id": "R29",
+      "expect": "none",
+      "cost_usd": 0.0406959,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 8.3,
+      "repeat": 3
+    },
+    {
+      "id": "R30",
+      "expect": "none",
+      "cost_usd": 0.0481698,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.2,
+      "repeat": 1
+    },
+    {
+      "id": "R30",
+      "expect": "none",
+      "cost_usd": 0.0595498,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.9,
+      "repeat": 2
+    },
+    {
+      "id": "R30",
+      "expect": "none",
+      "cost_usd": 0.0457013,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 12.2,
+      "repeat": 3
+    },
+    {
+      "id": "R31",
+      "expect": "none",
+      "cost_usd": 0.0416112,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 10.1,
+      "repeat": 1
+    },
+    {
+      "id": "R31",
+      "expect": "none",
+      "cost_usd": 0.037887,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 9.1,
+      "repeat": 2
+    },
+    {
+      "id": "R31",
+      "expect": "none",
+      "cost_usd": 0.041501,
+      "status": "ok",
+      "chosen": "none",
+      "hit": true,
+      "seconds": 11.5,
+      "repeat": 3
+    }
+  ],
+  "claude_version": "2.1.319",
+  "skill_version": "2.0.0",
+  "git_commit": "5ea19715f8bd7c720a5347f7a6baaeeaf27c36a3",
+  "summary": {
+    "none": {
+      "calls": 42,
+      "hits": 42,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0,
+      "false_triggers": 0
+    },
+    "agent-plain-writing-user-guide": {
+      "calls": 12,
+      "hits": 11,
+      "errors": 0,
+      "wrong": {
+        "none": 1
+      },
+      "hit_rate": 0.917
+    },
+    "agent-plain-writing-essay": {
+      "calls": 12,
+      "hits": 12,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0
+    },
+    "agent-plain-writing-tech-blog": {
+      "calls": 12,
+      "hits": 12,
+      "errors": 0,
+      "wrong": {},
+      "hit_rate": 1.0
+    },
+    "agent-plain-writing-common": {
+      "calls": 15,
+      "hits": 14,
+      "errors": 0,
+      "wrong": {
+        "none": 1
+      },
+      "hit_rate": 0.933
+    }
+  }
+}

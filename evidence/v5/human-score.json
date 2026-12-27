@@ -1,0 +1,45 @@
+{
+  "compared": 6,
+  "agreed": 3,
+  "agreement": 0.5,
+  "judge_reliable": false,
+  "not_compared": [],
+  "items": [
+    {
+      "item": "1",
+      "pair": "api-design-parcel-messy-vi.1",
+      "human": "none",
+      "judge": "none"
+    },
+    {
+      "item": "2",
+      "pair": "api-design-parcel-messy-vi.3",
+      "human": "none",
+      "judge": "tie"
+    },
+    {
+      "item": "3",
+      "pair": "api-design-parcel-messy-en.1",
+      "human": "none",
+      "judge": "skills"
+    },
+    {
+      "item": "4",
+      "pair": "api-design-parcel-messy-en.3",
+      "human": "none",
+      "judge": "tie"
+    },
+    {
+      "item": "5",
+      "pair": "api-design-parcel-messy-en.2",
+      "human": "skills",
+      "judge": "skills"
+    },
+    {
+      "item": "6",
+      "pair": "api-design-parcel-messy-vi.2",
+      "human": "none",
+      "judge": "none"
+    }
+  ]
+}

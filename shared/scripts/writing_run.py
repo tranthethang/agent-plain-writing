@@ -27,14 +27,12 @@ STAGE_FILES = {
 
 PITCH_NARRATIVE = "# Pitch & Outline\n\n- Angle:\n- Tone:\n- Scenes / Sections:\n"
 PITCH_NOTICE_GUIDE = "# Pitch & Outline\n\n- Main takeaway / Task:\n- Person & Reader:\n- Fact / Step list:\n"
-PITCH_SPEC = "# Pitch & Outline\n\n- Endpoint & Actors:\n- Rule ownership map:\n- Gaps to mark TBD-n:\n"
 
 PITCH_TEMPLATES = {
     "essay": PITCH_NARRATIVE,
     "tech-blog": PITCH_NARRATIVE,
     "common": PITCH_NOTICE_GUIDE,
     "user-guide": PITCH_NOTICE_GUIDE,
-    "api-design": PITCH_SPEC,
 }
 
 SCRIPT_ROOT = Path(__file__).resolve().parent.parent

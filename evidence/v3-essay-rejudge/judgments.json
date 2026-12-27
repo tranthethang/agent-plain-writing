@@ -1,0 +1,376 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "essay-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.030461799999999997,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B puts the reader inside the scene from the first line with the spoon under the tire and ends on a light, unforced note, while A mostly restates the notes and then spells out a lesson."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0290538,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B tells the events in a clear order and ends with an understated reflection that gives the reader the meaning the writer was reaching for, while A opens on a vivid scene but closes on a slightly forced question about the forgotten name and leaves the lesson out."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "essay-messy-en",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0308658,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but A turns the spoon into a vivid, sustained image with sensory detail and lets the meaning stay implicit, while B mostly restates the brief's notes and then explains its lesson in a flat, repetitive paragraph."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.020862600000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B brings the spoon and the 5-minute wait to life and lets the closing image carry the meaning, while A mostly restates the brief and then explains its lesson by repeating facts already given."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-en",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0310938,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B puts the reader inside the scene with the spoon, the glue and the counted minutes and ends quietly on the ride to school, while A mostly restates the notes in order and closes by commenting on the missing life lesson."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.029681799999999998,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate, but B tells the events clearly and in order, puts the spoon at the center, and closes with an honest reflection on the lesson that gives the reader a point, while A has awkward lines such as \"The afternoon I was 12\" and a stray rhetorical question that leaves the ending thinner."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "essay-messy-en",
+      "repeat": 3,
+      "group": "essay"
+    },
+    "essay-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0331858,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aはスプーンを軸に短い文で情景を進め、月曜日に自転車で登校した場面で余韻を残して終わるのに対し、Bは説明的な運びで、最後の段落が既に述べた内容の繰り返しになっている。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0235986,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは「私にもできると思ってのことだったのだろうか」などの語り手の内省と、月曜日に自転車で学校へ行ったという簡潔な結びでエッセイとしての余韻があり、結びで既出の内容を繰り返すAより一般読者に響く。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-ja",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0332418,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Bは書き手が一番覚えているスプーンから入り、パンクの経緯を時系列で分かりやすく示し、曲げ戻した手の記憶と月曜の通学で自然に締めるのに対し、Aは「何を考えていたのだろう」という浮いた一文や重複した説明が流れを弱めている。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0228706,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bはスプーンを使う場面から始まり、名前は忘れてもスプーンの柄は一番よく覚えているという対比で終わるため、事実を順に並べた印象のAよりエッセイとして一般読者の心に残る。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "essay-messy-ja",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0337218,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bはスプーンの場面から始まり、5分を数える場面や曲げ戻す手の動きを具体的に描いて余韻を残すため、事実を順に並べて最後に要約を繰り返すAよりエッセイ欄の読者に記憶の手触りがよく伝わる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.024054600000000002,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "どちらも事実は正確で漏れもないが、Aは一番の記憶であるスプーンの場面から始まり、のりの匂いや数える沈黙、曲げ戻す手の動きで締める余韻によって情景と感情が伝わるのに対し、Bは出来事の要約に近く、結びも既出の内容の繰り返しにとどまる。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-ja",
+      "repeat": 3,
+      "group": "essay"
+    },
+    "essay-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0277946,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, nhưng bản B dựng cảnh nạy lốp, bôi keo và đếm 5 phút sống động hơn, rồi khép lại bằng hình ảnh cái thìa cong, nên cho độc giả tản văn nhiều cảm xúc hơn bản A vốn gần như chỉ kể lại các ý trong đề bài."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0280106,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, nhưng A phục vụ độc giả tản văn tốt hơn nhờ cảnh nạy lốp, bôi keo và đếm 5 phút sống động cùng cái kết quay lại hình ảnh chiếc thìa cong, trong khi B gọn, rõ nhưng gần như chỉ thuật lại các dữ kiện và kết khá phẳng."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 1,
+      "group": "essay"
+    },
+    "essay-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.027206599999999997,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B cho người đọc tản văn sống trong khoảnh khắc qua chi tiết cụ thể (cán thìa lách vào vành, mùi keo, mắt không rời vệt keo) và kết gọn bằng \"Mình nhớ cái thìa\", trong khi A thiên về kể tóm tắt và giải thích ý nghĩa ở đoạn cuối."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0261746,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đúng và đủ dữ kiện, nhưng A sống động hơn nhờ chi tiết giác quan và kết lại gọn bằng hình ảnh cái thìa, còn B lặp ý quên tên ông và giải thích thừa ở đoạn cuối."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 2,
+      "group": "essay"
+    },
+    "essay-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0277626,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đúng và đủ sự kiện, nhưng A mở ngay bằng hình ảnh cái thìa, có chi tiết giác quan sống động và kết bằng hình ảnh cụ thể, trong khi B kể phẳng hơn và kết bằng đoạn tóm tắt, giải thích lại ý nghĩa."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0283346,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B mở đầu ngay bằng hình ảnh cái thìa nạy lốp và dựng cảnh sống động hơn (mép lốp bật từng đoạn, mùi keo, đếm 5 phút), kết bằng hình ảnh cụ thể, trong khi A kể khá tóm lược và đoạn kết lặp lại, giải thích điều đã kể."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "essay-messy-vi",
+      "repeat": 3,
+      "group": "essay"
+    }
+  },
+  "claude_version": "2.1.319"
+}

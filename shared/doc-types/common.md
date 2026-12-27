@@ -1,6 +1,6 @@
 ---
 name: agent-plain-writing-common
-description: "Write, rewrite or shorten a short operational notice, announcement, release note, changelog, internal incident or status update, or deslopify an agent reply or short standalone snippet in plain Vietnamese (vi), English (en) or Japanese (ja). Use only when no specialized plain-writing type fits. Do not use for a tech blog or public postmortem (agent-plain-writing-tech-blog), personal essay (agent-plain-writing-essay), API endpoint spec (agent-plain-writing-api-design), or end-user guide (agent-plain-writing-user-guide), nor for READMEs, runbooks, PR descriptions, pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo, ghi chú phát hành, cập nhật sự cố nội bộ, tin nhắn vận hành, hoặc bỏ giọng AI cho câu trả lời ngắn. お知らせ・リリースノート・社内障害連絡・ステータス共有の作成や、短い回答のAIっぽい表現の書き直し。"
+description: "Write, rewrite or shorten a short operational notice, announcement, release note, changelog, internal incident or status update, or deslopify an agent reply or short standalone snippet in plain Vietnamese (vi), English (en) or Japanese (ja). Use only when no specialized plain-writing type fits. Do not use for a tech blog or public postmortem (agent-plain-writing-tech-blog), personal essay (agent-plain-writing-essay), or end-user guide (agent-plain-writing-user-guide), nor for API endpoint specs, READMEs, runbooks, PR descriptions, pure translation, fiction, poetry, marketing copy, UI strings or code comments. Viết, viết lại, rút gọn thông báo, ghi chú phát hành, cập nhật sự cố nội bộ, tin nhắn vận hành, hoặc bỏ giọng AI cho câu trả lời ngắn. お知らせ・リリースノート・社内障害連絡・ステータス共有の作成や、短い回答のAIっぽい表現の書き直し。"
 ---
 
 # Common
@@ -13,7 +13,6 @@ If the request clearly matches a specialized type, hand off to that sub-skill in
 |---|---|
 | Technical experience post | `agent-plain-writing-tech-blog` |
 | Personal, reflective essay | `agent-plain-writing-essay` |
-| Single API endpoint spec | `agent-plain-writing-api-design` |
 | Step-by-step end-user guide | `agent-plain-writing-user-guide` |
 
 ## Reader and length
@@ -32,6 +31,9 @@ If the request clearly matches a specialized type, hand off to that sub-skill in
 - End when the content ends. No closing summary, no restatement of the opening.
 - Short, concrete sentences within the `sentence` limit in `profile.json`. One idea per sentence.
 - Concrete verbs, active voice, one name for one concept.
+- Replace a vague word with the exact condition, amount or speed. When the source does not give one, delete the word.
+- Use one requirement word for each level through the whole text, such as "must" for every mandatory rule.
+- Write a rule as the condition first, then the result.
 - Add no fact, number, reaction or inner thought that the brief lacks.
 
 ## Structure

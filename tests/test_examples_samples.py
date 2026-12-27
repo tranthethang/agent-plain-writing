@@ -14,7 +14,6 @@ LANGS = ("vi", "en", "ja")
 FILE_TYPES = {
     "tech-blog.md": "tech-blog",
     "essay.md": "essay",
-    "api-design.md": "api-design",
     "user-guide.md": "user-guide",
     "common.md": "common",
 }

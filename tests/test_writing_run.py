@@ -69,7 +69,6 @@ class WritingRunTests(unittest.TestCase):
             "tech-blog": ("- Scenes / Sections:", "No meta-report opening"),
             "common": ("- Fact / Step list:", "No telegram-style staccato"),
             "user-guide": ("- Fact / Step list:", "No internal-mechanism leaks"),
-            "api-design": ("- Rule ownership map:", "No TBD-n inflation"),
         }
         with tempfile.TemporaryDirectory() as d:
             for doc_type, (pitch_marker, lens_marker) in expected.items():
@@ -87,25 +86,25 @@ class WritingRunTests(unittest.TestCase):
         source = CLI.read_text(encoding="utf-8")
         self.assertNotIn("REVIEW_LENSES", source)
         with tempfile.TemporaryDirectory() as d:
-            r = run_cli("new", "--slug", "lens-check", "--lang", "en", "--type", "api-design", "--root", d)
+            r = run_cli("new", "--slug", "lens-check", "--lang", "en", "--type", "user-guide", "--root", d)
             self.assertEqual(r.returncode, 0, r.stderr)
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
-            self.assertIn("- [ ] No TBD-n inflation:", review_text)
-            self.assertIn("- [ ] No leaked checks:", review_text)
+            self.assertIn("- [ ] One action per step:", review_text)
+            self.assertIn("- [ ] Troubleshooting table present:", review_text)
 
     def test_review_lens_loaded_from_packaged_skill_md(self):
-        packaged_cli = ROOT / "skills" / "agent-plain-writing-api-design" / "scripts" / "writing_run.py"
+        packaged_cli = ROOT / "skills" / "agent-plain-writing-user-guide" / "scripts" / "writing_run.py"
         with tempfile.TemporaryDirectory() as d:
             r = subprocess.run(
-                [sys.executable, str(packaged_cli), "new", "--slug", "pkg-lens", "--lang", "en", "--type", "api-design", "--root", d],
+                [sys.executable, str(packaged_cli), "new", "--slug", "pkg-lens", "--lang", "en", "--type", "user-guide", "--root", d],
                 capture_output=True, text=True,
             )
             self.assertEqual(r.returncode, 0, r.stderr)
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
-            self.assertIn("- [ ] No TBD-n inflation:", review_text)
-            self.assertIn("- [ ] No leaked checks:", review_text)
+            self.assertIn("- [ ] One action per step:", review_text)
+            self.assertIn("- [ ] Troubleshooting table present:", review_text)
 
 
 class EnforcedCheckTests(unittest.TestCase):

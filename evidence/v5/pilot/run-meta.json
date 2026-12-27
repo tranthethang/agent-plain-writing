@@ -1,0 +1,39 @@
+{
+  "model": "claude-sonnet-5-6",
+  "outputs": {
+    "api-design-messy-en.none.1.md": {
+      "case": "api-design-messy-en",
+      "arm": "none",
+      "time": "2026-12-26T07:39:55.986085+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.088072,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 9.0,
+      "repeat": 1
+    },
+    "api-design-messy-en.skills.1.md": {
+      "case": "api-design-messy-en",
+      "arm": "skills",
+      "time": "2026-12-26T07:39:55.986714+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.20395669999999996,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 35.1,
+      "repeat": 1
+    }
+  },
+  "claude_version": "2.1.319",
+  "skill_versions": {
+    "none": null,
+    "skills": "1.2.0"
+  },
+  "git_commit": "092eb860f37ad3025ce1e9f7a3f0f0d072fc0650"
+}

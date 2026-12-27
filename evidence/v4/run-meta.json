@@ -1,0 +1,515 @@
+{
+  "model": "claude-sonnet-5-6",
+  "outputs": {
+    "user-guide-messy-vi.none.1.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:15:16.755995+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0405756,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 6.3,
+      "repeat": 1
+    },
+    "user-guide-messy-vi.none.2.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:15:23.010779+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.033102400000000004,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 8.2,
+      "repeat": 2
+    },
+    "user-guide-messy-vi.skills.1.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:15:16.756704+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1261782,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 18.4,
+      "repeat": 1
+    },
+    "user-guide-messy-vi.none.3.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:15:35.152018+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.030196399999999998,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 6.8,
+      "repeat": 3
+    },
+    "user-guide-messy-vi.skills.2.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:15:31.229756+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1383061,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 26.2,
+      "repeat": 2
+    },
+    "user-guide-messy-vi.skills.3.md": {
+      "case": "user-guide-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:15:41.966529+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1185032,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 18.9,
+      "repeat": 3
+    },
+    "user-guide-messy-en.none.1.md": {
+      "case": "user-guide-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:15:57.430054+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0312058,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.2,
+      "repeat": 1
+    },
+    "user-guide-messy-en.none.2.md": {
+      "case": "user-guide-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:16:02.592282+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0278647,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.0,
+      "repeat": 2
+    },
+    "user-guide-messy-en.skills.1.md": {
+      "case": "user-guide-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:00.874469+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.105521,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 16.2,
+      "repeat": 1
+    },
+    "user-guide-messy-en.none.3.md": {
+      "case": "user-guide-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:16:17.106035+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0276527,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.4,
+      "repeat": 3
+    },
+    "user-guide-messy-en.skills.2.md": {
+      "case": "user-guide-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:07.576017+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.10039849999999999,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 15.7,
+      "repeat": 2
+    },
+    "user-guide-messy-ja.none.1.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:16:23.305073+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0328458,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.7,
+      "repeat": 1
+    },
+    "user-guide-messy-en.skills.3.md": {
+      "case": "user-guide-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:22.508313+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1149981,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 20.7,
+      "repeat": 3
+    },
+    "user-guide-messy-ja.none.2.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:16:43.226885+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.028645900000000002,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.6,
+      "repeat": 2
+    },
+    "user-guide-messy-ja.skills.1.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:28.990942+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1266151,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 21.8,
+      "repeat": 1
+    },
+    "user-guide-messy-ja.none.3.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:16:50.782628+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0289939,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.9,
+      "repeat": 3
+    },
+    "user-guide-messy-ja.skills.2.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:48.812090+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.126686,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 24.6,
+      "repeat": 2
+    },
+    "user-guide-messy-ja.skills.3.md": {
+      "case": "user-guide-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:16:56.690327+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.12115250000000001,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 21.4,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-vi.none.1.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:17:13.456887+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0348078,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.7,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-vi.none.2.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:17:19.126256+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0306052,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 6.3,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-vi.skills.1.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:17:18.082409+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1223819,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 18.0,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-vi.none.3.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "none",
+      "time": "2026-12-24T15:17:36.041718+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.029729200000000004,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.9,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-vi.skills.2.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:17:25.470674+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1474931,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 27.6,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-en.none.1.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:17:53.042246+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0310778,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 4.9,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-vi.skills.3.md": {
+      "case": "user-guide-feeder-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-24T15:17:41.935023+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.115108,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 17.6,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-en.none.2.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:17:59.494100+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0271908,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 4.7,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-en.skills.1.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:17:57.900879+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1031367,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 14.8,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-en.none.3.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "none",
+      "time": "2026-12-24T15:18:12.691601+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0272308,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 4.5,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-en.skills.2.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:18:04.184833+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.09482089999999999,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 13.4,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-ja.none.1.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:18:17.565416+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.032729799999999996,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.2,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-en.skills.3.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "skills",
+      "time": "2026-12-24T15:18:17.206219+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.11005730000000001,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 18.9,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-ja.none.2.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:18:36.085103+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0283428,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.4,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-ja.skills.1.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:18:22.815281+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1289863,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 23.1,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-ja.none.3.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "none",
+      "time": "2026-12-24T15:18:45.958878+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0287608,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 5.2,
+      "repeat": 3
+    },
+    "user-guide-feeder-messy-ja.skills.2.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:18:41.529723+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1178925,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 20.3,
+      "repeat": 2
+    },
+    "user-guide-feeder-messy-ja.skills.3.md": {
+      "case": "user-guide-feeder-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-24T15:18:51.184802+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.12330089999999999,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 22.6,
+      "repeat": 3
+    }
+  },
+  "claude_version": "2.1.319",
+  "skill_versions": {
+    "none": null,
+    "skills": "1.1.0"
+  },
+  "git_commit": "e5dcfe77d6c14d8ceb924dab6c5cc1cc42d097f8"
+}

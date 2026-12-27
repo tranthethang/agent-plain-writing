@@ -48,9 +48,8 @@ moreover
 matters
 landscape
 quietly
-[warn,api-design]
+[warn,common]
 secure
-[api-design]
 appropriate
 as needed
 if necessary

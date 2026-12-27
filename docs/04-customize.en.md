@@ -22,7 +22,7 @@ The checker looks for the file in the current folder, then in each parent folder
 - **Shipped samples.** Each `examples/*.md` file ends with a "Your own samples" section. Paste a sentence the AI wrote badly and your rewrite.
 - **Banned phrases.** Add the phrase to `banned.txt` and to `banned-guide.md` in the same language folder. A header such as `[tech-blog,essay]` shares one phrase list between types. `[warn]` or `[warn,<type>]` makes it a warning.
 - **Limits.** Edit `profile.json`. If a limit changes, update the Units table in `README.md`, and [03-checker](03-checker.en.md) for `tech-blog`.
-- **A new language.** Create `shared/languages/<code>/` with `profile.json`, `profile.md`, `banned.txt`, `banned-guide.md`, `terms.txt` and the five files in `examples/`. The checker supports three units: `syllable`, `word`, `char`. Fill in `api_sections` and `api_rules` in `profile.json`. For a localized `--scaffold`, add the language to `_SCAFFOLD_TEXT` in `check_style.py`; without it the English column names are used. Then update `shared/skill-core.md`, `README.md`, these docs and the tests that list the languages. See `AGENTS.md`.
+- **A new language.** Create `shared/languages/<code>/` with `profile.json`, `profile.md`, `banned.txt`, `banned-guide.md`, `terms.txt` and the four files in `examples/`. The checker supports three units: `syllable`, `word`, `char`. For a localized `--scaffold`, add the language to `_SCAFFOLD_TEXT` in `check_style.py`; without it the English column names are used. Then update `shared/skill-core.md`, `README.md`, these docs and the tests that list the languages. See `AGENTS.md`.
 - **Version.** Add a `## X.Y.Z` entry at the top of `CHANGELOG.md`, then run the sync script.
 
 Next: [05-evals](05-evals.en.md).

@@ -1,0 +1,160 @@
+{
+  "baseline": "none",
+  "candidate": "skills",
+  "groups": {
+    "api-design": {
+      "pairs": 9,
+      "wins": 0,
+      "losses": 9,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 5.5
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "common": {
+      "pairs": 9,
+      "wins": 3,
+      "losses": 4,
+      "ties": 2,
+      "errors": 0,
+      "order_disagreements": 2,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "common-rewrite": {
+      "pairs": 9,
+      "wins": 6,
+      "losses": 0,
+      "ties": 3,
+      "errors": 0,
+      "order_disagreements": 2,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "essay": {
+      "pairs": 9,
+      "wins": 7,
+      "losses": 0,
+      "ties": 2,
+      "errors": 0,
+      "order_disagreements": 2,
+      "claim_errors": {
+        "none": 1.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "tech-blog": {
+      "pairs": 9,
+      "wins": 0,
+      "losses": 8,
+      "ties": 1,
+      "errors": 0,
+      "order_disagreements": 1,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    },
+    "user-guide": {
+      "pairs": 9,
+      "wins": 0,
+      "losses": 9,
+      "ties": 0,
+      "errors": 0,
+      "order_disagreements": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "missing_facts": {
+        "none": 0.0,
+        "skills": 0.0
+      }
+    }
+  },
+  "skills": {
+    "api-design": {
+      "wins": 0,
+      "losses": 9,
+      "ties": 0,
+      "errors": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 5.5
+      },
+      "result": "reconsider"
+    },
+    "common": {
+      "wins": 9,
+      "losses": 4,
+      "ties": 5,
+      "errors": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "result": "keep"
+    },
+    "essay": {
+      "wins": 7,
+      "losses": 0,
+      "ties": 2,
+      "errors": 0,
+      "claim_errors": {
+        "none": 1.0,
+        "skills": 0.0
+      },
+      "result": "keep"
+    },
+    "tech-blog": {
+      "wins": 0,
+      "losses": 8,
+      "ties": 1,
+      "errors": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "result": "reconsider"
+    },
+    "user-guide": {
+      "wins": 0,
+      "losses": 9,
+      "ties": 0,
+      "errors": 0,
+      "claim_errors": {
+        "none": 0.0,
+        "skills": 0.0
+      },
+      "result": "reconsider"
+    }
+  },
+  "excluded_pairs": []
+}

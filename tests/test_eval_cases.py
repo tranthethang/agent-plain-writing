@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = sorted((ROOT / "evals" / "cases").glob("*.md"))
-TYPES = ("tech-blog", "essay", "api-design", "user-guide", "common")
+TYPES = ("tech-blog", "essay", "user-guide", "common")
 
 sys.path.insert(0, str(ROOT / "shared" / "scripts"))
 from check_style import extract_numbers, list_counts  # noqa: E402
@@ -37,7 +37,7 @@ class TestCaseFacts(unittest.TestCase):
                 self.assertEqual(unsourced_numbers(text), set())
 
     def test_case_set_is_parallel_and_well_formed(self):
-        self.assertEqual(len(CASES), 36)
+        self.assertEqual(len(CASES), 30)
         langs = {}
         for path in CASES:
             with self.subTest(case=path.stem):

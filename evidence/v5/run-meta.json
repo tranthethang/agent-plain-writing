@@ -1,0 +1,399 @@
+{
+  "model": "claude-sonnet-5-6",
+  "outputs": {
+    "api-design-parcel-messy-vi.none.1.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "none",
+      "time": "2026-12-26T07:44:09.848449+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.059235600000000006,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 16.4,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-vi.none.2.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "none",
+      "time": "2026-12-26T07:44:09.849033+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0595196,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 16.5,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-vi.none.3.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "none",
+      "time": "2026-12-26T07:44:26.284348+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0482745,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 15.8,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-vi.skills.2.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-26T07:44:09.849552+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1724967,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 36.1,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-vi.skills-v1.1.0.2.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:44:09.849602+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.18982120000000002,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 37.5,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-vi.skills.1.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-26T07:44:09.849218+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.19505720000000001,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 43.5,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-vi.skills-v1.1.0.1.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:44:09.849622+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1954316,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 44.0,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-en.none.1.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "none",
+      "time": "2026-12-26T07:44:45.934949+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0460592,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 12.6,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-en.none.2.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "none",
+      "time": "2026-12-26T07:44:53.803065+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0365099,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 9.8,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-vi.skills-v1.1.0.3.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:44:26.331410+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.16758030000000002,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 39.0,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-vi.skills.3.md": {
+      "case": "api-design-parcel-messy-vi",
+      "arm": "skills",
+      "time": "2026-12-26T07:44:42.073290+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1524987,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 32.2,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-en.skills-v1.1.0.1.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:44:47.377311+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.14207099999999998,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 28.9,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-en.none.3.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "none",
+      "time": "2026-12-26T07:45:05.319272+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.0394879,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 11.3,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-en.skills.1.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills",
+      "time": "2026-12-26T07:44:53.314945+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1420932,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 28.1,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-ja.none.1.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "none",
+      "time": "2026-12-26T07:45:16.648888+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.046921199999999996,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 13.1,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-en.skills-v1.1.0.2.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:44:58.581000+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1540795,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 34.0,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-en.skills.2.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills",
+      "time": "2026-12-26T07:45:03.572166+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1351156,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 29.0,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-en.skills-v1.1.0.3.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:45:14.229129+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.13559739999999998,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 28.3,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-en.skills.3.md": {
+      "case": "api-design-parcel-messy-en",
+      "arm": "skills",
+      "time": "2026-12-26T07:45:16.281002+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1319615,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 28.2,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-ja.none.2.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "none",
+      "time": "2026-12-26T07:45:32.548443+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.047102500000000005,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 15.3,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-ja.none.3.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "none",
+      "time": "2026-12-26T07:45:44.448070+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.040224499999999996,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 11.6,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-ja.skills-v1.1.0.1.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:45:21.420035+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.16924480000000003,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 35.0,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-ja.skills.1.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-26T07:45:29.779411+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1598352,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 32.0,
+      "repeat": 1
+    },
+    "api-design-parcel-messy-ja.skills-v1.1.0.2.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:45:32.549349+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1581685,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 34.4,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-ja.skills-v1.1.0.3.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills-v1.1.0",
+      "time": "2026-12-26T07:45:47.848160+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1561878,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 31.3,
+      "repeat": 3
+    },
+    "api-design-parcel-messy-ja.skills.2.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-26T07:45:42.538607+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1736183,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 39.8,
+      "repeat": 2
+    },
+    "api-design-parcel-messy-ja.skills.3.md": {
+      "case": "api-design-parcel-messy-ja",
+      "arm": "skills",
+      "time": "2026-12-26T07:45:56.089351+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-api-design"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.319",
+      "cost_usd": 0.1774664,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 42.3,
+      "repeat": 3
+    }
+  },
+  "claude_version": "2.1.319",
+  "skill_versions": {
+    "none": null,
+    "skills-v1.1.0": "1.1.0",
+    "skills": "1.2.0"
+  },
+  "git_commit": "092eb860f37ad3025ce1e9f7a3f0f0d072fc0650"
+}

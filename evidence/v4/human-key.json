@@ -1,0 +1,52 @@
+{
+  "1": {
+    "pair": "user-guide-feeder-messy-en.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "2": {
+    "pair": "user-guide-messy-en.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "3": {
+    "pair": "user-guide-feeder-messy-vi.1",
+    "A": "skills",
+    "B": "none"
+  },
+  "4": {
+    "pair": "user-guide-feeder-messy-vi.3",
+    "A": "skills",
+    "B": "none"
+  },
+  "5": {
+    "pair": "user-guide-feeder-messy-en.1",
+    "A": "none",
+    "B": "skills"
+  },
+  "6": {
+    "pair": "user-guide-messy-en.3",
+    "A": "skills",
+    "B": "none"
+  },
+  "7": {
+    "pair": "user-guide-messy-vi.2",
+    "A": "none",
+    "B": "skills"
+  },
+  "8": {
+    "pair": "user-guide-feeder-messy-vi.2",
+    "A": "skills",
+    "B": "none"
+  },
+  "9": {
+    "pair": "user-guide-messy-vi.1",
+    "A": "none",
+    "B": "skills"
+  },
+  "10": {
+    "pair": "user-guide-feeder-messy-en.3",
+    "A": "none",
+    "B": "skills"
+  }
+}

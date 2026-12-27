@@ -6,7 +6,7 @@ Edit `shared/` instead of those generated files.
 
 ## What this project is
 
-This project holds five skills (`agent-plain-writing-<type>`), one per document type.
+This project holds four skills (`agent-plain-writing-<type>`), one per document type.
 `agent-plain-writing-common` also acts as the fallback for unclear requests.
 
 They help AI write plain text.
@@ -32,15 +32,21 @@ scripts/sync_shared.py    # builds skills/ from shared/ (--check compares)
 .githooks/pre-commit      # runs sync_shared.py --check
 
 skills/                   # generated. Never edit by hand
-└── agent-plain-writing-<type>/        # tech-blog, essay, api-design, user-guide, common
+└── agent-plain-writing-<type>/        # tech-blog, essay, user-guide, common
     ├── SKILL.md          # generated
     ├── languages/        # copy of shared/languages/ (only examples/<type>.md)
     ├── scripts/          # copy of shared/scripts/check_style.py and writing_run.py
     ├── templates/        # copy of shared/templates/
     └── references/       # copy of shared/references/
 
-evals/                    # cases/, smoke-prompts.md, score.py, judge-prompt.md
-evidence/<run>/           # outputs and results.json from real-agent runs (tracked)
+evals/                    # see evals/README.md
+├── cases/                # simulated briefs with an answer key
+├── run_arms.py           # writes each case with and without the skills
+├── judge_pairs.py        # blind judge, thresholds, human sheet (judge-prompt.md)
+├── thresholds.json       # keep, revise or reconsider. Commit before a full run
+├── run_triggers.py       # which skill loads for an unnamed request (triggers.json)
+└── score.py              # compliance check, not a quality score
+evidence/<run>/           # outputs and results from real-agent runs (tracked)
 tests/                    # unittest, standard library only
 ```
 
@@ -58,6 +64,7 @@ Then commit the generated files.
 - Write `shared/skill-core.md`, `shared/families/`, and `shared/doc-types/` in **English**.
 - Write examples in `languages/<lang>/examples/` in that language. Keep labels (Bad, Good, Fault, Fix) in English.
 - Do not invent facts. Stories and numbers in examples are illustrations. Keep the note at the top of the file.
+- In `evals/cases/`, every fact under `## Facts` must also be in `## Brief`. The writer sees only `## Audience` and `## Brief`.
 - Match each skill folder name, frontmatter `name`, and `README.md` path (`agent-plain-writing-<type>`).
 - The frontmatter `description` controls when a skill triggers. Keep it one quoted line under 1,024 characters. Avoid double quotes inside. Keep trigger words for all three languages. Put each sub-skill `description` at the top of `shared/doc-types/<type>.md` (`common.md` handles unclear fallback requests).
 - Use `user-guide` everywhere for the user guide type. Do not use a `guide` alias.
@@ -65,7 +72,7 @@ Then commit the generated files.
 ### The three language folders stay parallel
 
 - Every language folder in `shared/` has the **same file set**. Add new files to all three folders, or explain why not.
-- Every `shared/languages/<lang>/examples/` folder has five files: `common.md`, `tech-blog.md`, `essay.md`, `api-design.md`, and `user-guide.md`. Each `skills/` folder keeps only its own `examples/<type>.md`.
+- Every `shared/languages/<lang>/examples/` folder has four files: `common.md`, `tech-blog.md`, `essay.md`, and `user-guide.md`. Each `skills/` folder keeps only its own `examples/<type>.md`.
 - End each examples file with a "Your own samples" section.
 
 ### Single sources of truth
@@ -83,7 +90,6 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
 | Staged run and user customization (`extend.md`, through `PLAIN-WRITING.md`) | `shared/references/` | contributor steps: `docs/04-customize.en.md` |
 | Version | the top `## X.Y.Z` entry of `CHANGELOG.md` | `metadata.version` in each `SKILL.md`, written by `sync_shared.py` |
-| API section titles | `api_sections` in `shared/languages/<lang>/profile.json` | the section table in `profile.md` (`vi`, `ja`) and the template in `shared/doc-types/api-design.md` |
 | Fallback handoff between sub-skills | `shared/doc-types/common.md` | none |
 | Units and numeric limits | `shared/languages/<lang>/profile.json` | the "Units" table in `README.md` only. `profile.md` and `doc-types/` point to the key and do not repeat the number |
 | Actual banned phrases | `shared/languages/<lang>/banned.txt` | `banned-guide.md` (the same phrases with their replacements, no rule prose) |
@@ -130,7 +136,7 @@ They cover:
 
 - `TBD-n` statistics and short-brief length range in `evals/score.py`
 - Document-type set and checker default type
-- Table-cell, report-label, and `--short-brief` checks
+- Skipped tables, report-label, and `--short-brief` checks
 - "Units" table in `README.md`
 - Shipped samples in `examples/` (`tests/test_examples_samples.py`)
 - Report marker in `evals/score.py`
@@ -143,9 +149,13 @@ They cover:
 - Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
-- API and user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
+- Prose structure, user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
 - Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
 - Equal number formats in the `--source` check (`tests/test_source_numbers.py`)
+- Eval cases: parallel set, and fact numbers present in the brief (`tests/test_eval_cases.py`)
+- Two-arm eval runner (`tests/test_eval_runner.py`), blind judge and thresholds (`tests/test_judge_pairs.py`), and trigger eval (`tests/test_triggers.py`)
+
+No test calls a model or the network.
 
 Run them from the project root:
 
@@ -162,8 +172,8 @@ Run these manual checks for everything else:
 1. **Bad and good samples.** Write one bad paragraph and one good paragraph per language. The bad one must exit `1`. The good one must exit `0`:
 
    ```bash
-   python3 shared/scripts/check_style.py bad.md  --lang en --type api-design
-   python3 shared/scripts/check_style.py good.md --lang en --type api-design
+   python3 shared/scripts/check_style.py bad.md  --lang en --type user-guide
+   python3 shared/scripts/check_style.py good.md --lang en --type user-guide
    ```
 
 2. **Shipped samples.** `tests/test_examples_samples.py` covers these. As a fallback, test the last fenced block of each examples file. Use its matching type and expect zero violations.

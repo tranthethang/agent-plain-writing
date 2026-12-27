@@ -50,4 +50,3 @@ sáng thứ Hai mình đạp xe đi học.
 - Viết rằng ông hàng xóm bôi keo vá
 - Đặt tên cho ông hàng xóm
 - Viết rằng xe cán đinh trên đường đi học
-- Kết bài bằng một bài học

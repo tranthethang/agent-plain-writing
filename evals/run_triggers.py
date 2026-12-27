@@ -124,7 +124,7 @@ def main(argv=None):
 
     run_dir.mkdir(parents=True, exist_ok=True)
     data.update(claude_version=run_arms.claude_version(), skill_version=version, git_commit=run_arms.git_commit())
-    results = dict(done)
+    results = {(r["id"], r["repeat"]): r for r in data["results"]}
 
     def save():
         data["results"] = [results[k] for k in sorted(results)]
