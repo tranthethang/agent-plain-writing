@@ -1,6 +1,6 @@
 # agent-plain-writing
 
-> Five agent skills that help AI write short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`). Backed by countable limits and a mechanical style checker.
+> Five agent skills that help AI write short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`). They rely on countable limits and a mechanical style checker.
 
 [![Tests](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml/badge.svg)](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -22,8 +22,8 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 
 - **Five document-type skills** (`agent-plain-writing-<type>`): `tech-blog`, `essay`, `api-design`, `user-guide`, and `common` (the fallback for notices, reply rewrites, and unclear requests).
 - **Two voice families:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`).
-- **Three full languages:** Vietnamese (`vi`), English (`en`), and Japanese (`ja`) with parallel rules, banned phrases, jargon lists, and examples.
-- **Two-layer mechanical checker (`check_style.py`):** Hard rules fail on listed slop phrases, mechanical patterns, and structure faults. With `--source`, the checker also flags numbers that the source does not hold. It cannot prove that a claim is true: it does not check names, events, or cause and effect. `sentence` and `paragraph` limits act as soft targets. The checker warns above the soft target or on monotonous cadence, and fails only above the `1.5x` hard ceiling.
+- **Three full languages:** Vietnamese (`vi`), English (`en`), and Japanese (`ja`) have parallel rules, banned phrases, jargon lists, and examples.
+- **Two-layer mechanical checker (`check_style.py`):** Hard rules fail on listed slop phrases, mechanical patterns, and structure faults. With `--source`, the checker also flags numbers that the source does not hold. It cannot prove that a claim is true, since it does not check names, events, or cause and effect. `sentence` and `paragraph` limits are soft targets. The checker warns above the soft target or on monotonous cadence, and fails only above the `1.5x` hard ceiling.
 - **Inline fix hints:** Banned-phrase violations print `-> use:` replacements from `banned-guide.md`.
 - **Optional staged runs (`writing_run.py`):** Save brief, outline, draft, review, and final files in `.plain-writing/runs/` when you want an auditable log.
 
@@ -41,7 +41,7 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 ### Prerequisites
 
 - **Node.js** (to install skills via `npx`)
-- **Python 3.9+** (standard library only; no external packages required for `check_style.py` or `writing_run.py`)
+- **Python 3.9+** (standard library only; `check_style.py` and `writing_run.py` need no external packages)
 
 ### Installation
 
@@ -154,7 +154,7 @@ For `tech-blog`, the length ceiling is 600 to 800 words (`300–500` short) for 
 
 ### Full documentation
 
-Documentation is maintained in English under `docs/`:
+The documentation under `docs/` is maintained in English:
 
 | #   | Topic       | File                                            |
 | --- | ----------- | ----------------------------------------------- |
@@ -168,7 +168,7 @@ Documentation is maintained in English under `docs/`:
 
 ## Project Structure
 
-Edit skill content **only** in `shared/`. The `skills/` folders are generated from `shared/` by `scripts/sync_shared.py`.
+Edit skill content **only** in `shared/`. `scripts/sync_shared.py` generates the `skills/` folders from `shared/`.
 
 ```text
 .

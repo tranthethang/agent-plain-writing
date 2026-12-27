@@ -14,7 +14,7 @@
 ## How it works
 
 1. **Two arms, one harness.** Both arms use the same model, tools and brief. Each call runs in a new temp folder that hides your own skills and settings. The skill arm's prompt adds one line that names the skill.
-2. **Blind judge.** An AI judge sees the brief, the answer key and two outputs, A and B. It does not know which arm wrote them. It lists wrong claims first, then picks a winner.
+2. **Blind judge.** An AI judge sees the brief, the answer key and two outputs, A and B, without knowing which arm wrote them. It lists wrong claims first, then picks a winner.
 3. **Both orders.** The judge sees each pair twice, with A and B swapped. Two different winners count as a tie.
 4. **Thresholds.** Commit `thresholds.json` before a full run. Do not change it after you see results.
 5. **Human check.** You judge a small blind sample. When you agree with the judge on fewer than 70% of the pairs, treat the judge as not reliable.
@@ -35,7 +35,7 @@ Triggering is a separate eval, because the quality eval names the skill.
 
 The steps are in [evals/README.md](../evals/README.md).
 
-## Honest limits
+## Limits
 
 - The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, so the human's answers decide.
 - The sample is small, and the cases use simulated data.
