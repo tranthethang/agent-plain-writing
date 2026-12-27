@@ -1,5 +1,32 @@
 # Changelog
 
+## 3.0.0
+
+### Removed
+
+- The `--short-brief` option of `check_style.py` and `writing_run.py`. It now exits `2`, so drop it from your commands.
+- The length range for `tech-blog`: `length` and `length_short` in `profile.json`, and the length warning. The rule against padding stays.
+- The warning for the number of `##` sections in `tech-blog`.
+- The `short_brief` field of eval cases.
+
+### Changed
+
+- `tech-blog` paragraphs may be longer in `vi`, `en` and `ja`. The soft target is 6 sentences instead of 3, and more than 9 is a violation.
+- `tech-blog` has new structure rules, drawn from 15 engineering posts in English and Japanese:
+  - Open with what happened, the effect and the cause.
+  - For each thing you tried, give the reason, the check and the result.
+  - Show at least one piece of evidence from the brief. Label a code sketch as a sketch.
+  - Explain a mechanism right before the point that needs it.
+  - End with what changed, what it cost and what is still open. A checklist is allowed only when the post draws two or more lessons.
+- `tech-blog` posts may have as many sections as the content needs.
+- The complete `tech-blog` sample is new in all three languages. The Japanese one still needs a native review.
+
+### Added
+
+- Two `tech-blog` eval stories in `vi`, `en` and `ja`: an incident and a speedup.
+
+No Vietnamese post was among the sources. No eval has measured these rules yet.
+
 ## 2.0.0
 
 ### Removed

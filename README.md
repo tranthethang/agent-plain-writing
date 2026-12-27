@@ -131,7 +131,7 @@ Exit codes for `check_style.py`:
 | `1`  | Style or rule violations found in the draft                           |
 | `2`  | Usage, config, or checker error (fix the command or config, not text) |
 
-`--source <brief>` flags numbers in the draft that the source does not hold. `10,000`, `10.000` and `10000` count as equal. Other flags include `--non-tech`, `--config CONFIG`, and `--short-brief`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
+`--source <brief>` flags numbers in the draft that the source does not hold. `10,000`, `10.000` and `10000` count as equal. Other flags include `--non-tech` and `--config CONFIG`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
 
 ### Optional: staged run
 
@@ -157,7 +157,7 @@ This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lan
 | `en`     | words               | 20 / 6      | 30 / 6  | 12 / 3       | 20 / 3   |
 | `ja`     | characters (字)     | 60 / 6      | 80 / 6  | 40 / 3       | 60 / 3   |
 
-For `tech-blog`, the length ceiling is 600 to 800 words (`300–500` short) for `vi` and `en`. For `ja`, it is 1500 to 2000 字 (`750–1250` short). Other types have no length range.
+No type has a length limit. The rules only say not to pad.
 
 ### Full documentation
 
@@ -223,11 +223,10 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 | `--type blog` is rejected                       | Use `--type tech-blog` instead (the default `--type` is now `common`).                                         |
 | `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
 | Antigravity IDE does not list the four skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
-| Checker warns about `tech-blog` length          | Warnings fire only above the upper ceiling. Trim excess text; the script never asks for padding or fails on length alone. |
 
 ## Status, roadmap, and known issues
 
-- **Breaking changes:** Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
+- **Breaking changes:** Version `3.0.0` removes `--short-brief`, which now exits `2`. Drop it from your commands. Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
 - **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md) and [`v5`](evidence/v5/README.md).

@@ -19,7 +19,7 @@ See `README.md` for an overview.
 shared/                   # the only place to edit skill content
 ├── skill-core.md         # workflow, core rules, checklist (English)
 ├── families/             # plain.md, creative.md: voice families (English)
-├── doc-types/<type>.md   # sub-skill frontmatter, voice, structure, length policy (English)
+├── doc-types/<type>.md   # sub-skill frontmatter, voice, structure, length rule (English)
 ├── languages/<lang>/     # profile.json, profile.md, banned.txt, banned-guide.md,
 │                         # terms.txt, examples/
 ├── templates/            # PLAIN-WRITING.example.md
@@ -86,7 +86,7 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 |---|---|---|
 | Workflow and core rules for every type and language | `shared/skill-core.md` | none |
 | Voice family text | `shared/families/<family>.md` | none |
-| Voice, structure, length policy, sentence rhythm | `shared/doc-types/<type>.md` | none |
+| Voice, structure, length rule, sentence rhythm | `shared/doc-types/<type>.md` | none |
 | Kinds of phrases to ban for a type (for example meta-report openings) | `shared/doc-types/<type>.md` | none |
 | Staged run and user customization (`extend.md`, through `PLAIN-WRITING.md`) | `shared/references/` | contributor steps: `docs/04-customize.en.md` |
 | Version | the top `## X.Y.Z` entry of `CHANGELOG.md` | `metadata.version` in each `SKILL.md`, written by `sync_shared.py` |
@@ -134,15 +134,15 @@ Never edit generated `SKILL.md` files or copies in `skills/*/`.
 Automated tests live in `tests/` and use built-in Python modules only.
 They cover:
 
-- `TBD-n` statistics and short-brief length range in `evals/score.py`
+- `TBD-n` statistics in `evals/score.py`
 - Document-type set and checker default type
-- Skipped tables, report-label, and `--short-brief` checks
+- Skipped tables and report-label checks
 - "Units" table in `README.md`
 - Shipped samples in `examples/` (`tests/test_examples_samples.py`)
 - Report marker in `evals/score.py`
 - Time and date token count
 - `PLAIN-WRITING.md` search from a subfolder
-- Length warning above the upper limit only
+- No length range in any profile, and no length or section warning on a long `tech-blog` text
 - `doc-types/` file for every type (`tests/test_doc_types.py`)
 - Parity of generated sub-skills with `shared/` (`tests/test_shared_sync.py`)
 - Type-scoped pattern checks (`tests/test_check_patterns.py`)
