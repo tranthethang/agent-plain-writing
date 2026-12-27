@@ -290,6 +290,170 @@
       "case": "tech-blog-incident-messy-vi",
       "repeat": 1,
       "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0709794,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A nêu cách sửa ngay ở tiêu đề và giải thích trọn cơ chế gây lỗi ở đoạn thứ hai nên người đọc nắm vấn đề nhanh hơn, còn B có vài lưu ý kỹ thuật hữu ích nhưng dài hơn và lặp lại bài học trong phần khuyến nghị chung."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0616274,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B nêu cách sửa ngay ở tiêu đề, giải thích trọn cơ chế nguyên nhân ngay phần đầu và gọn hơn, còn A lặp lại nguyên nhân và thêm phần lời khuyên chủ yếu nhắc lại nội dung đã có, dù có vài lưu ý thực tế hữu ích."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.06555140000000001,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý, nhưng A nêu số liệu, cách phát hiện và nguyên nhân ngay đoạn đầu rồi kể gọn đến hết, còn B lặp lại phần giải thích cơ chế và kết bằng một dòng quảng bá 300 phòng khám không giúp gì cho lập trình viên backend, dù B có thêm lời khuyên hữu ích về việc so thời gian ẩn với lúc xử lý chậm nhất."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0596994,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B kể gọn, đi thẳng từ sự cố đến nguyên nhân, cách sửa và cái giá, còn A lặp lại phần giải thích nguyên nhân và kết bằng một câu quảng bá 300 phòng khám không giúp gì cho lập trình viên backend."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.036139399999999995,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B gives the result, the cause and the fix in its opening paragraph and uses headings that state findings, so a backend developer gets the lesson faster, while A delays the specific cause and fix and repeats itself in places, though its closing takeaway is useful."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.03599140000000001,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but A gives the reader the cause, the fix and the result in its title and opening paragraph, while B holds back the concrete 1,000-orders-per-query fix until after both failed attempts and repeats itself in a closing takeaway."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.035099399999999996,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives the cause and the batching fix in its title and opening paragraph, so a backend developer gets the key lesson at once, while A holds the cause back until its fourth section and repeats some figures."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.03510340000000001,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A gives the cause and the fix in its title and opening paragraph, so a backend developer gets the main lesson at once, while B holds the cause back until midway and repeats log figures and its takeaway."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
     }
   },
   "claude_version": "2.1.319"

@@ -251,6 +251,170 @@
       "case": "tech-blog-incident-messy-ja",
       "repeat": 3,
       "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0700394,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý, nhưng A hữu ích hơn một chút cho người vận hành dịch vụ vì nói rõ worker phải kiểm tra số dòng được chèn trước khi gửi, đối chiếu log với mốc 30 giây rõ hơn và có danh sách việc cần kiểm tra để áp dụng, dù B gọn hơn và phần cuối của A có lặp lại vài ý."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.060439400000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B giúp lập trình viên backend áp dụng được nhanh hơn nhờ giải thích rõ dòng thời gian 30 giây, nhắc worker phải kiểm tra số dòng được chèn, và kết bằng danh sách việc cần làm cho hệ thống tương tự, dù dài hơn A một chút."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.060655400000000005,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B nêu nguyên nhân ngay từ đầu và cho người vận hành backend nhiều thứ dùng được hơn (kiểm tra số dòng được chèn, lưu ý thiếu send_ok chưa chắc là chưa gửi, danh sách việc cần rà soát), dù dài hơn A một chút."
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0673474,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai bản đều đúng và đủ dữ kiện, nhưng A nêu nguyên nhân (thời gian ẩn 30 giây ngắn hơn thời gian gửi) ngay từ đầu và cho lập trình viên backend thêm chỉ dẫn dùng được ngay, như dựa vào số dòng được chèn, lưu ý khi thiếu send_ok và danh sách việc cần kiểm tra, còn B gọn hơn nhưng để nguyên nhân đến giữa bài."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0357274,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions are accurate and complete, but A names the cause and fix direction before the failed attempts, quantifies the round-trip waiting at roughly 13 seconds, and ends with a reusable rule to count queries before changing hardware or adding parallelism, so a backend developer gets the lesson faster and more fully despite B being slightly tighter."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0356434,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B names the fix near the top, labels each attempt with its own heading, quantifies the round-trip wait (about 13 seconds) and ends with a reusable lesson, so a backend developer gets the cause and the takeaway faster than in A, which puts the parallel run under a heading about the bigger database."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0585834,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B nêu nguyên nhân (thời gian ẩn 30 giây so với lần gửi tới 48 giây) ngay từ đầu, giải thích đoạn log rõ hơn và rút ra bài học áp dụng được cho người vận hành queue, dù dòng cuối về 300 phòng khám là thừa."
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0659794,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A nêu nguyên nhân (thời gian ẩn 30 giây so với lần gửi tới 48 giây) ngay từ đầu, giải thích rõ đoạn log khớp với mốc 30 giây và rút ra lời khuyên áp dụng được cho backend, nên phục vụ người đọc nhanh và đầy đủ hơn B dù có một dòng quảng bá thừa ở cuối."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
     }
   },
   "claude_version": "2.1.319"

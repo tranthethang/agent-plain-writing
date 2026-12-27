@@ -292,6 +292,211 @@
       "case": "tech-blog-incident-messy-vi",
       "repeat": 1,
       "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0583314,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A nêu nguyên nhân (queue ẩn message 30 giây trong khi gửi có lúc mất tới 48 giây) ngay ở phần mở đầu và giải thích rõ hơn vì sao mức 120 giây chưa đủ và vì sao lời nhắc bị mất, nên lập trình viên backend nắm được điều cần biết nhanh hơn, dù B có thêm lời khuyên hữu ích ở cuối."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0582874,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B nêu nguyên nhân (queue ẩn message 30 giây trong khi gửi có lúc mất 48 giây) ngay phần đầu và giải thích rõ hơn vì sao khóa duy nhất chặn được cả hai đường gây trùng và vì sao lời nhắc bị mất không được gửi lại, nên lập trình viên backend nắm được điều cần biết nhanh và đầy đủ hơn."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.057947399999999996,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng A nêu ngay nguyên nhân (queue giao lại message sau 30 giây) ở tiêu đề và đoạn mở đầu, đồng thời giải thích rõ hơn vì sao lời nhắc bị mất và idempotency key là gì, nên lập trình viên backend nắm được điều cần biết nhanh hơn."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0631954,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B nêu nguyên nhân (gửi quá 30 giây nên queue giao lại message) ngay ở tiêu đề và đoạn mở đầu, đồng thời giải thích rõ hơn vì sao mức 120 giây chưa đủ và vì sao lời nhắc bị mất không được gửi lại, nên lập trình viên backend nắm được bài học nhanh hơn."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0346034,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B gives the cause and the fix in its opening paragraph and has a separate, clearly labelled section for each failed attempt, so a backend developer gets the main lesson immediately, while A holds the cause back until midway and places the parallel run under a heading about the bigger database."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0345354,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but A states the cause (one query per order) and the fix in the opening paragraph and gives the parallel attempt its own heading, so a backend developer gets the lesson at once, while B delays the cause until the middle and files the parallel run under a heading about a bigger database."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.035447400000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B gives the cause and the fix in its opening paragraph and adds a clearly labelled batching sketch plus an explanation of the gap between total and db_time, so a backend developer gets the usable lesson sooner and more fully."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0411234,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but A states the cause (one query per order) and the fix (1,000 orders per query) in its opening paragraph and shows how the batching loop works, so a backend developer gets the usable lesson sooner than in B, which withholds the cause until midway despite its helpful practical advice."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0349474,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B states the root cause and the batching fix in its opening paragraph and makes the 40-minute lateness explicit, so a backend developer gets the main lesson sooner, along with the transferable advice to count queries when each one looks fast."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0347514,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions are accurate and complete, but A states the root cause and the fix in its opening paragraph and makes the 40-minute lateness explicit, so a backend developer gets the key lesson faster, while B delays the cause until the fourth section."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
     }
   },
   "claude_version": "2.1.319"
