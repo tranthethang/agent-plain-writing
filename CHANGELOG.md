@@ -25,7 +25,9 @@
 
 - Two `tech-blog` eval stories in `vi`, `en` and `ja`: an incident and a speedup.
 
-No Vietnamese post was among the sources. No eval has measured these rules yet.
+No Vietnamese post was among the sources.
+
+Run `v7` measured these rules on two new stories. One human preferred the skill over no skill in 7 of 12 pairs, with 4 losses and 1 tie. That is just below our "keep" limit. An AI judge preferred `3.0.0` over `2.0.0` in 14 of 18 pairs. See `evidence/v7/README.md`.
 
 ## 2.0.0
 
