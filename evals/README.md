@@ -21,7 +21,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
    ```
    You get `<case>.none.1.md`, `<case>.skills.1.md` and `run-meta.json`, which holds the cost of each call.
 
-2. Write the cases you want, three times each. Without `--cases`, all 42 cases run:
+2. Write the cases you want, three times each. Without `--cases`, all 30 cases run:
    ```bash
    python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run> --repeats 3
    ```
@@ -87,13 +87,13 @@ For `api-design`, `score.py` also reports `tbd_ids`, `tbd_without_question`, `tb
 
 | Cases | Brief |
 |---|---|
-| `<type>-<lang>`, `api-design-speed-<lang>` (18) | A clean summary with subsections |
-| `<type>-messy-<lang>`, `api-design-parcel-messy-<lang>` (21) | Unsorted notes with repeats, side topics and traps |
+| `<type>-<lang>` (12) | A clean summary with subsections |
+| `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
 
 Each file has these parts:
 
-- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `api-design`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `short_brief: true` checks length against `length_short`, and `mode: rewrite` marks a reply to rewrite.
+- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `short_brief: true` checks length against `length_short`, and `mode: rewrite` marks a reply to rewrite.
 - A `# SIMULATED DATA` heading.
 - `## Audience`: the reader.
 - `## Brief`: all that the writer sees, together with `## Audience`.
@@ -101,7 +101,7 @@ Each file has these parts:
 
 ## Add a case from a real brief
 
-1. Copy a matching case (`tech-blog-*.md`, `essay-*.md`, `api-design-*.md`, `user-guide-*.md`, or `common-*.md`).
+1. Copy a matching case (`tech-blog-*.md`, `essay-*.md`, `user-guide-*.md`, or `common-*.md`).
 2. Remove personal data and customer names.
 3. Set `lang`, `type`, and `non_tech` in the frontmatter.
 4. Fill `## Audience`, `## Brief`, and `## Facts` with exact numbers and names. Every fact under `## Facts` must also be in `## Brief`.

@@ -31,7 +31,6 @@ LISTS = ("claims_a", "claims_b", "missing_a", "missing_b")
 # What a type allows on purpose, so the judge does not count it as an error.
 TYPE_NOTES = {
     "essay": "- This is a personal essay. Implied detail and the narrator's inner thoughts are allowed. Do not list them.\n",
-    "api-design": "- This is an API spec. An open question about a detail the brief does not give is allowed, in plain words or marked `TBD-n`. Do not list it.\n",
 }
 
 

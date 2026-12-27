@@ -28,7 +28,7 @@ CASES_DIR = EVALS_DIR / "cases"
 EVIDENCE_DIR = ROOT / "evidence"
 
 LANG_NAMES = {"vi": "Vietnamese", "en": "English", "ja": "Japanese"}
-TYPES = ("tech-blog", "essay", "api-design", "user-guide", "common")
+TYPES = ("tech-blog", "essay", "user-guide", "common")
 SKILL_PREFIX = "agent-plain-writing-"
 SKILL_NAMES = tuple(SKILL_PREFIX + t for t in TYPES)
 

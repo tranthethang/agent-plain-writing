@@ -1,8 +1,8 @@
 [
-  {"id": "R01", "lang": "en", "expect": "agent-plain-writing-api-design", "request": "We're adding DELETE /v1/carts/{cart_id}. The owner may delete it, anyone else gets 403. Put together what backend and testers need before coding."},
-  {"id": "R02", "lang": "vi", "expect": "agent-plain-writing-api-design", "request": "Mình sắp làm GET /users/{id}/orders, chỉ admin hoặc chính chủ được gọi, sai quyền trả 403. Viết đặc tả cho dev và tester bám theo."},
-  {"id": "R03", "lang": "ja", "expect": "agent-plain-writing-api-design", "request": "POST /v1/coupons/apply を作ります。期限切れは410、存在しないコードは404です。実装前にチームで合意できる仕様をまとめて。"},
-  {"id": "R04", "lang": "en", "expect": "agent-plain-writing-api-design", "request": "Document the PATCH /projects/{id} route: only name and color can change, name max 80 characters, 404 for a missing project."},
+  {"id": "R01", "lang": "en", "expect": "none", "request": "We're adding DELETE /v1/carts/{cart_id}. The owner may delete it, anyone else gets 403. Put together what backend and testers need before coding."},
+  {"id": "R02", "lang": "vi", "expect": "none", "request": "Mình sắp làm GET /users/{id}/orders, chỉ admin hoặc chính chủ được gọi, sai quyền trả 403. Viết đặc tả cho dev và tester bám theo."},
+  {"id": "R03", "lang": "ja", "expect": "none", "request": "POST /v1/coupons/apply を作ります。期限切れは410、存在しないコードは404です。実装前にチームで合意できる仕様をまとめて。"},
+  {"id": "R04", "lang": "en", "expect": "none", "request": "Document the PATCH /projects/{id} route: only name and color can change, name max 80 characters, 404 for a missing project."},
   {"id": "R05", "lang": "en", "expect": "agent-plain-writing-user-guide", "request": "Our gym members keep asking how to freeze their membership in the app: Profile, then Membership, then Pause. Write something they can follow."},
   {"id": "R06", "lang": "vi", "expect": "agent-plain-writing-user-guide", "request": "Khách của tiệm không biết đổi giờ hẹn trên app: vào Lịch của tôi, chọn lịch hẹn, bấm Đổi giờ. Viết sao cho khách đọc là làm được."},
   {"id": "R07", "lang": "ja", "expect": "agent-plain-writing-user-guide", "request": "高齢の会員向けに、アプリで予約を取り消すやり方を書いて。「予約一覧」を開き、予約を選んで「取り消す」を押します。"},

@@ -36,7 +36,7 @@ class JudgeTest(unittest.TestCase):
         patch = mock.patch.object(run_arms, "EVIDENCE_DIR", self.evidence)
         patch.start()
         self.addCleanup(patch.stop)
-        self.make_run(["common-en", "common-rewrite-en", "essay-en", "tech-blog-en", "user-guide-en", "api-design-en"])
+        self.make_run(["common-en", "common-rewrite-en", "essay-en", "tech-blog-en", "user-guide-en"])
 
     def make_run(self, cases):
         run = self.evidence / "r1"
@@ -64,9 +64,9 @@ class JudgeTest(unittest.TestCase):
     def test_consistent_winner_maps_back_to_the_arm(self):
         code, judge, _ = self.run_main(prefers("BETTER"))
         self.assertEqual(code, 0)
-        self.assertEqual(judge.call_count, 12)
+        self.assertEqual(judge.call_count, 10)
         groups = self.load("summary.json")["groups"]
-        self.assertEqual(sorted(groups), ["api-design", "common", "common-rewrite", "essay", "tech-blog", "user-guide"])
+        self.assertEqual(sorted(groups), ["common", "common-rewrite", "essay", "tech-blog", "user-guide"])
         for row in groups.values():
             self.assertEqual((row["wins"], row["losses"], row["ties"], row["order_disagreements"]), (1, 0, 0, 0))
             self.assertEqual(row["claim_errors"], {"none": 1, "skills": 0})
@@ -88,12 +88,12 @@ class JudgeTest(unittest.TestCase):
     def test_invalid_json_is_retried_once_then_recorded_as_error(self):
         code, judge, _ = self.run_main(lambda *a, **k: ("not json", 0.01))
         self.assertEqual(code, 1)
-        self.assertEqual(judge.call_count, 24)
+        self.assertEqual(judge.call_count, 20)
         row = self.load("summary.json")["groups"]["essay"]
         self.assertEqual((row["errors"], row["ties"]), (1, 0))
 
         code, judge, _ = self.run_main(prefers("BETTER"))  # a resumed run judges the errors again
-        self.assertEqual((code, judge.call_count), (0, 12))
+        self.assertEqual((code, judge.call_count), (0, 10))
 
     def test_one_bad_reply_then_a_good_one(self):
         replies = iter(["oops", "```json\n" + reply("tie") + "\n```"])
@@ -120,13 +120,13 @@ class JudgeTest(unittest.TestCase):
                          "banned", "violation", "baseline", "arm "):
                 self.assertNotIn(term, prompt, f"{doc_type}: {term}")
 
-    def test_api_design_prompt_allows_both_forms_of_open_question(self):
+    def test_only_the_essay_prompt_allows_inner_thoughts(self):
         blank = {"audience": "", "brief": "", "facts": ""}
-        allowed = "An open question about a detail the brief does not give is allowed, in plain words or marked `TBD-n`."
+        allowed = "Implied detail and the narrator's inner thoughts are allowed."
         for doc_type in run_arms.TYPES:
             with self.subTest(type=doc_type):
                 prompt = jp.render_prompt({**blank, "type": doc_type}, "", "")
-                self.assertEqual(allowed in prompt, doc_type == "api-design")
+                self.assertEqual(allowed in prompt, doc_type == "essay")
 
     def test_placeholder_inside_an_output_is_not_expanded(self):
         prompt = jp.render_prompt(jp.load_case("common-en"), "keep {{FACTS}} here", "b")
@@ -141,7 +141,7 @@ class JudgeTest(unittest.TestCase):
     def test_dry_run_makes_no_call(self):
         code, judge, out = self.run_main(prefers("BETTER"), "--dry-run")
         self.assertEqual((code, judge.call_count), (0, 0))
-        self.assertIn("12 call(s)", out)
+        self.assertIn("10 call(s)", out)
 
     def test_thresholds_give_each_skill_a_result(self):
         rules = jp.load_thresholds()

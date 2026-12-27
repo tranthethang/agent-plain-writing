@@ -84,7 +84,7 @@ class TriggerRunTest(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def run_main(self, mode, *extra, run="r1"):
-        argv = ["--model", "claude-t", "--run", run, "--ids", "R01", "--repeats", "1", *extra]
+        argv = ["--model", "claude-t", "--run", run, "--ids", "R05", "--repeats", "1", *extra]
         with mock.patch.dict(os.environ, {"FAKE_MODE": mode}), \
                 redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             code = run_triggers.main(argv)
@@ -92,15 +92,15 @@ class TriggerRunTest(unittest.TestCase):
         return code, json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
     def test_right_skill(self):
-        code, data = self.run_main("agent-plain-writing-api-design")
+        code, data = self.run_main("agent-plain-writing-user-guide")
         self.assertEqual(code, 0)
         row = data["results"][0]
         self.assertEqual((row["hit"], row["cost_usd"]), (True, None))
-        self.assertEqual(data["summary"]["agent-plain-writing-api-design"]["hit_rate"], 1.0)
+        self.assertEqual(data["summary"]["agent-plain-writing-user-guide"]["hit_rate"], 1.0)
 
     def test_wrong_skill(self):
         _, data = self.run_main("agent-plain-writing-common")
-        group = data["summary"]["agent-plain-writing-api-design"]
+        group = data["summary"]["agent-plain-writing-user-guide"]
         self.assertEqual((group["hit_rate"], group["wrong"]), (0.0, {"agent-plain-writing-common": 1}))
 
     def test_no_skill_and_false_trigger(self):
@@ -113,7 +113,7 @@ class TriggerRunTest(unittest.TestCase):
     def test_failed_call_is_an_error_and_is_retried(self):
         code, data = self.run_main("fail")
         self.assertEqual(code, 1)
-        self.assertEqual(data["summary"]["agent-plain-writing-api-design"], {
+        self.assertEqual(data["summary"]["agent-plain-writing-user-guide"], {
             "calls": 0, "hits": 0, "errors": 1, "wrong": {}, "hit_rate": None})
         code, data = self.run_main("noskill")
         self.assertEqual((code, len(data["results"]), data["results"][0]["status"]), (0, 1, "ok"))
@@ -124,7 +124,7 @@ class TriggerRunTest(unittest.TestCase):
         code, data = self.run_main("agent-plain-writing-tech-blog", "--ids", "R13")
         self.assertEqual(code, 1)
         by_id = {r["id"]: r["status"] for r in data["results"]}
-        self.assertEqual(by_id, {"R01": "error", "R13": "ok"})
+        self.assertEqual(by_id, {"R05": "error", "R13": "ok"})
 
     def test_dry_run_makes_no_file(self):
         self.assertEqual(self.run_main("fail", "--dry-run"), (0, None))
