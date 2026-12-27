@@ -23,6 +23,20 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 ## Runs
 
+### `v6/`
+
+A trigger eval only: 31 requests that name no skill, three times each, run on 2026-12-27 with version `2.0.0`. The model is `claude-sonnet-5-6`. See [v6/README.md](v6/README.md).
+
+| Expected | Hits |
+|---|---|
+| No skill, API spec requests | 12 of 12 |
+| No skill, other requests | 30 of 30 |
+| `common` | 14 of 15 |
+| `user-guide` | 11 of 12 |
+| `essay`, `tech-blog` | 24 of 24 |
+
+Limits: a small set of simulated requests and one model. This run does not measure writing quality.
+
 ### `v5/`
 
 One new messy `api-design` story in three languages, three arms and three repeats, run on 2026-12-26. The arms are no skill, version `1.1.0` and version `1.2.0`. The models are the same as in `v3`. See [v5/README.md](v5/README.md).
