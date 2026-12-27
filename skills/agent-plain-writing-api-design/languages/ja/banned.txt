@@ -41,14 +41,12 @@
 かもしれません
 # Pending native review: moved from [all].
 強力な
-# Pending native review: moved from [api-design].
-[warn,api-design]
+# Pending native review: vague words that only warn in common.
+[warn,common]
 安全に
-[api-design]
 適切
 適宜
 必要に応じて
-など
 迅速
 容易に
 柔軟

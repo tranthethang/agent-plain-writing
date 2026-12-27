@@ -57,24 +57,38 @@ class WarnScopeTests(unittest.TestCase):
         "vi": (["hạng mục"], "phù hợp"),
         "ja": (["強力な"], "安全に"),
     }
+    VAGUE = {
+        "en": ["appropriate", "as needed", "if necessary", "etc.", "quickly", "easily", "flexible",
+               "efficient", "user-friendly"],
+        "vi": ["thích hợp", "nếu cần", "v.v", "nhanh chóng", "dễ dàng", "linh hoạt", "hiệu quả"],
+        "ja": ["適切", "適宜", "必要に応じて", "迅速", "容易に", "柔軟", "効率的"],
+    }
 
     def test_moved_phrases_only_warn(self):
-        for lang, (plain, api) in self.MOVED.items():
-            for phrase, doc_type in [(p, "common") for p in plain] + [(api, "api-design")]:
-                r = run_checker(f"X {phrase} X.", lang, doc_type)
+        for lang, (plain, typed) in self.MOVED.items():
+            for phrase in plain + [typed]:
+                r = run_checker(f"X {phrase} X.", lang, "common")
                 self.assertEqual(r.returncode, 0, f"{phrase}\n{r.stdout}")
                 self.assertIn(f'Ambiguous phrase "{phrase}"', r.stdout)
 
     def test_typed_warning_is_silent_for_other_types(self):
-        for lang, (_, api) in self.MOVED.items():
-            r = run_checker(f"X {api} X.", lang, "common")
-            self.assertNotIn(f'"{api}"', r.stdout, lang)
+        for lang, (_, typed) in self.MOVED.items():
+            r = run_checker(f"X {typed} X.", lang, "user-guide")
+            self.assertNotIn(f'"{typed}"', r.stdout, lang)
+
+    def test_vague_words_only_warn_in_common(self):
+        for lang, phrases in self.VAGUE.items():
+            for phrase in phrases:
+                r = run_checker(f"X {phrase} X.", lang, "common")
+                self.assertEqual(r.returncode, 0, f"{phrase}\n{r.stdout}")
+                self.assertIn(f'Ambiguous phrase "{phrase}"', r.stdout)
+        self.assertNotIn("など", run_checker("x", "ja", "common", "--rules").stdout)
 
     def test_rules_list_moved_phrases_under_warn(self):
-        for lang, (plain, api) in self.MOVED.items():
-            out = run_checker("x", lang, "api-design", "--rules").stdout
+        for lang, (plain, typed) in self.MOVED.items():
+            out = run_checker("x", lang, "common", "--rules").stdout
             banned, warn = out.split("\nwarn (")
-            for phrase in plain + [api]:
+            for phrase in plain + [typed]:
                 self.assertIn(f"- {phrase}", warn, lang)
                 self.assertNotIn(f"- {phrase} ->", banned, lang)
                 self.assertNotIn(f"- {phrase}\n", banned, lang)

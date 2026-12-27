@@ -25,7 +25,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | như chúng ta đã biết | (bỏ) | |
 | bên cạnh đó, ngoài ra *(warn)* | (bỏ) hoặc dùng tiêu đề mục | Tránh mở đầu câu liên tục |
 | hạng mục *(warn)* | việc, mục | |
-| brief không, brief chưa, trong brief, theo brief | nói thẳng sự việc; trong spec thì viết thành câu hỏi còn mở; nếu không thì bỏ ý đó. Người đọc chưa từng thấy brief | "Brief chưa nêu mức hoàn tiền." → "Mức hoàn tiền là bao nhiêu?" ở mục Câu hỏi còn mở |
+| brief không, brief chưa, trong brief, theo brief | nói thẳng sự việc, hoặc bỏ ý đó. Người đọc chưa từng thấy brief | "Brief chưa nêu mức hoàn tiền." → (bỏ) |
 | then chốt, vượt trội, đột phá, đáng kinh ngạc | số liệu hoặc chi tiết cụ thể từ nguồn, hoặc bỏ | |
 | minh chứng cho, không thể phủ nhận | nói thẳng sự việc | |
 | thực sự, cực kỳ | bỏ, hoặc dùng con số từ nguồn | |
@@ -36,16 +36,16 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 | nâng tầm, kiến tạo, khai phá, hiện thực hóa, góp phần *(warn)* | động từ cụ thể (tạo, mở, giúp, làm) | |
 | an toàn *(warn)* | tiêu chí đo được | Giữ cảnh báo vì hay gặp trong cụm như "khóa an toàn" |
 
-## Từ mơ hồ trong API design
+## Từ mơ hồ trong common
 
 | Từ | Thay bằng |
 |---|---|
-| phù hợp *(warn)*, thích hợp | điều kiện cụ thể |
-| nếu cần | điều kiện cụ thể, hoặc một câu hỏi còn mở trong spec |
-| v.v., và các thứ | liệt kê đủ, hoặc trỏ tới phụ lục |
-| nhanh chóng, dễ dàng | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, viết câu hỏi còn mở trong spec, hoặc bỏ từ |
-| linh hoạt | nói cấu hình được gì, bằng cách nào |
-| hiệu quả | tiêu chí đo được |
+| phù hợp, thích hợp *(warn)* | điều kiện cụ thể |
+| nếu cần *(warn)* | điều kiện cụ thể, hoặc bỏ cụm này |
+| v.v., và các thứ *(warn)* | liệt kê đủ, hoặc bỏ cụm này |
+| nhanh chóng, dễ dàng *(warn)* | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, hoặc bỏ từ |
+| linh hoạt *(warn)* | nói cấu hình được gì, bằng cách nào |
+| hiệu quả *(warn)* | tiêu chí đo được |
 
 ## Từ hay gặp trong user guide
 
@@ -78,5 +78,5 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 
 - Script không khớp cụm nằm trong ngoặc kép trên cùng một dòng. Với `user-guide`, script bỏ qua cả chữ in đậm, ví dụ tên nút.
 - Cụm bị cấm vẫn dùng được khi **trích nguyên văn** hoặc khi nó là tên riêng.
-- Cấm cụm không có nghĩa là cấm ý. Ý "hệ thống nhanh" vẫn cần. Chỉ kèm con số khi nguồn có số. Nếu không, tả chi tiết nhìn thấy được, viết câu hỏi còn mở trong spec, hoặc bỏ từ.
+- Cấm cụm không có nghĩa là cấm ý. Ý "hệ thống nhanh" vẫn cần. Chỉ kèm con số khi nguồn có số. Nếu không, tả chi tiết nhìn thấy được hoặc bỏ từ.
 - Thấy mình lặp một cụm từ ba lần trong bài, thay hai lần.

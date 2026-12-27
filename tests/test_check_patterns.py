@@ -91,8 +91,8 @@ class PatternCheckTests(unittest.TestCase):
         r_ok = run_checker("Khách hàng quý mến.", "vi")
         self.assertEqual(r_ok.returncode, 0, r_ok.stdout + r_ok.stderr)
 
-    def test_vi_an_toan_is_warn_only_in_api_design(self):
-        r = run_checker("Khóa an toàn đã hết hạn.", "vi", "api-design")
+    def test_vi_an_toan_is_warn_only(self):
+        r = run_checker("Khóa an toàn đã hết hạn.", "vi", "common")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('Ambiguous phrase "an toàn"', r.stdout)
 

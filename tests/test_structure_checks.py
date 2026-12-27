@@ -80,7 +80,6 @@ class ApiDesignTests(unittest.TestCase):
 
     def test_words_and_diagram(self):
         self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
-        self.assert_issue("The system handles this in the appropriate way.\n", "appropriate")
         r = run("The API saves it.\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```\n", "api-design")
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("Mermaid block has only 2 node(s)", r.stdout)

@@ -55,9 +55,8 @@ hiện thực hóa
 góp phần
 an toàn
 hạng mục
-[warn,api-design]
+[warn,common]
 phù hợp
-[api-design]
 thích hợp
 nếu cần
 v.v
