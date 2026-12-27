@@ -153,9 +153,9 @@ This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lan
 
 | Language | Unit                | `tech-blog` | `essay` | `user-guide` | `common` |
 | -------- | ------------------- | ----------- | ------- | ------------ | -------- |
-| `vi`     | syllables (_tiếng_) | 28 / 3      | 40 / 6  | 16 / 3       | 28 / 3   |
-| `en`     | words               | 20 / 3      | 30 / 6  | 12 / 3       | 20 / 3   |
-| `ja`     | characters (字)     | 60 / 3      | 80 / 6  | 40 / 3       | 60 / 3   |
+| `vi`     | syllables (_tiếng_) | 28 / 6      | 40 / 6  | 16 / 3       | 28 / 3   |
+| `en`     | words               | 20 / 6      | 30 / 6  | 12 / 3       | 20 / 3   |
+| `ja`     | characters (字)     | 60 / 6      | 80 / 6  | 40 / 3       | 60 / 3   |
 
 For `tech-blog`, the length ceiling is 600 to 800 words (`300–500` short) for `vi` and `en`. For `ja`, it is 1500 to 2000 字 (`750–1250` short). Other types have no length range.
 

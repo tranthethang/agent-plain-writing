@@ -112,12 +112,11 @@ python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type user-guide 
 - `--lang`: `vi`, `en`, `ja` (optional if `default_lang` is in `PLAIN-WRITING.md`). `--type`: `user-guide` (defaults to `default_type` or `common`).
 - `--rules`: print compact limits, pattern thresholds, and active banned/warn phrases for `(lang, type)` and exit `0`.
 - `--scaffold`: print a localized skeleton for `user-guide` and exit `0` (exits `2` for other types).
-- `--short-brief`: use `length_short` (only `tech-blog` has it).
 - `--source <path>`: flag numeric tokens in the draft absent from the source brief (exits `2` if missing).
 - `--non-tech`: limit jargon for readers outside the field.
 - `--config <path>`: path to `PLAIN-WRITING.md` (default: search current folder and parents up to `.git`).
 - Units: Vietnamese counts syllables (`tiếng`), English counts words, Japanese counts characters (`字`).
-- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, text length, and type-specific structure (`user-guide` steps/troubleshooting, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
+- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, and type-specific structure (`user-guide` steps/troubleshooting, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
 
 ## References (read only when needed)
 
@@ -137,7 +136,7 @@ One voice: **clear, concrete, natural cadence.**
 - **Jargon (reader outside the field)**: `terms` or `non_tech_terms` in `profile.json`. Explain each term in one sentence, or replace it with an everyday word.
 - **Examples and metaphors**: One example per section. No metaphors or analogies; describe the thing in literal terms.
 - **Evaluative adjectives** ("great", "powerful", "beautiful"): Replace with a number from the source or a visible detail. If the source has no number, add none.
-- **Length**: `length` in `profile.json` is a ceiling, under the type's length policy. The checker warns only above it; a shorter text is fine. Never pad to reach it. Never more than 10% over.
+- **No padding**: a short text is fine. Never pad it to look complete.
 - **Nothing added beyond the source**: keep human context, reasoning, and reactions grounded in the brief. In a guide, write `TBD-n <specific question>` or ask.
 
 # User guide (manual)

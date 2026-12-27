@@ -5,11 +5,10 @@ The numbers live in `profile.json`. This file explains how to use them.
 ## Unit
 
 - The script counts **words** (letters and digits, with internal hyphens and apostrophes).
-- `length` in `profile.json` is counted in words.
 
 ## Limits and voice
 
-Every number (sentence, paragraph, length, jargon) lives in `profile.json`. This file does not repeat them.
+Every number (sentence, paragraph, jargon) lives in `profile.json`. This file does not repeat them.
 Voice, speaker and structure are set by the type section of `SKILL.md`. The language adds only its forms:
 
 - Pronouns: "I" and "you". Contractions ("don't", "it's") are a register choice that the type file makes.

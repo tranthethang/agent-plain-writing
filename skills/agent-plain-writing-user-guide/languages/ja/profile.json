@@ -30,9 +30,9 @@
     "negative_parallel": "だけでなく[^。！？\\n]{1,60}も"
   },
   "types": {
-    "tech-blog":  {"sentence": 60,   "paragraph": 3,    "length": [1500, 2000], "length_short": [750, 1250], "terms": null},
-    "essay":      {"sentence": 80,   "paragraph": 6,    "length": null,         "terms": null},
-    "user-guide": {"sentence": 40,   "paragraph": 3,    "length": null,         "terms": 3, "steps": 7},
-    "common":     {"sentence": 60, "paragraph": 3, "length": null, "terms": null}
+    "tech-blog":  {"sentence": 60,   "paragraph": 6,    "terms": null},
+    "essay":      {"sentence": 80,   "paragraph": 6,    "terms": null},
+    "user-guide": {"sentence": 40,   "paragraph": 3,    "terms": 3, "steps": 7},
+    "common":     {"sentence": 60, "paragraph": 3, "terms": null}
   }
 }

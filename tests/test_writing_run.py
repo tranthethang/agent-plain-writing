@@ -155,9 +155,16 @@ class EnforcedCheckTests(unittest.TestCase):
         (run_dir / "40-final.md").write_text(CLEAN, encoding="utf-8")
         config = self.root / "PLAIN-WRITING.md"
         config.write_text('```plain-writing\n{"banned": ["restarted"]}\n```\n', encoding="utf-8")
-        r = run_cli("done", str(run_dir), "--non-tech", "--short-brief", "--config", str(config))
+        r = run_cli("done", str(run_dir), "--non-tech", "--config", str(config))
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn('Banned phrase "restarted"', r.stderr)
+
+    def test_short_brief_option_is_gone(self):
+        run_dir = self.new_run()
+        for command in (("done", str(run_dir)), ("stage", str(run_dir), "review")):
+            r = run_cli(*command, "--short-brief")
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("--short-brief", r.stderr)
 
     def test_review_returns_the_checker_code(self):
         run_dir = self.new_run()

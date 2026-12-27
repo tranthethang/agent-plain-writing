@@ -8,11 +8,10 @@ The numbers live in `profile.json`. This file explains how to use them.
 
 - The script counts **characters (字)**: every character except punctuation, spaces and control characters.
 - Sentences are split at `。` `！` `？`.
-- `length` in `profile.json` is counted in characters.
 
 ## Limits and voice
 
-Every number (sentence, paragraph, length, jargon) lives in `profile.json`. This file does not repeat them.
+Every number (sentence, paragraph, jargon) lives in `profile.json`. This file does not repeat them.
 Voice, speaker and structure are set by the type section of `SKILL.md`. This file adds only the Japanese forms below.
 
 ## Register (文体)

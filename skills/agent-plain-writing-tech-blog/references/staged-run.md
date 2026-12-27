@@ -16,6 +16,6 @@ Start with `new`, and record the reader, goal, and source facts in `00-brief.md`
 4. **Final (`40-final.md`).** Write the revised text. Run `python3 <skill-dir>/scripts/check_style.py <run folder>/40-final.md --lang <lang> --type <type> --source <run folder>/00-brief.md` until it is clean, then run `done <run>`. It checks `40-final.md` and closes the run only when the text is clean.
 
 - `review` and `done` return the checker code, so act on it as in the "Check and fix" step of `SKILL.md`. They also exit `2` when the file to check is missing or empty.
-- `done` accepts `--non-tech`, `--short-brief`, and `--config`, and passes them to the checker.
+- `done` accepts `--non-tech` and `--config`, and passes them to the checker.
 - `stage <run> review --no-run --file <file> --lang <lang> --type <type>` checks the file and returns the checker code, but writes no file and no log. `<run>` can be any word. With `new`, `done`, and the other stages, `--no-run` does nothing except print a line.
 - `status <run>` shows the current stage.

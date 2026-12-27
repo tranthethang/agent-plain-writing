@@ -30,9 +30,9 @@
     "negative_parallel": "\\bnot\\s+(?:just|only)\\b[^.!?;\\n]{1,80}(?:,\\s*it'?s\\b|,\\s*it\\s+is\\b|\\bbut\\b)"
   },
   "types": {
-    "tech-blog":  {"sentence": 20,   "paragraph": 3,    "length": [600, 800], "length_short": [300, 500], "terms": null},
-    "essay":      {"sentence": 30,   "paragraph": 6,    "length": null,       "terms": null},
-    "user-guide": {"sentence": 12,   "paragraph": 3,    "length": null,       "terms": 3, "steps": 7},
-    "common":     {"sentence": 20, "paragraph": 3, "length": null, "terms": null}
+    "tech-blog":  {"sentence": 20,   "paragraph": 6,    "terms": null},
+    "essay":      {"sentence": 30,   "paragraph": 6,    "terms": null},
+    "user-guide": {"sentence": 12,   "paragraph": 3,    "terms": 3, "steps": 7},
+    "common":     {"sentence": 20, "paragraph": 3, "terms": null}
   }
 }

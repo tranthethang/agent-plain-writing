@@ -103,12 +103,11 @@ python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type {{type}} --
 - `--lang`: `vi`, `en`, `ja` (optional if `default_lang` is in `PLAIN-WRITING.md`). `--type`: `{{type}}` (defaults to `default_type` or `common`).
 - `--rules`: print compact limits, pattern thresholds, and active banned/warn phrases for `(lang, type)` and exit `0`.
 - `--scaffold`: print a localized skeleton for `user-guide` and exit `0` (exits `2` for other types).
-- `--short-brief`: use `length_short` (only `tech-blog` has it).
 - `--source <path>`: flag numeric tokens in the draft absent from the source brief (exits `2` if missing).
 - `--non-tech`: limit jargon for readers outside the field.
 - `--config <path>`: path to `PLAIN-WRITING.md` (default: search current folder and parents up to `.git`).
 - Units: Vietnamese counts syllables (`tiếng`), English counts words, Japanese counts characters (`字`).
-- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, text length, and type-specific structure (`user-guide` steps/troubleshooting, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
+- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, and type-specific structure (`user-guide` steps/troubleshooting, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
 
 ## References (read only when needed)
 

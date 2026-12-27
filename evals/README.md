@@ -94,7 +94,7 @@ A number is sourced if it appears in the case. It also counts when it equals one
 
 Each file has these parts:
 
-- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `short_brief: true` checks length against `length_short`, and `mode: rewrite` marks a reply to rewrite.
+- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `mode: rewrite` marks a reply to rewrite.
 - A `# SIMULATED DATA` heading.
 - `## Audience`: the reader.
 - `## Brief`: all that the writer sees, together with `## Audience`.

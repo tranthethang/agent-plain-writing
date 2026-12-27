@@ -11,5 +11,5 @@ One voice: **clear, concrete, natural cadence.**
 - **Jargon (reader outside the field)**: `terms` or `non_tech_terms` in `profile.json`. Explain each term in one sentence, or replace it with an everyday word.
 - **Examples and metaphors**: One example per section. No metaphors or analogies; describe the thing in literal terms.
 - **Evaluative adjectives** ("great", "powerful", "beautiful"): Replace with a number from the source or a visible detail. If the source has no number, add none.
-- **Length**: `length` in `profile.json` is a ceiling, under the type's length policy. The checker warns only above it; a shorter text is fine. Never pad to reach it. Never more than 10% over.
+- **No padding**: a short text is fine. Never pad it to look complete.
 - **Nothing added beyond the source**: keep human context, reasoning, and reactions grounded in the brief. In a guide, write `TBD-n <specific question>` or ask.
