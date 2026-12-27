@@ -454,6 +454,303 @@
       "case": "tech-blog-speedup-messy-en",
       "repeat": 3,
       "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0459354,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "The pseudocode loop (chunks, query, add_to_report) is not in the brief, though it is labelled as a rough sketch"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but A labels the failed attempts clearly, quantifies the round-trip waiting (about 13 seconds for one store), gives the new finish time, and ends with a takeaway backend developers can apply, while B adds an invented code sketch and has no transferable lesson."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.045495400000000005,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but A's opening gives the problem, the cause, the exact fix and the result at once, says outright that the report ran 40 minutes past when managers open it, and shows how the 1,000-order batching loop works, while B leaves the lateness implied and spends space on a repeated result and generic advice."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0419354,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは冒頭で原因(注文ごとのクエリと往復の積み重なり)まで示し、内容を繰り返すまとめもないため、読者がより速く要点を得られる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0429154,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭で原因(注文ごとのクエリと往復の積み重ね)まで示し、内容を伝える見出しで簡潔に進むのに対し、Bは本文の繰り返しになるまとめが付き、冒頭でも往復が原因だと述べていないため、Aの方が読者は要点に早く届く。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.049731399999999995,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "コア増強を「まず」、8店舗の並列処理を「次は」と順序づけているが、ブリーフは2つの試みの前後関係を示していない"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも必要な事実をすべて正確に伝えているが、Aは往復約3 ms×4,298回で約13秒という計算で原因を裏づけ、増強の前に1単位あたりのクエリ数を数えるという自分のサービスに応用できる教訓も示すため、バックエンド開発者により役立つ。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0490634,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは往復約3 ms×4,298回で約13秒という計算で遅さの原因を裏付け、見出しで各対策の結果がすぐ分かり、まずクエリ数を数えるという自分のサービスに応用できる教訓も示しているため、バックエンド開発者により役立つ。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.042431399999999994,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭で原因(注文ごとのクエリと往復待ち)と対策の両方を示し、内容を繰り返すまとめもないため、読者がより速く要点を得られる。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0495354,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": [
+              "16コアへの増強を「最初に」、8店舗の並列処理を「次に」行ったという順序（ブリーフは2つの試みの前後関係を明示していない）"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも必要な事実をすべて正確に伝えており、Bの順序の補いは軽微で、Bは冒頭で原因（注文ごとのクエリと往復待ち）と対策を示し、内容の分かる見出しで重複するまとめもなく進むため、読者が要点に速く届く。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.061743400000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "Phần 'Rút ra cho dịch vụ của bạn' đưa ra các lời khuyên chung không có trong brief, và viết 'khách hàng lớn nhất' trong khi brief nói về cửa hàng lớn nhất"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đủ dữ kiện và tránh được các bẫy, nhưng A nêu kết quả, lý do phải lo và nguyên nhân ngay đoạn đầu rồi kể gọn theo đúng brief, còn B lặp ý về mốc giờ và thêm phần lời khuyên không có trong brief, dù phép tính 13 giây của B có ích."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0524834,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng A giúp lập trình viên backend hơn một chút nhờ phép tính 4.298 lượt × 3 ms ≈ 13 giây giải thích rõ khoảng chênh giữa db_time và total, cùng phần rút ra có thể áp dụng ngay cho dịch vụ của họ, dù B gọn hơn."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0538434,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B nêu ngay cả nguyên nhân lẫn cách sửa ở đoạn mở đầu, giải thích `$1` và kết thúc gọn, còn A thêm một mục lời khuyên phần lớn lặp lại những gì bài đã kể."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0551074,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [
+              "Đáng lẽ tôi phải xem biểu đồ này trước (lời tự đánh giá không có trong brief)"
+            ],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B giúp lập trình viên backend nhiều hơn nhờ phép tính 4.298 × 3 ms ≈ 13 giây giải thích rõ thời gian chờ và danh sách kiểm tra cuối bài có thể áp dụng ngay cho job của họ, dù bài dài hơn A một chút."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.060779400000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A giúp lập trình viên backend áp dụng được nhiều hơn: nó nói rõ job giờ xong khoảng 01:38, chỉ ra db_time chỉ chiếm 3,1 trong 16,8 giây, và kết bằng lời khuyên đếm query cho một đơn vị công việc trước khi đổi hạ tầng, dù B gọn hơn và nêu nguyên nhân ngay đoạn mở đầu."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0521874,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B giúp lập trình viên backend nhiều hơn một chút nhờ chỉ ra db_time chỉ chiếm 3,1 trong 16,8 giây, tách riêng lý do phải chia lô và kết bằng bài học áp dụng được là đếm query cho một đơn vị công việc trước khi đổi hạ tầng, dù A nêu nguyên nhân sớm hơn và gọn hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
     }
   },
   "claude_version": "2.1.319"

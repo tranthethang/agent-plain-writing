@@ -415,6 +415,339 @@
       "case": "tech-blog-incident-messy-vi",
       "repeat": 3,
       "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0364034,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": [
+              "The author says they should have opened the CPU graph first, a regret the brief does not state"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions give every key fact and avoid the traps, but A lets the reader find the fix faster with its own headed section and closes with a transferable takeaway (count queries per unit of work before changing hardware or adding concurrency), while B adds a small unsupported regret and ends without a general lesson."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0429074,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A names the fix (batching item queries) in its title, so a backend developer gets the key answer at once, while B holds back the cause and fix until midway, which its useful closing takeaway only partly offsets."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-en.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.044583399999999995,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but A serves backend developers slightly better by stating the cause in the opening, showing that about 4,300 round trips at 3 ms add up to roughly 13 seconds, giving the new finish time against the 06:00 deadline, and using headings that make each attempt easy to find."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0433514,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B states the fix in its opening paragraph, shows that round trips account for roughly 13 seconds of one store's run, and ends with a reusable diagnostic takeaway, which slightly outweighs A's tighter prose."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0471594,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "どちらも正確で漏れもないが、Aは冒頭で1,000件ずつまとめる修正まで示し、往復約3 ms×4,298回で約13秒という計算で原因を裏付け、見出しと最後の助言によって、読者が自分のサービスに応用しやすい。"
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0426794,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは往復約3 ms×4,298回≒13秒とtotalとdb_timeの差を照合して原因を裏づけ、見出しで各対策の結果がすぐ分かり、読者が自分のサービスで使える確認手順まで示している。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0517954,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "両版とも正確で必要な事実も揃っているが、Aは冒頭で結果と具体的な修正内容(注文ごとのクエリを1,000件ごとにまとめた)を示し、最後に処理単位あたりのクエリ数を数えるという読者が自分のサービスに応用できる助言を添えているため、やや長くても役に立つ。"
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0475114,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "両版とも正確で漏れもないが、Bは冒頭で注文ごとのクエリを1,000件単位にまとめたという修正内容を具体的に示し、試行・原因・修正を追いやすい見出しで分け、他のジョブにも使える確認方法まで伝えているため、まとめにやや重複があっても読者が要点を早く得られる。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.042531400000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "両版とも正確で必要な事実を網羅しているが、Bは冒頭で効いた修正（明細クエリを注文1,000件分ずつまとめる）を明示し、`$1`の説明や前後の数値比較、他のバッチにも使える確認手順まで示すため、まとめがやや重複していても、バックエンド開発者が要点を早く得て自分の環境に応用しやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0521434,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "どちらも事実は正確で漏れもないが、Bはタイトルで原因と結果を示し、ログの数値の言い直しや重複するまとめがない分、読者が原因・修正・メモリの代償と最大店舗で確認すべきという具体的な助言に早くたどり着ける。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-speedup-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.060875399999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý, nhưng B nêu nguyên nhân ngay đoạn mở đầu, cho thấy khoảng 13 trong 16,8 giây là do lượt đi về qua mạng và rút ra các bước kiểm tra mà lập trình viên backend áp dụng được ngay, dù hơi dài và lặp lại vài con số."
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.05971939999999999,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai bản đều chính xác và đầy đủ, nhưng A nêu nguyên nhân ngay đoạn mở đầu, tính ra khoảng 13 giây trong 16,8 giây là do lượt đi về qua mạng và kết bằng các bước kiểm tra mà người vận hành dịch vụ nhỏ áp dụng được ngay, dù B gọn hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0573834,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B đưa người đọc tới nguyên nhân và cách sửa nhanh hơn, ít lặp lại số liệu đã có trong log, và đặt lời khuyên thực tế (đếm query trước khi đổi máy, đo bộ nhớ đỉnh với cửa hàng lớn nhất) ngay tại chỗ liên quan, còn A thêm phần kết chủ yếu nhắc lại những gì đã nói."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.058223399999999995,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai bản đều chính xác và đủ ý, nhưng A đưa người đọc tới nguyên nhân, cách sửa và cái giá về bộ nhớ nhanh hơn, kèm lời khuyên đặt đúng chỗ (đếm query, đo bộ nhớ đỉnh với khách hàng lớn nhất), còn B lặp lại số liệu đã có trong log và thêm phần kết chủ yếu tóm tắt lại bài."
+        }
+      ],
+      "result": "skills-v2.0.0",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-speedup-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0518874,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B đưa người đọc tới nguyên nhân, cách sửa và cái giá nhanh hơn, còn A lặp lại số liệu đã có trong log và thêm một phần lời khuyên cuối bài chủ yếu nhắc lại nội dung đã kể."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0597834,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": [
+              "Nhóm \"rút ra mấy việc nên làm sớm\" từ lần này: brief không ghi nhóm đã rút ra danh sách bài học nào",
+              "Lời khuyên thử với khách hàng hoặc cửa hàng lớn nhất và theo dõi mức đỉnh bộ nhớ được trình bày như kết luận của nhóm, brief không nêu"
+            ]
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Cả hai đều đủ dữ kiện và không rơi vào bẫy nào, nhưng A nêu ngay cách sửa trong tiêu đề và kể gọn đúng những gì brief có, còn B lặp lại số liệu và thêm phần bài học gán cho nhóm mà brief không có."
+        }
+      ],
+      "result": "skills-v2.0.0",
+      "disagree": false,
+      "case": "tech-blog-speedup-messy-vi",
+      "repeat": 3,
+      "group": "tech-blog"
     }
   },
   "claude_version": "2.1.319"

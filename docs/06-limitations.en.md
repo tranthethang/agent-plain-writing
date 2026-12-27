@@ -9,9 +9,9 @@
   - Run [`v4`](../evidence/v4/README.md) tested `user-guide` again at version `1.1.0`, which continues step numbers across parts. The skill had 0 wins, 6 losses and 12 ties over two stories, so it still does not beat the model without it. One human agreed with the judge on only 6 of 10 pairs, and gave the skill 1 win, 8 losses and 1 tie.
   - Run [`v5`](../evidence/v5/README.md) tested `api-design` again at version `1.2.0`, which loosens the template. One human preferred the output without the skill in 5 of 6 pairs. The judge gave 4 wins, 3 losses and 2 ties. Neither meets the "keep" limits, so version `2.0.0` removed this skill.
   - No eval measured the writing quality of the vague-word warnings and voice rules that `common` got in version `2.0.0`.
-  - No eval has measured the new `tech-blog` rules of version `3.0.0` yet.
+  - Run [`v7`](../evidence/v7/README.md) tested `tech-blog` again at version `3.0.0`, which has new rules from real posts. One human gave the skill 7 wins, 4 losses and 1 tie. The judge gave 10 wins, 4 losses and 4 ties. Neither meets the "keep" limits.
   - The runs do not prove these effects. They have one or two simulated stories for each skill, one writer model, a judge from the same model family, and little or no human check.
-- **Passing the checker does not mean the writing is better.** In `v3`, `v4` and `v5`, every output with a skill passed the checker, and many still lost.
+- **Passing the checker does not mean the writing is better.** In `v3`, `v4`, `v5` and `v7`, every output with a skill passed the checker, and many still lost.
 - **Few automated tests.** No test calls a model, so the tests do not cover the writing itself. They cover:
   - the eval scripts and cases
   - the `TBD-n` statistics in `evals/score.py`
