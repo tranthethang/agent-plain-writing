@@ -197,7 +197,7 @@ Từ lần này, chúng tôi rút ra mấy việc nên làm sớm:
 - **Để ý những ai dùng chung database** trước khi cho job chạy song song.
 - **Thử với khách hàng hoặc cửa hàng lớn nhất**, và theo dõi mức đỉnh bộ nhớ khi chuyển sang lấy dữ liệu theo lô.
 
-Winner 1: 
+Winner 1: A
 
 ---
 
@@ -378,7 +378,7 @@ The biggest store alone takes 4 of the 38 minutes, and we haven't profiled it ye
 
 If a job spends its time on database calls, count the queries for one unit of work before changing hardware or adding concurrency. In our case, that count pointed to the problem: one query per order.
 
-Winner 2: 
+Winner 2: A
 
 ---
 
@@ -568,7 +568,7 @@ Giờ mỗi ngày chúng tôi chạy một lượt kiểm tra, liệt kê các d
 
 Tôi vẫn chưa biết nhà cung cấp có nhận idempotency key hay không. Tôi đã hỏi bộ phận hỗ trợ của họ và chưa thấy trả lời. Tôi cũng chưa đếm có bao nhiêu bệnh nhân phàn nàn.
 
-Winner 3: 
+Winner 3: B
 
 ---
 
@@ -754,7 +754,7 @@ Dù đã chia lô, job vẫn tốn bộ nhớ hơn trước: mức đỉnh tăng
 
 Trong trường hợp của tụi mình, máy lớn hơn gần như không giúp gì, còn chạy song song thì làm API dùng chung database chậm đi. Thứ chỉ ra vấn đề là một dòng log ghi số đơn, số query, thời gian database và tổng thời gian. Hãy đếm query cho một đơn vị công việc, ở đây là một cửa hàng, trước khi đổi hạ tầng.
 
-Winner 4: 
+Winner 4: B
 
 ---
 
@@ -958,7 +958,7 @@ We now run a daily check that lists rows with no `send_ok`, and someone resends 
 
 *Our platform empowers 300 clinics to deliver a world-class patient experience.*
 
-Winner 5: 
+Winner 5: B
 
 ---
 
@@ -1158,7 +1158,7 @@ The extra write adds about 4 ms per email. The bigger cost is that a worker can 
 
 We've asked the provider's support whether they accept an idempotency key (an ID sent with a request so that a repeat isn't processed twice). They haven't answered yet. We also haven't counted how many patients complained.
 
-Winner 6: 
+Winner 6: B
 
 ---
 
@@ -1352,7 +1352,7 @@ Memory use is still higher than before. The job's peak went from 210 MB to 780 M
 
 The biggest store alone takes 4 of the 38 minutes, and I haven't profiled it yet. I also don't know how much money the change saves, because I haven't checked the bill.
 
-Winner 7: 
+Winner 7: A
 
 ---
 
@@ -1530,7 +1530,7 @@ Dù đã chia lô, bộ nhớ vẫn cao hơn trước: mức đỉnh tăng từ 
 
 Nếu một job dành phần lớn thời gian để gọi database, hãy đếm số query cho một đơn vị công việc (ở đây là một cửa hàng) và so thời gian trong database với tổng thời gian. Xem cả biểu đồ CPU trước khi nâng máy. Nếu định chạy song song, hãy kiểm tra xem còn dịch vụ nào dùng chung database. Và khi gộp query, hãy thử với khách hàng lớn nhất và theo dõi mức đỉnh bộ nhớ.
 
-Winner 8: 
+Winner 8: tie
 
 ---
 
@@ -1715,7 +1715,7 @@ Lần ghi thêm tốn khoảng 4 ms mỗi email. Đáng ngại hơn, nếu worke
 
 Chúng tôi chưa biết nhà cung cấp có nhận idempotency key (mã giúp bên nhận bỏ qua request lặp) hay không. Tôi đã hỏi bộ phận hỗ trợ của họ và chưa được trả lời. Tôi cũng chưa đếm có bao nhiêu bệnh nhân phàn nàn.
 
-Winner 9: 
+Winner 9: B
 
 ---
 
@@ -1905,7 +1905,7 @@ Nếu worker chết sau khi ghi dòng đó và trước khi gửi, lời nhắc 
 
 Tôi chưa biết nhà cung cấp có nhận idempotency key không. Tôi đã hỏi bộ phận hỗ trợ của họ và chưa thấy trả lời. Tôi cũng chưa đếm có bao nhiêu bệnh nhân phàn nàn.
 
-Winner 10: 
+Winner 10: A
 
 ---
 
@@ -2092,7 +2092,7 @@ Batching still costs memory. The job's peak was 210 MB before the change and is 
 
 The biggest store alone takes 4 of the 38 minutes. I haven't profiled it, so I don't know why. I also don't know how much money the change saves, because I haven't checked the bill.
 
-Winner 11: 
+Winner 11: B
 
 ---
 
@@ -2287,4 +2287,4 @@ If you run a queue with a small service, compare its visibility timeout with how
 
 *Our platform empowers 300 clinics to deliver a world-class patient experience.*
 
-Winner 12: 
+Winner 12: A
