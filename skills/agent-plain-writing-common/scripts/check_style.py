@@ -3,7 +3,7 @@
 
 Usage:
     python3 scripts/check_style.py draft.md --lang en --type tech-blog
-    python3 scripts/check_style.py spec.md  --lang ja --type api-design
+    python3 scripts/check_style.py notice.md --lang ja --type common
     python3 scripts/check_style.py user-guide.md --lang vi --type user-guide
     python3 scripts/check_style.py post.md  --lang en --type tech-blog --non-tech
 
@@ -46,7 +46,7 @@ def load_banned(lang, doc_type):
             section = [s.strip() for s in m.group(1).split(",")]
             continue
         if "warn" in section:
-            # `[warn]` warns for every type; `[warn,api-design]` only for the named types.
+            # `[warn]` warns for every type; `[warn,common]` only for the named types.
             types = [s for s in section if s != "warn"]
             if not types or doc_type in types:
                 warns.append(line.lower())
@@ -212,69 +212,6 @@ def pattern_issues(raw, prof, doc_type="common"):
     return issues, warnings
 
 
-def _normalize_question(text):
-    """Normalize a TBD-n question by lowercasing, removing punctuation, and collapsing spaces."""
-    no_punct = "".join(
-        " " if unicodedata.category(ch).startswith("P") else ch
-        for ch in text.lower()
-    )
-    return " ".join(no_punct.split())
-
-
-def tbd_stats(text):
-    """Return TBD-n ids, ids without a question, ids in code blocks, and duplicate question groups."""
-    ids, in_code, asked = set(), set(), set()
-    by_question = {}
-    fenced = False
-    for line in text.splitlines():
-        if re.match(r"\s*(```|~~~)", line):
-            fenced = not fenced
-            continue
-        found = re.findall(r"TBD-\d+", line)
-        ids.update(found)
-        if fenced:
-            in_code.update(found)
-            continue
-        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]\s*(.*)", line)
-        if m:
-            tbd_id = m.group(1)
-            asked.add(tbd_id)
-            norm = _normalize_question(m.group(2))
-            if norm:
-                by_question.setdefault(norm, []).append(tbd_id)
-    key = lambda x: int(x.split("-")[1])
-    duplicates = [
-        sorted(set(group), key=key)
-        for group in by_question.values()
-        if len(set(group)) >= 2
-    ]
-    duplicates.sort(key=lambda g: key(g[0]))
-    return (
-        sorted(ids, key=key),
-        sorted(ids - asked, key=key),
-        sorted(in_code, key=key),
-        duplicates,
-    )
-
-
-def tbd_without_inline(text):
-    """Return TBD-n ids that have a question but appear nowhere else outside code blocks."""
-    asked, inline = set(), set()
-    fenced = False
-    for line in text.splitlines():
-        if re.match(r"\s*(```|~~~)", line):
-            fenced = not fenced
-            continue
-        if fenced:
-            continue
-        m = re.match(r"\s*[-*]\s*`?(TBD-\d+)`?\s*[:：]", line)
-        if m:
-            asked.add(m.group(1))
-            continue
-        inline.update(re.findall(r"TBD-\d+", line))
-    return sorted(asked - inline, key=lambda x: int(x.split("-")[1]))
-
-
 def lines_outside_fences(raw):
     """Yield (lineno, line) outside fenced code blocks."""
     fenced = False
@@ -283,81 +220,6 @@ def lines_outside_fences(raw):
             fenced = not fenced
         elif not fenced:
             yield lineno, line
-
-
-BARE_TBD_RE = re.compile(r"(?<![A-Za-z0-9])TBD(?!-\d|[A-Za-z0-9])")
-
-
-def _split_md_row(line):
-    """Split a markdown table row into stripped cell strings."""
-    s = line.strip()
-    inner = s[1:-1] if s.startswith("|") and s.endswith("|") else s.lstrip("|")
-    return [c.strip() for c in re.split(r"(?<!\\)\|", inner)]
-
-
-def _count_mermaid_nodes(block):
-    """Count distinct node/participant identifiers in a mermaid diagram block."""
-    nodes = set()
-    for line in block.splitlines():
-        s = line.strip()
-        if not s or s.startswith("%%"):
-            continue
-        pm = re.match(r"^(?:participant|actor)\s+([A-Za-z0-9_]+)", s, re.IGNORECASE)
-        if pm:
-            nodes.add(pm.group(1))
-            continue
-        sm = re.match(r"^([A-Za-z0-9_]+)\s*(?:-->>?|->>?)\s*([A-Za-z0-9_]+)", s)
-        if sm:
-            nodes.add(sm.group(1))
-            nodes.add(sm.group(2))
-            continue
-        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:\[|\(|\{)", s):
-            nodes.add(m.group(1))
-        for m in re.finditer(r"([A-Za-z0-9_]+)\s*(?:-->|---|-\.->|==>)\s*([A-Za-z0-9_]+)", s):
-            nodes.add(m.group(1))
-            nodes.add(m.group(2))
-    return len(nodes)
-
-
-def api_design_issues(raw, prof):
-    """Check requirement words, tables, `TBD` marks and diagrams. Return (issues, warnings).
-
-    The sections are guidance, so their set, titles and order are not checked."""
-    issues, warnings = [], []
-    rules = prof.get("api_rules") or {}
-    boundary = prof["boundary"]
-    rfc_forbidden = rules.get("rfc_forbidden") or []
-
-    for lineno, line in lines_outside_fences(raw):
-        if BARE_TBD_RE.search(line):
-            issues.append(f"Bare TBD (line {lineno}): use TBD-1, TBD-2 with a question")
-        s = line.strip()
-        if s.startswith("|"):
-            cells = _split_md_row(s)
-            if any(not c.strip() for c in cells):
-                issues.append(f"Empty table cell (line {lineno})")
-        line_low = line.lower()
-        for syn in rfc_forbidden:
-            pat = phrase_pattern(syn.lower(), boundary, end_boundary=boundary)
-            if re.search(pat, line_low):
-                issues.append(f'Forbidden RFC 2119 synonym "{syn}" (line {lineno})')
-
-    for mm in re.finditer(r"```mermaid\s*\n(.*?)```", raw, flags=re.S | re.IGNORECASE):
-        n_nodes = _count_mermaid_nodes(mm.group(1))
-        if n_nodes < 3:
-            warnings.append(f"Mermaid block has only {n_nodes} node(s) (recommend 3+)")
-
-    _, no_question, in_code, duplicates = tbd_stats(raw)
-    if no_question:
-        issues.append(f'No question for: {", ".join(no_question)}')
-    no_inline = tbd_without_inline(raw)
-    if no_inline:
-        issues.append(f'Question with no inline mark: {", ".join(no_inline)}')
-    if in_code:
-        issues.append(f'TBD inside a code block: {", ".join(in_code)}')
-    for group in duplicates:
-        issues.append(f'Same question asked twice: {", ".join(group)}')
-    return issues, warnings
 
 
 def user_guide_issues(raw, max_steps):
@@ -432,18 +294,8 @@ def clean(text, mask_for=None):
 ITEM = re.compile(r"(?:[-+*]\s+|・\s*|\d+[.)．）]\s+)(.*)")
 
 
-def table_cells(line):
-    """Return the non-empty cells of a table row. A separator row gives none."""
-    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-    if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
-        return []
-    return [c for c in cells if c]
-
-
-def split_blocks(text, doc_type=None):
-    """Return (kind, text) pairs. kind is 'para' or 'item'.
-
-    Table rows are skipped, except in `api-design`, where each cell is an item."""
+def split_blocks(text):
+    """Return (kind, text) pairs. kind is 'para' or 'item'. Table rows are skipped."""
     blocks, cur = [], []
 
     def flush():
@@ -455,10 +307,6 @@ def split_blocks(text, doc_type=None):
         line = raw.strip()
         if not line:
             flush()
-            continue
-        if line.startswith("|") and doc_type == "api-design":
-            flush()
-            blocks.extend(("item", c) for c in table_cells(line))
             continue
         if line.startswith("#") or line.startswith("|") or re.fullmatch(r"[-=_ ]{3,}", line):
             flush()
@@ -856,9 +704,6 @@ def format_rules(lang, doc_type, prof, cfg, proj=None):
 
 _SCAFFOLD_TEXT = {
     "en": {
-        "api_req_cols": ("Field", "Required", "Rule"),
-        "api_test_cols": ("Case", "Expected result"),
-        "api_err_cols": ("Condition", "HTTP status", "Error code"),
         "guide_title": "Procedure title",
         "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
@@ -866,9 +711,6 @@ _SCAFFOLD_TEXT = {
         "guide_cols": ("You see", "What to do"),
     },
     "vi": {
-        "api_req_cols": ("Trường", "Bắt buộc", "Quy tắc"),
-        "api_test_cols": ("Trường hợp", "Kết quả mong đợi"),
-        "api_err_cols": ("Điều kiện", "Mã HTTP", "Mã lỗi"),
         "guide_title": "Tiêu đề thao tác",
         "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
@@ -876,9 +718,6 @@ _SCAFFOLD_TEXT = {
         "guide_cols": ("Bạn thấy", "Cách xử lý"),
     },
     "ja": {
-        "api_req_cols": ("項目", "必須", "ルール"),
-        "api_test_cols": ("ケース", "期待結果"),
-        "api_err_cols": ("条件", "HTTPステータス", "エラーコード"),
         "guide_title": "手順タイトル",
         "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
@@ -888,21 +727,9 @@ _SCAFFOLD_TEXT = {
 }
 
 
-def format_scaffold(lang, doc_type, prof):
-    """Return a localized Markdown skeleton for api-design or user-guide."""
+def format_scaffold(lang, doc_type):
+    """Return a localized Markdown skeleton for user-guide, else None."""
     s = _SCAFFOLD_TEXT.get(lang, _SCAFFOLD_TEXT["en"])
-    if doc_type == "api-design":
-        # One body per section, in the order of `api_sections`. `None` gives a `...` bullet.
-        bodies = [None, s["api_req_cols"], None, None, s["api_err_cols"], None, s["api_test_cols"], None]
-        lines = []
-        for title, cols in zip(prof["api_sections"], bodies):
-            lines += [f"## {title}", ""]
-            if cols:
-                lines += [f"| {' | '.join(row)} |" for row in (cols, ["---"] * len(cols), ["..."] * len(cols))]
-            else:
-                lines.append("- ...")
-            lines.append("")
-        return "\n".join(lines[:-1])
     if doc_type == "user-guide":
         g_c = " | ".join(s["guide_cols"])
         g_sep = " | ".join("---" for _ in s["guide_cols"])
@@ -1008,7 +835,7 @@ def main():
     ap.add_argument("file", nargs="?")
     ap.add_argument("--lang", default=None, choices=langs)
     ap.add_argument("--type", dest="doc_type", default=None,
-                    help="tech-blog, essay, api-design, user-guide, common")
+                    help="tech-blog, essay, user-guide, common")
     ap.add_argument("--non-tech", action="store_true",
                     help="limit jargon (reader is outside the field)")
     ap.add_argument("--config", default=None,
@@ -1020,7 +847,7 @@ def main():
     ap.add_argument("--rules", action="store_true",
                     help="print compact limits and active banned phrases for (lang, type) and exit")
     ap.add_argument("--scaffold", action="store_true",
-                    help="print localized template for api-design or user-guide and exit")
+                    help="print localized template for user-guide and exit")
     args = ap.parse_args()
 
     proj, err = load_project_config(args.config)
@@ -1064,9 +891,9 @@ def main():
         print(format_rules(lang, doc_type, prof, cfg, proj))
         return 0
     if args.scaffold:
-        out = format_scaffold(lang, doc_type, prof)
+        out = format_scaffold(lang, doc_type)
         if out is None:
-            print(f"--scaffold supports api-design and user-guide, not '{doc_type}'", file=sys.stderr)
+            print(f"--scaffold supports only user-guide, not '{doc_type}'", file=sys.stderr)
             return 2
         print(out)
         return 0
@@ -1086,7 +913,7 @@ def main():
         source_text = unicodedata.normalize("NFC", source_path.read_text(encoding="utf-8"))
     raw = unicodedata.normalize("NFC", Path(args.file).read_text(encoding="utf-8"))
     text = clean(raw)
-    blocks = split_blocks(text, doc_type)
+    blocks = split_blocks(text)
 
     rhythm_cfg = prof.get("rhythm") or {}
     ceiling_mult = rhythm_cfg.get("hard_ceiling_multiplier", 1.5)
@@ -1100,9 +927,8 @@ def main():
     pat_issues, pat_warnings = pattern_issues(raw, prof, doc_type)
     issues += pat_issues
     warnings += pat_warnings
-    if doc_type in ("api-design", "user-guide"):
-        st_issues, st_warnings = (api_design_issues(raw, prof) if doc_type == "api-design"
-                                  else user_guide_issues(raw, cfg.get("steps")))
+    if doc_type == "user-guide":
+        st_issues, st_warnings = user_guide_issues(raw, cfg.get("steps"))
         issues += st_issues
         warnings += st_warnings
     for kind, body in blocks:

@@ -29,14 +29,9 @@
     "count_opening": "^(?:\\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\\s+(?:điều|cách|lý do|bước|lưu ý|điểm|bài học|mẹo)\\b",
     "negative_parallel": "\\bkhông\\s+(?:chỉ|đơn thuần)\\b[^.!?;\\n]{1,80}\\bmà\\s+(?:còn|là)\\b"
   },
-  "api_sections": ["Tổng quan", "Endpoint và request", "Quyền và quy tắc nghiệp vụ", "Phản hồi khi thành công", "Lỗi", "Xử lý và tác dụng phụ", "Test case", "Câu hỏi còn mở"],
-  "api_rules": {
-    "rfc_forbidden": ["cần phải", "sẽ phải", "được yêu cầu"]
-  },
   "types": {
     "tech-blog":  {"sentence": 28,   "paragraph": 3,    "length": [600, 800], "length_short": [300, 500], "terms": null},
     "essay":      {"sentence": 40,   "paragraph": 6,    "length": null,       "terms": null},
-    "api-design": {"sentence": 25,   "paragraph": 3,    "length": null,       "terms": null},
     "user-guide": {"sentence": 16,   "paragraph": 3,    "length": null,       "terms": 3, "steps": 7},
     "common":     {"sentence": 28, "paragraph": 3, "length": null, "terms": null}
   }

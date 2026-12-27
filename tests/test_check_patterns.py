@@ -70,12 +70,10 @@ class PatternCheckTests(unittest.TestCase):
                 r = run_checker(three_dashes, "en", doc_type)
                 self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
-    def test_strict_patterns_enforced_in_api_design_and_user_guide(self):
+    def test_strict_patterns_enforced_in_user_guide(self):
         one_dash = "Shared values—the user—stayed global."
-        for doc_type in ("api-design", "user-guide"):
-            with self.subTest(doc_type=doc_type):
-                r = run_checker(one_dash, "en", doc_type)
-                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        r = run_checker(one_dash, "en", "user-guide")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
     def test_vi_tone_mark_and_whitespace_normalization(self):
         for label, text, expected in (

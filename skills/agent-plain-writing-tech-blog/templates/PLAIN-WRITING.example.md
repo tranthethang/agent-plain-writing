@@ -29,7 +29,7 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
 ```plain-writing
 {
   "default_lang": "en",
-  "default_type": "api-design",
+  "default_type": "user-guide",
   "terms": [
     "rate limit",
     "idempotency key"
@@ -42,8 +42,8 @@ The AI reads the Markdown sections for voice and terms. `check_style.py` reads t
     "robust"
   ],
   "limits": {
-    "api-design": {
-      "sentence": 22,
+    "user-guide": {
+      "sentence": 14,
       "paragraph": 3
     }
   }

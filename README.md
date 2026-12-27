@@ -144,11 +144,11 @@ Place a `PLAIN-WRITING.md` file in your project root (or a parent folder) to ove
 
 This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lang>/profile.json`:
 
-| Language | Unit                | `tech-blog` | `essay` | `api-design` | `user-guide` | `common` |
-| -------- | ------------------- | ----------- | ------- | ------------ | ------------ | -------- |
-| `vi`     | syllables (_tiếng_) | 28 / 3      | 40 / 6  | 25 / 3       | 16 / 3       | 28 / 3   |
-| `en`     | words               | 20 / 3      | 30 / 6  | 18 / 3       | 12 / 3       | 20 / 3   |
-| `ja`     | characters (字)     | 60 / 3      | 80 / 6  | 55 / 3       | 40 / 3       | 60 / 3   |
+| Language | Unit                | `tech-blog` | `essay` | `user-guide` | `common` |
+| -------- | ------------------- | ----------- | ------- | ------------ | -------- |
+| `vi`     | syllables (_tiếng_) | 28 / 3      | 40 / 6  | 16 / 3       | 28 / 3   |
+| `en`     | words               | 20 / 3      | 30 / 6  | 12 / 3       | 20 / 3   |
+| `ja`     | characters (字)     | 60 / 3      | 80 / 6  | 40 / 3       | 60 / 3   |
 
 For `tech-blog`, the length ceiling is 600 to 800 words (`300–500` short) for `vi` and `en`. For `ja`, it is 1500 to 2000 字 (`750–1250` short). Other types have no length range.
 

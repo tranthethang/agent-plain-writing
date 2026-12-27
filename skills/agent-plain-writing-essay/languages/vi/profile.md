@@ -16,30 +16,6 @@ Giọng, người xưng và cấu trúc do phần loại văn bản trong `SKILL
 - Ngôi thứ nhất: "tôi". Gọi người đọc: "bạn".
 - Tên nút in đậm, đúng nhãn trên màn hình.
 
-## Từ chỉ mức bắt buộc (API design)
-
-| Mức | Dùng từ |
-|---|---|
-| Bắt buộc | phải |
-| Cấm | không được |
-| Khuyến nghị | nên |
-| Tùy chọn | có thể |
-
-Mỗi mức một từ. Dùng nhất quán cả tài liệu.
-
-## Tên mục gợi ý của tài liệu API (tiếng Việt)
-
-| Mục | Tiêu đề |
-|---|---|
-| Overview | Tổng quan |
-| Endpoint and request | Endpoint và request |
-| Permissions and business rules | Quyền và quy tắc nghiệp vụ |
-| Success response | Phản hồi khi thành công |
-| Errors | Lỗi |
-| Processing and side effects | Xử lý và tác dụng phụ |
-| Test cases | Test case |
-| Open questions | Câu hỏi còn mở |
-
 ## Thuật ngữ
 
 - Người đọc là dev: giữ nguyên tên kỹ thuật tiếng Anh (API, token, cache). Một khái niệm một tên.

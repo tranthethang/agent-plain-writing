@@ -1,6 +1,5 @@
-"""Tests for the api-design and user-guide structure checks, `*` bullets and unknown config fields."""
+"""Tests for the prose and user-guide structure checks, `*` bullets and unknown config fields."""
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -22,86 +21,16 @@ def run(text, doc_type, lang="en", config=None):
                                "--type", doc_type, "--config", str(cfg)], capture_output=True, text=True)
 
 
-def sections(lang):
-    prof = json.loads((SHARED / "languages" / lang / "profile.json").read_text(encoding="utf-8"))
-    return prof["api_sections"]
-
-
-def spec(lang="en", titles=None, errors="TBD-1", question="- TBD-1: which code?"):
-    titles = titles or sections(lang)
-    bodies = {sections(lang)[4]: errors, sections(lang)[-1]: question}
-    return "\n\n".join(f"## {t}\n\n{bodies.get(t, 'X')}" for t in titles) + "\n"
-
-
-class ApiDesignTests(unittest.TestCase):
-    def assert_issue(self, text, part):
-        r = run(text, "api-design")
-        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
-        self.assertIn(part, r.stdout)
-
-    def test_sections_are_guidance(self):
-        for lang in LANGS:
-            t = sections(lang)
-            layouts = {
-                "full": t,
-                "missing": t[:5] + t[6:],
-                "extra": [*t[:7], "Changelog", t[7]],
-                "renamed": ["Purpose", *t[1:]],
-                "reordered": [t[1], t[0], *t[2:]],
-                "no known title": ["A", "B"],
-            }
-            for name, titles in layouts.items():
-                with self.subTest(lang=lang, layout=name):
-                    text = "Text.\n" if name == "no known title" else spec(lang, titles)
-                    text = f"## A\n\n{text}" if name == "no known title" else text
-                    r = run(text, "api-design", lang)
-                    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-                    self.assertNotIn("section", r.stdout.lower())
-
-    def test_tables_and_steps_are_free(self):
-        text = spec(errors="TBD-1").replace(
-            "## Endpoint and request\n\nX",
-            "## Endpoint and request\n\n| Type | Field |\n|---|---|\n| string | `x` |",
-        ).replace(
-            "## Processing and side effects\n\nX",
-            "## Processing and side effects\n\nExecution order: `TBD-1`\n\n1. Check a.\n2. Check b.\n\nThere are none.",
-        )
-        r = run(text, "api-design")
-        self.assertEqual(r.returncode, 0, r.stdout)
-
-    def test_tbd_faults(self):
-        self.assert_issue(spec(errors="TBD-1 and TBD"), "Bare TBD")
-        self.assert_issue(spec(errors="TBD-1 and TBD-2"), "No question for: TBD-2")
-        self.assert_issue(spec(errors="X"), "Question with no inline mark: TBD-1")
-
-    def test_empty_cell(self):
-        self.assert_issue("| a | b |\n|---|---|\n| x |  |\n", "Empty table cell (line 3)")
-        self.assertEqual(run("| a | b |\n|---|---|\n| x \\| y | z |\n", "api-design").returncode, 0)
-
-    def test_words_and_diagram(self):
-        self.assert_issue("The system shall return 200.\n", "Forbidden RFC 2119 synonym")
-        r = run("The API saves it.\n\n```mermaid\nflowchart LR\n  A[One] --> B[Two]\n```\n", "api-design")
-        self.assertEqual(r.returncode, 0, r.stdout)
-        self.assertIn("Mermaid block has only 2 node(s)", r.stdout)
-
+class SharedCheckTests(unittest.TestCase):
     def test_unsourced_number_still_fails(self):
         with tempfile.TemporaryDirectory() as d:
             draft, brief = Path(d) / "t.md", Path(d) / "brief.md"
             brief.write_text("The note has at most 200 characters.\n", encoding="utf-8")
             for text, code in (("The note is one character over 200.\n", 0), ("The note has 201 characters.\n", 1)):
                 draft.write_text(text, encoding="utf-8")
-                r = subprocess.run([sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "api-design",
+                r = subprocess.run([sys.executable, str(CHECKER), str(draft), "--lang", "en", "--type", "common",
                                     "--source", str(brief)], capture_output=True, text=True)
                 self.assertEqual(r.returncode, code, r.stdout + r.stderr)
-
-    def test_titles_match_their_mirrors(self):
-        body = (SHARED / "doc-types" / "api-design.md").read_text(encoding="utf-8")
-        body = body.split("## Sections")[1].split("\n## ")[0]
-        self.assertEqual(re.findall(r"^\d\. \*\*(.+?)\.\*\*", body, re.M), sections("en"))
-        for lang in ("vi", "ja"):
-            text = (SHARED / "languages" / lang / "profile.md").read_text(encoding="utf-8")
-            table = dict(re.findall(r"^\| (.+?) \| (.+?) \|$", text, re.M))
-            self.assertEqual([table[t] for t in sections("en")], sections(lang), lang)
 
     def test_prose_structure_essay_and_common(self):
         r_essay = run("## Section one\n\nA thought.\n", "essay")
@@ -131,11 +60,6 @@ class ApiDesignTests(unittest.TestCase):
         self.assertNotIn("leverage", r_rules.stdout)
         self.assertNotIn("user-friendly", r_rules.stdout)
 
-        expected_err_cols = {
-            "en": "| Condition | HTTP status | Error code |",
-            "vi": "| Điều kiện | Mã HTTP | Mã lỗi |",
-            "ja": "| 条件 | HTTPステータス | エラーコード |",
-        }
         expected_guide_cols = {
             "en": "| You see | What to do |",
             "vi": "| Bạn thấy | Cách xử lý |",
@@ -147,16 +71,6 @@ class ApiDesignTests(unittest.TestCase):
             "ja": "目的：",
         }
         for lang in LANGS:
-            r_sc = subprocess.run(
-                [sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", "api-design"],
-                capture_output=True, text=True,
-            )
-            self.assertEqual(r_sc.returncode, 0, r_sc.stderr)
-            for heading in sections(lang):
-                self.assertIn(f"## {heading}", r_sc.stdout)
-            self.assertIn(expected_err_cols[lang], r_sc.stdout)
-            self.assertEqual(run(r_sc.stdout, "api-design", lang).returncode, 0)
-
             r_ug = subprocess.run(
                 [sys.executable, str(CHECKER), "--scaffold", "--lang", lang, "--type", "user-guide"],
                 capture_output=True, text=True,
@@ -179,15 +93,6 @@ class ApiDesignTests(unittest.TestCase):
             self.assertEqual(r_proj.returncode, 0, r_proj.stderr)
             self.assertIn("- synergy", r_proj.stdout)
             self.assertIn("project_terms: webhook, cursor", r_proj.stdout)
-
-    def test_profile_api_rules_schema_parity(self):
-        keys = []
-        for lang in LANGS:
-            prof = json.loads((SHARED / "languages" / lang / "profile.json").read_text(encoding="utf-8"))
-            keys.append(set(prof["api_rules"].keys()))
-        self.assertEqual(keys[0], keys[1])
-        self.assertEqual(keys[1], keys[2])
-
 
 class UserGuideTests(unittest.TestCase):
     TABLE = "\n## If something goes wrong\n\n| You see | Do |\n|---|---|\n| A | B |\n"
@@ -271,13 +176,6 @@ def scaffold(lang, doc_type):
 
 
 class ExampleMatchesScaffoldTests(unittest.TestCase):
-    def test_errors_header(self):
-        for lang in LANGS:
-            title = sections(lang)[4]
-            header = re.compile(rf"^## {re.escape(title)}\n+(\|.*\|)$", re.M)
-            self.assertEqual(header.search(example(lang, "api-design")).group(1),
-                             header.search(scaffold(lang, "api-design")).group(1), lang)
-
     def test_user_guide_closing_heading(self):
         for lang in LANGS:
             last = [l for l in scaffold(lang, "user-guide").splitlines() if l.startswith("## ")][-1]

@@ -15,17 +15,6 @@ Voice, speaker and structure are set by the type section of `SKILL.md`. The lang
 - Pronouns: "I" and "you". Contractions ("don't", "it's") are a register choice that the type file makes.
 - Plain imperative verbs for steps ("Click", "Select", "Enter"). Button names in bold, exactly as on screen.
 
-## Requirement words (API design)
-
-| Level | Use |
-|---|---|
-| Mandatory | must |
-| Forbidden | must not |
-| Recommended | should |
-| Optional | may |
-
-One word per level, all through the document. Do not use "shall", "needs to", "is required to" for the same level.
-
 ## Jargon
 
 - Reader is a developer: keep the technical name (API, token, cache). One concept, one name.

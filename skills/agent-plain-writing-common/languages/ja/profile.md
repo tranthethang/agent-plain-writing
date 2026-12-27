@@ -24,34 +24,9 @@ The register is a Japanese form, so it is listed here. Choose one register per d
 | tech-blog | です・ます調 | Friendly but direct |
 | essay | だ・である調 | Plain form by default |
 | user-guide | です・ます調 | Steps end in 「〜します」. Instructions use 「〜してください」 sparingly (one per section at most) |
-| api-design | である調 / 常体 | Plain form: 「〜する。」「〜しない。」. Table cells may end in a noun (体言止め) |
 | common | です・ます調 | Plain, direct form for general text |
 
-Teams differ. Before writing a design document or a manual for a Japanese team or customer, confirm their register convention and follow it.
-
-## Requirement words (API design)
-
-| Level | Use |
-|---|---|
-| Mandatory | 〜しなければならない |
-| Forbidden | 〜してはならない |
-| Recommended | 〜することが望ましい |
-| Optional | 〜してもよい |
-
-Many Japanese design documents state default behaviour with plain 「〜する」. Use the requirement words only where the strength of the requirement matters, and keep one form per level. Confirm the team convention.
-
-## Suggested section titles (API design)
-
-| Section | Title |
-|---|---|
-| Overview | 概要 |
-| Endpoint and request | エンドポイントとリクエスト |
-| Permissions and business rules | 権限と業務ルール |
-| Success response | 成功時のレスポンス |
-| Errors | エラー |
-| Processing and side effects | 処理と副作用 |
-| Test cases | テストケース |
-| Open questions | 未決事項 |
+Teams differ. Before writing a manual for a Japanese team or customer, confirm their register convention and follow it.
 
 ## Jargon
 
@@ -65,6 +40,6 @@ Many Japanese design documents state default behaviour with plain 「〜する�
 - 「〜において」「〜に関して」 → 「〜で」「〜について」.
 - Overuse of 「〜させていただく」.
 - Chains of の ("AのBのCのD"): split the sentence.
-- Dropped subject in design documents: name the actor ("システムは...", "クライアントは...").
+- Dropped subject in technical text: name the actor ("システムは...", "クライアントは...").
 - Vague demonstratives opening a paragraph: 「これにより処理が速くなる。」 → 「キャッシュにより応答が1秒未満になる。」
 - Punctuation: use 、 and 。 in Japanese text, and use full-width `？` instead of half-width `?`. Use half-width digits. Keep one rule for spaces between Latin letters and Japanese, and follow the team rule.

@@ -81,7 +81,7 @@ The judge lists wrong claims and missing facts, then picks A, B or a tie. It see
 
 A number is sourced if it appears in the case. It also counts when it equals one list size.
 
-For `api-design`, `score.py` also reports `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline`.
+`score.py` also reports statistics on `TBD-n` marks: `tbd_ids`, `tbd_without_question`, `tbd_in_code`, `tbd_duplicate_questions`, and `tbd_without_inline`.
 
 ## Case layout
 

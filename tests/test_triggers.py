@@ -59,7 +59,7 @@ class RequestFileTest(unittest.TestCase):
             re.search(r'^description: "(.*)"$', p.read_text(encoding="utf-8"), flags=re.M).group(1)
             for p in sorted((ROOT / "skills").glob("*/SKILL.md"))
         ]
-        self.assertEqual(len(descriptions), 5)
+        self.assertEqual(len(descriptions), 4)
         phrases = {tuple(w[i:i + 3]) for w in map(words, descriptions) for i in range(len(w) - 2)}
         ja_runs = {run[i:i + 8] for d in descriptions for run in re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]+", d)
                    for i in range(len(run) - 7)}

@@ -46,13 +46,12 @@ class SharedSyncTests(unittest.TestCase):
             self.assertIsNotNone(m, f"{d.name}: description must be one quoted line with no inner quotes")
             self.assertLess(len(m.group(1)), 1024, d.name)
 
-    def test_no_router_skill_and_five_subskills(self):
+    def test_no_router_skill_and_four_subskills(self):
         self.assertFalse((SKILLS / "agent-plain-writing").exists())
         names = [d.name for d in skill_dirs()]
         self.assertEqual(
             names,
             [
-                "agent-plain-writing-api-design",
                 "agent-plain-writing-common",
                 "agent-plain-writing-essay",
                 "agent-plain-writing-tech-blog",
@@ -84,13 +83,10 @@ class SharedSyncTests(unittest.TestCase):
 
     def test_scaffold_example_only_for_supported_types(self):
         sync = load_sync_shared()
-        for doc_type in ("api-design", "user-guide"):
-            text = sync.build_skill_md(doc_type)
-            self.assertIn(
-                f"check_style.py --scaffold --lang en --type {doc_type}",
-                text,
-                doc_type,
-            )
+        self.assertIn(
+            "check_style.py --scaffold --lang en --type user-guide",
+            sync.build_skill_md("user-guide"),
+        )
         for doc_type in ("common", "essay", "tech-blog"):
             text = sync.build_skill_md(doc_type)
             self.assertNotIn(
