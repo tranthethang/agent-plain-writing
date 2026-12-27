@@ -9,7 +9,7 @@
 | `judge_pairs.py`, `judge-prompt.md` | Compares the two arms, pair by pair and blind. Applies the thresholds. Also makes and scores the human sheet |
 | `thresholds.json` | The rules that turn wins, losses and ties into `keep`, `revise` or `reconsider` |
 | `run_triggers.py`, `triggers.json` | Checks which skill loads when a request names none |
-| `score.py` | Compliance check, not a quality score. Counts checker violations and numbers not found in the case. For `api-design`, it also checks the `TBD-n` markers |
+| `score.py` | Compliance check, not a quality score. Counts checker violations and numbers not found in the case. It also reports statistics on `TBD-n` marks |
 
 ## How it works
 
@@ -40,6 +40,6 @@ The steps are in [evals/README.md](../evals/README.md).
 - The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, so the human's answers decide.
 - The sample is small, and the cases use simulated data.
 - `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4` and `v5`, outputs that passed often lost to outputs that did not.
-- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for all five skills at version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`, and [evidence/v5/](../evidence/v5/README.md) for `api-design` at version `1.2.0`.
+- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for the five skills of version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`, and [evidence/v5/](../evidence/v5/README.md) for `api-design` at version `1.2.0`. Version `2.0.0` removed that skill.
 
 Next: [06-limitations](06-limitations.en.md).

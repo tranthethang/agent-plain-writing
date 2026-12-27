@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.0.0
+
+### Removed
+
+- The `api-design` skill (`agent-plain-writing-api-design`). In run `v5`, a human preferred the output without it in 5 of 6 pairs. A request for an API endpoint spec should now load no skill.
+- `--type api-design` in `check_style.py` and `writing_run.py`. It now exits `2`. A `PLAIN-WRITING.md` that names `api-design` in `default_type` or `limits` also exits `2`, so remove it there.
+- `api_sections` and `api_rules` in `profile.json`, and the checks that only `api-design` used: requirement words, empty table cells, `TBD-n` marks and Mermaid diagrams. `--scaffold` now supports only `user-guide`.
+- The 12 `api-design` eval cases.
+
+An update does not delete an installed copy. Remove it with `npx skills remove agent-plain-writing-api-design -g`.
+
+### Changed
+
+- `common` warns on vague words, such as "easily", "linh hoạt" and `柔軟`. They came from `api-design`, where they failed the check. The Japanese word `など` is no longer flagged.
+- `common` has three new voice rules. Replace a vague word with the exact condition, amount or speed. Use one requirement word for each level. Write the condition before the result.
+- The trigger eval expects no skill for its four API spec requests.
+- The `TBD-n` statistics moved from `check_style.py` to `evals/score.py`.
+
+No eval measured the writing quality of the new `common` rules. The moved Japanese words still need a native review.
+
 ## 1.2.1
 
 Run `v5` measured version `1.2.0`, before these fixes.

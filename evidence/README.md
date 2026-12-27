@@ -32,7 +32,7 @@ One new messy `api-design` story in three languages, three arms and three repeat
 | Human, 6 pairs (decides) | 1 / 5 / 0 |
 | Judge, 9 pairs | 4 / 3 / 2: revise |
 
-Outcome: retire the skill, in a separate change. The human and the judge agreed on 3 of 6 pairs, so the human's answers decide. Neither side gives "keep". Version `1.2.0` beat version `1.1.0` in all 9 pairs, by the judge.
+Outcome: retire the skill. Version `2.0.0` removed it. The human and the judge agreed on 3 of 6 pairs, so the human's answers decide. Neither side gives "keep". Version `1.2.0` beat version `1.1.0` in all 9 pairs, by the judge.
 
 Limits: one simulated story, one human with no Japanese pairs, and a writer and a judge from one model family.
 

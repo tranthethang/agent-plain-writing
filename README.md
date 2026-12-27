@@ -1,6 +1,6 @@
 # agent-plain-writing
 
-> Five agent skills that help AI write short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`). They rely on countable limits and a mechanical style checker.
+> Four agent skills that help AI write short, concrete text in Vietnamese (`vi`), English (`en`), and Japanese (`ja`). They rely on countable limits and a mechanical style checker.
 
 [![Tests](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml/badge.svg)](https://github.com/tranthethang/agent-plain-writing/actions/workflows/test.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
@@ -20,8 +20,8 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 
 **Key features**
 
-- **Five document-type skills** (`agent-plain-writing-<type>`): `tech-blog`, `essay`, `api-design`, `user-guide`, and `common` (the fallback for notices, reply rewrites, and unclear requests).
-- **Two voice families:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`).
+- **Four document-type skills** (`agent-plain-writing-<type>`): `tech-blog`, `essay`, `user-guide`, and `common` (the fallback for notices, reply rewrites, and unclear requests).
+- **Two voice families:** `plain` (`tech-blog`, `user-guide`, `common`) and `creative` (`essay`).
 - **Three full languages:** Vietnamese (`vi`), English (`en`), and Japanese (`ja`) have parallel rules, banned phrases, jargon lists, and examples.
 - **Two-layer mechanical checker (`check_style.py`):** Hard rules fail on listed slop phrases, mechanical patterns, and structure faults. With `--source`, the checker also flags numbers that the source does not hold. It cannot prove that a claim is true, since it does not check names, events, or cause and effect. `sentence` and `paragraph` limits are soft targets. The checker warns above the soft target or on monotonous cadence, and fails only above the `1.5x` hard ceiling.
 - **Inline fix hints:** Banned-phrase violations print `-> use:` replacements from `banned-guide.md`.
@@ -33,6 +33,7 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 
 **When not to use it**
 
+- You need an API endpoint spec. No skill covers it since version `2.0.0`, because the model without a skill did better in our evals.
 - You want creative fiction, poetry, or UI screen design (`prose`, `poetry`, and `screen-design` are out of scope for now).
 - You need an automated judge of tone, humor, or voice. `check_style.py` is strictly mechanical.
 
@@ -45,13 +46,13 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 
 ### Installation
 
-Install all five skills together (manual installation steps are in [docs/01-install.en.md](docs/01-install.en.md)):
+Install all four skills together (manual installation steps are in [docs/01-install.en.md](docs/01-install.en.md)):
 
 ```bash
 npx skills add tranthethang/agent-plain-writing -g
 ```
 
-> **Antigravity IDE:** Run `npx skills add tranthethang/agent-plain-writing -a antigravity -g`. Confirm all five skills sit in `~/.gemini/config/skills/` (global) or `.agents/skills/` (project), then reload the IDE or open a new chat.
+> **Antigravity IDE:** Run `npx skills add tranthethang/agent-plain-writing -a antigravity -g`. Confirm all four skills sit in `~/.gemini/config/skills/` (global) or `.agents/skills/` (project), then reload the IDE or open a new chat.
 
 ### Upgrade
 
@@ -59,7 +60,13 @@ npx skills add tranthethang/agent-plain-writing -g
 npx skills update -g
 ```
 
-An update does not delete removed skills. If you installed a copy before `1.0.0`, remove the old router skill:
+An update does not delete removed skills. If you installed a copy before `2.0.0`, remove the `api-design` skill:
+
+```bash
+npx skills remove agent-plain-writing-api-design -g
+```
+
+If you installed a copy before `1.0.0`, also remove the old router skill:
 
 ```bash
 npx skills remove agent-plain-writing -g
@@ -113,7 +120,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --l
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py guide.md --lang vi --type user-guide
 python3 skills/agent-plain-writing-tech-blog/scripts/check_style.py draft.md --lang en --type tech-blog --source brief.md
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang en --type user-guide
-python3 skills/agent-plain-writing-api-design/scripts/check_style.py --scaffold --lang vi --type api-design
+python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --scaffold --lang vi --type user-guide
 ```
 
 Exit codes for `check_style.py`:
@@ -175,7 +182,7 @@ Edit skill content **only** in `shared/`. `scripts/sync_shared.py` generates the
 ├── shared/                   # Single source of truth for rules, languages, scripts, templates
 │   ├── skill-core.md         # Shared workflow and core rules
 │   ├── families/             # plain.md, creative.md
-│   ├── doc-types/            # tech-blog, essay, api-design, user-guide, common
+│   ├── doc-types/            # tech-blog, essay, user-guide, common
 │   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md, terms.txt, examples/
 │   ├── references/           # staged-run.md, extend.md
 │   ├── templates/            # PLAIN-WRITING.example.md
@@ -215,13 +222,13 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 | `check_style.py` exits with code `2`            | Fix your CLI flags, language/type name, or `PLAIN-WRITING.md` config. Do not edit the draft to silence exit `2`. |
 | `--type blog` is rejected                       | Use `--type tech-blog` instead (the default `--type` is now `common`).                                         |
 | `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
-| Antigravity IDE does not list the five skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
+| Antigravity IDE does not list the four skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
 | Checker warns about `tech-blog` length          | Warnings fire only above the upper ceiling. Trim excess text; the script never asks for padding or fails on length alone. |
 
 ## Status, roadmap, and known issues
 
-- **Breaking changes:** `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
-- **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `api-design`, `user-guide`, and `common`.
+- **Breaking changes:** Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
+- **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
 - **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md) and [`v5`](evidence/v5/README.md).
 
@@ -235,7 +242,7 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
   | `user-guide` | `1.1.0` | 0 / 6 / 12 | revise |
 
   - "Reconsider" means that the skill lost more pairs than it won. We have not changed `tech-blog` yet.
-  - "Retire" follows a stop rule set before run `v5`. The human check decides there, because the human and the judge agreed on only 3 of 6 pairs. The judge alone gives "revise". The skill still ships until a separate change removes it.
+  - "Retire" follows a stop rule set before run `v5`. The human check decides there, because the human and the judge agreed on only 3 of 6 pairs. The judge alone gives "revise". Version `2.0.0` removed the skill.
   - "Revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
   - The sample is small and simulated. The judge and the writer come from one model family. No human checked the judge in `v3`. In `v4`, one human agreed with it on only 6 of 10 pairs, below our 70% limit, and preferred the output without the skill in 8 of them.
   - All 90 outputs with the skills in `v3`, `v4` and `v5` pass the checker, so passing it does not show better writing.

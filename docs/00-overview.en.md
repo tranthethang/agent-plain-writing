@@ -1,6 +1,6 @@
 # Overview
 
-`agent-plain-writing` is a set of five agent skills, one for each document type (`agent-plain-writing-common` is also the fallback for unclear requests). They tell an AI to write short, concrete text in Vietnamese (`vi`), English (`en`) or Japanese (`ja`).
+`agent-plain-writing` is a set of four agent skills, one for each document type (`agent-plain-writing-common` is also the fallback for unclear requests). They tell an AI to write short, concrete text in Vietnamese (`vi`), English (`en`) or Japanese (`ja`).
 
 ## The problem
 
@@ -19,8 +19,8 @@ Putting words such as "clear" or "friendly" in a prompt does not fix this. The s
 
 ## What is in it
 
-- **Five sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family; draft, check, then fix) and the voice, structure and length of its type. `agent-plain-writing-common` handles notices, reply rewrites, and unclear requests (with a handoff table to the other four types).
-- **Five document types in two voice families:** `plain` (`tech-blog`, `api-design`, `user-guide`, `common`) and `creative` (`essay`). Each type has a file in `shared/doc-types/`.
+- **Four sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family; draft, check, then fix) and the voice, structure and length of its type. `agent-plain-writing-common` handles notices, reply rewrites, and unclear requests (with a handoff table to the other three types).
+- **Four document types in two voice families:** `plain` (`tech-blog`, `user-guide`, `common`) and `creative` (`essay`). Each type has a file in `shared/doc-types/`.
 - **Three language folders** with the unit, numeric limits, banned phrases, jargon list and examples.
 - **A checker script**, `check_style.py` (Python 3.9+, standard library only). Each sub-skill holds its own copy.
 - **An optional run script**, `writing_run.py`. It saves each stage and a log only when you ask for a run or a log.
@@ -57,7 +57,7 @@ On limits and structure, `doc-types` wins over `skill-core.md`. On words and gra
 ├── shared/                   # the only place to edit skill content
 │   ├── skill-core.md
 │   ├── families/             # plain.md, creative.md
-│   ├── doc-types/            # tech-blog, essay, api-design, user-guide, common
+│   ├── doc-types/            # tech-blog, essay, user-guide, common
 │   ├── languages/{vi,en,ja}/ # profile.json, profile.md, banned.txt, banned-guide.md,
 │   │                         # terms.txt, examples/
 │   ├── templates/PLAIN-WRITING.example.md
