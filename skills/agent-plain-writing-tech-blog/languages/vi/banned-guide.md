@@ -42,7 +42,7 @@ AI đọc file này, không đọc `banned.txt`. Tiêu đề mỗi bảng cho bi
 |---|---|
 | phù hợp, thích hợp *(warn)* | điều kiện cụ thể |
 | nếu cần *(warn)* | điều kiện cụ thể, hoặc bỏ cụm này |
-| v.v., và các thứ *(warn)* | liệt kê đủ, hoặc bỏ cụm này |
+| v.v. *(warn)* | liệt kê đủ, hoặc bỏ cụm này |
 | nhanh chóng, dễ dàng *(warn)* | con số lấy từ nguồn (ms, số bước). Nguồn không có số thì dùng chi tiết nhìn thấy được, hoặc bỏ từ |
 | linh hoạt *(warn)* | nói cấu hình được gì, bằng cách nào |
 | hiệu quả *(warn)* | tiêu chí đo được |
