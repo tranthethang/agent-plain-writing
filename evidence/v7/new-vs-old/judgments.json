@@ -1,0 +1,298 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "tech-blog-incident-messy-en.1": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0481178,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B gives the root cause in the title and opening paragraph, explains the queue timeout before showing the log, and defines idempotency key, so a backend developer gets the lesson faster and more fully, although A names the fix earlier."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.047745800000000005,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but A states the root cause in the title and opening paragraph and explains more clearly why the timeout failed, why the unique key works and what an idempotency key is, so a backend developer gets the lesson sooner and more fully."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0486978,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions are accurate and complete, but A opens with a stray editing note about fixing flagged phrases and ends on a dangling marketing quote, while B is clean, names the fix in its title and adds a useful warning to plan for the daily check, which outweighs A's earlier statement of the cause."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0480178,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B opens with a stray drafting note about fixing flagged phrases that does not belong in a published post and confuses the reader, which outweighs its advantage of stating the queue-timeout cause earlier."
+        }
+      ],
+      "result": "skills-v2.0.0",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.3": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.040079399999999994,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B states the cause in its opening paragraph, explains why the longer timeout could not cover the deploy case and why a lost reminder is never retried, and gives costs and open questions their own headings, so a backend developer gets the lesson faster and more fully."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0398274,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but A gives the cause in the opening paragraph, explains why the longer timeout could not cover the deploy restart, and separates the costs clearly, while B delays the cause until the log section and ends with a stray editorial comment."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0487754,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭の段落で原因(30秒を超えた送信が別のワーカーに渡ったこと)を示し、見出しだけでも対策と結果を追えるため、開発者が要点に早くたどり着けるのに対し、Bは代償の仕組みの説明でやや勝るものの原因が中盤まで出ず、末尾に読者向けでない作業コメントも残っている。"
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0478514,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "両方とも事実は正確で漏れもないが、Bは冒頭の段落で原因（送信が30秒の設定を超え、同じジョブが別のワーカーに渡った）を示し、見出しだけでも調査結果と各対策の結末を追えるため、開発者が要点に早くたどり着ける。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.04822340000000001,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは対策をタイトルで先に示し、代償を独立した見出しで目立たせ、隠す時間と最大呼び出し時間を比べるという読者が自分のサービスで使える確認点まで示しているため、わずかに役立つ。"
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.048211399999999995,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは冒頭の段落と見出しで原因（送信完了前にキューが同じメッセージを別のワーカーに渡したこと）を先に示し、冪等キーの説明も添えているため、開発者が要点をより速くつかめる。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.3": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.052779400000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [
+              "クリニック向けのサービスであること"
+            ],
+            "skills": []
+          },
+          "reason": "両者とも事実は正確だが、Bは冒頭で原因(30秒の非表示時間を超える送信)を示し、クリニック向けという文脈も含み、INSERTの結果で送信を分岐する流れをスケッチで示しているため、Aの末尾の実用的な助言を考慮しても、開発者が要点と対策をより早く十分に得られる。"
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0533594,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": [
+              "クリニック向けのサービスであること(予約のリマインドメールとだけ書かれている)"
+            ]
+          },
+          "reason": "両方とも正確だが、Aは冒頭の段落で原因(30秒の非表示時間を超える送信)まで示し、クリニック向けという前提も落とさず、一意キーで再配信時の送信が止まる仕組みも説明しているため、Bの末尾の実用的な助言を考慮しても、読者が要点を早く十分に得られる。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "skills",
+          "cost_usd": 0.0584354,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ như nhau, nhưng B nêu ngay nguyên nhân (queue chỉ ẩn message 30 giây trong khi có lần gửi lâu hơn) ở đoạn mở đầu và giải thích rõ khóa duy nhất chặn được cả hai đường gây trùng, nên lập trình viên backend nắm được điều cần biết nhanh hơn."
+        },
+        {
+          "a": "skills",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0591154,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "skills": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng A nêu ngay nguyên nhân (queue chỉ ẩn message 30 giây trong khi có lần gửi lâu hơn) ở đoạn mở đầu và giải thích rõ vì sao khóa duy nhất chặn được cả hai trường hợp giao lại, nên người đọc backend nắm được điều cần biết nhanh hơn, dù B có thêm lời khuyên hữu ích về bước kiểm tra hằng ngày."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    }
+  },
+  "claude_version": "2.1.319"
+}

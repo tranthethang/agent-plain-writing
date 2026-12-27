@@ -1,0 +1,257 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "tech-blog-incident-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.049497799999999995,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both are accurate and complete, but B gets the reader through the same incident and fix faster, naming the fix in its title, while A adds an off-topic marketing line and a closing advice list that mostly repeats the post, which outweighs A's earlier statement of the cause."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0491258,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but B states the cause in its opening paragraph, explains the queue's behavior before the log, and closes with checks that backend developers can apply to their own queues, which outweighs its extra length and the stray marketing line at the end."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0499058,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B states the cause in the opening, explains the queue mechanism before the investigation, and ends with lessons backend developers can apply to their own queues, while A drops the marketing line into the middle of its setup."
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0497178,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions are accurate and complete, but A states the cause in its opening paragraph, explains the queue timeout before the log, and ends with checks a backend developer can apply to their own queue, while B delays the cause and interrupts its setup with the marketing line."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.057095400000000004,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Aは見出しで有効だった対策を先に示し、調査から代償までを無駄なく読ませるのに対し、Bは冒頭で原因を示す利点があるものの、末尾の要点が本文の繰り返しに近く、開発者に無関係な宣伝文で終わっている。"
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0506874,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Aは末尾に障害と無関係で裏付けのないマーケティング文を載せ、見出しの細分化とまとめの繰り返しで長くなっているのに対し、Bは一意キーという解決策を題名で先に示し、原因・対策・代償を無駄なく伝えているため、開発者の読者により役立つ。"
+        }
+      ],
+      "result": "skills-v2.0.0",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0487754,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "Both versions are accurate and complete, but A states the cause in its opening, explains why a longer timeout cannot cover a worker that stops between send and delete, and gives readers advice for their own queues, which outweighs the promotional line set apart at its end."
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0486954,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but B explains more clearly why a longer timeout cannot cover a worker restart and how the unique key can lose a reminder, and it ends with advice backend developers can apply to their own queues, which outweighs its slightly greater length and the marketing line in its footer."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.049463400000000005,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは冒頭で原因を示し、見出しで対策・代償・未解決点をすぐ探せるうえ、デプロイ時の再起動も含む2つの確認点を読者に渡しているため、開発者が要点を早く十分に得られる。"
+        },
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0573114,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "reason": "両版とも正確で必要な事実も揃っているが、Bはタイトルと見出しだけで対策、原因、120秒延長の限界、代償まで伝わり、30秒の仕組みを何度も説明するAより短く読み通せる。"
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills-v2.0.0",
+          "cost_usd": 0.0543834,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "none": [],
+            "skills-v2.0.0": []
+          },
+          "missing": {
+            "none": [],
+            "skills-v2.0.0": [
+              "クリニック向けのサービスであること（「患者さん」とあるだけで明示されていない）"
+            ]
+          },
+          "reason": "両版とも原因、対策、代償を正確に伝えているが、Aは末尾に読者に無関係な宣伝文を載せており、Bは題名で有効だった対策を先に示し、30秒対48秒という確認すべき数字で簡潔に締めているため、クリニック向けの明示がない小さな欠落を差し引いても開発者に役立つ。"
+        },
+        {
+          "a": "skills-v2.0.0",
+          "b": "none",
+          "cost_usd": 0.0555434,
+          "status": "ok",
+          "winner": "skills-v2.0.0",
+          "claims": {
+            "skills-v2.0.0": [],
+            "none": []
+          },
+          "missing": {
+            "skills-v2.0.0": [
+              "クリニック向けのサービスであること（「予約のリマインドメール」「患者さん」とあるだけで、クリニック向けとは書いていない）"
+            ],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で、Aに欠けるのはクリニック向けという軽微な背景だけであり、Aは見出しで対策と結論を示しながら原因・失敗した対策・代償を簡潔に伝えるのに対し、Bは原因を冒頭で示し説明も丁寧だが、前置きや仕切りが多く、末尾に開発者には無関係な宣伝文を残している。"
+        }
+      ],
+      "result": "skills-v2.0.0",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    }
+  },
+  "claude_version": "2.1.319"
+}

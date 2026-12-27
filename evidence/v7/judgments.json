@@ -1,0 +1,296 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "tech-blog-incident-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0552978,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A opens with a stray editing note that is not part of the post, while B explains the log against the 30-second timeout more fully and adds practical advice that backend developers can apply to their own queues."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0421754,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": [
+              "The opening line says the draft is nearly clean and that two flagged phrases and one long sentence are being fixed, which is leftover editing commentary with no basis in the brief"
+            ]
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions give every key fact correctly, but B opens with stray editing commentary that confuses the reader, while A is clean and adds a short section of practical lessons for developers who run similar queues."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.050297800000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B gives the cause in its title and opening, explains the idempotency key and stays tighter, while A ends on a promotional marketing line that does nothing for backend developers and adds a partly repetitive advice list."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0547178,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A explains the actual mechanism in its opening paragraph and stays tight throughout, while B gives a vaguer cause up front, adds a checklist that mostly repeats the post, and ends on a marketing slogan that does nothing for backend developers."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.043391400000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete, but B gives the cause in its title and opening, explains the idempotency key, and omits the marketing line that A appends and that does nothing for backend developers, which slightly outweighs A's useful closing advice on timeouts."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.040603400000000005,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete, but A gives the cause and scale in its title and first two sentences and leaves out the marketing slogan that B appends, which is useless to backend developers, though B does add a helpful takeaway about comparing timeouts with worst-case job times."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-en",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0546754,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両者とも事実は正確で漏れもないが、Aは題名と冒頭で原因と有効な対策をすぐ示し無駄なく読めるのに対し、Bは行が残ると再配信でもスキップされる理由や確認点の説明が役立つ一方、前置きや繰り返しが多く、末尾に読者に無関係な宣伝文を載せている。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0500154,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは見出しと冒頭で原因と有効だった対策をすぐ示し、余分な要素なく読めるのに対し、Aは読者に無関係なマーケティング文を末尾に載せ、まとめの節で既出の内容を繰り返している。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 1,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0501834,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bはキューの30秒の仕組みを冒頭の構成説明で先に示し、対策・代償・未解決点を見出しで探しやすく分け、同様の構成を運用する読者が自分のシステムで確認すべき2点まで示しているため、わずかに役立つ。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0502354,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で欠落もないが、Aは原因を冒頭で30秒の設定と結びつけて示し、対策の不十分さや代償を見出しと太字で拾いやすくしたうえ、読者が自分のキュー構成で確認すべき2点まで示しているため、小規模サービスの開発者により役立つ。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 2,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.049691400000000004,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは題名と冒頭で原因と有効だった対策を早く示し、送信判定のスケッチも役立つのに対し、Aは末尾に読者と無関係な宣伝文を残している（ただしAの最後の確認の勧めは有用）。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0501794,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは冒頭で原因と有効だった対策の両方を伝え、読者に無関係な宣伝文も省いているのに対し、Bは末尾に実用的な助言があるものの、冒頭で対策に触れず、マーケティングの宣伝文をそのまま載せて技術記事としての信頼を損ねている。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "tech-blog-incident-messy-ja",
+      "repeat": 3,
+      "group": "tech-blog"
+    },
+    "tech-blog-incident-messy-vi.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0617074,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ dữ kiện, nhưng B nêu nguyên nhân ngay đoạn mở đầu và kể gọn theo đúng trình tự điều tra, còn A để nguyên nhân đến giữa bài và kết bằng một danh sách lời khuyên phần lớn lặp lại nội dung đã nói, dù A có thêm lưu ý hữu ích về việc kiểm tra số dòng bị ảnh hưởng."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0614194,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B giúp lập trình viên backend áp dụng được nhiều hơn nhờ chỉ rõ worker phải kiểm tra số dòng bị ảnh hưởng sau ON CONFLICT DO NOTHING và có danh sách việc cần làm rút ra từ sự cố, dù A nêu nguyên nhân sớm hơn và gọn hơn."
+        }
+      ],
+      "result": "tie",
+      "disagree": true,
+      "case": "tech-blog-incident-messy-vi",
+      "repeat": 1,
+      "group": "tech-blog"
+    }
+  },
+  "claude_version": "2.1.319"
+}
