@@ -191,7 +191,7 @@ Edit skill content **only** in `shared/`. `scripts/sync_shared.py` generates the
 ├── skills/                   # Generated sub-skills (do not edit by hand)
 ├── docs/                     # Full English documentation
 ├── evals/                    # Cases, two-arm runner, blind judge, trigger eval, scorer
-├── evidence/                 # Raw outputs and results from simulated runs
+├── evidence/                 # Current eval status of the four skills
 ├── tests/                    # Automated unittest suite (standard library only)
 ├── CHANGELOG.md              # Versions; the top entry owns the version number
 └── AGENTS.md                 # Repository editing rules for contributors and AI agents
@@ -229,7 +229,7 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 - **Breaking changes:** Version `3.0.0` removes `--short-brief`, which now exits `2`. Drop it from your commands. Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common`, both `user-guide` rows and `tech-blog` `3.0.0`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md), [`v5`](evidence/v5/README.md), [`v7`](evidence/v7/README.md) and [`v8`](evidence/v8/README.md).
+- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common`, both `user-guide` rows and `tech-blog` `3.0.0`. See [evidence/](evidence/README.md) for the current status of each skill.
 
   | Skill | Version | Wins / losses / ties with the skill | Result |
   | --- | --- | --- | --- |

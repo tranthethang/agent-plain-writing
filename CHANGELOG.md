@@ -23,7 +23,7 @@
 - Two `user-guide` eval stories in `vi`, `en` and `ja`: a long task with branches, and a technical guide to rewrite.
 - An optional reason line for each item on the human sheet. The score ignores it.
 
-Run `v8` measured these rules on two new stories. One human preferred no skill in 7 of 12 pairs, with 4 wins for the skill and 1 tie. Our stop rule for that result is "remove the skill". The skill is still in this version, and its future is open. An AI judge preferred `3.1.0` over `3.0.0` in 11 of 18 pairs. See `evidence/v8/README.md`.
+Run `v8` measured these rules on two new stories. One human preferred no skill in 7 of 12 pairs, with 4 wins for the skill and 1 tie. Our stop rule for that result is "remove the skill". The skill is still in this version, and its future is open. An AI judge preferred `3.1.0` over `3.0.0` in 11 of 18 pairs. See `evidence/README.md`.
 
 ## 3.0.0
 
@@ -52,7 +52,7 @@ Run `v8` measured these rules on two new stories. One human preferred no skill i
 
 No Vietnamese post was among the sources.
 
-Run `v7` measured these rules on two new stories. One human preferred the skill over no skill in 7 of 12 pairs, with 4 losses and 1 tie. That is just below our "keep" limit. An AI judge preferred `3.0.0` over `2.0.0` in 14 of 18 pairs. See `evidence/v7/README.md`.
+Run `v7` measured these rules on two new stories. One human preferred the skill over no skill in 7 of 12 pairs, with 4 losses and 1 tie. That is just below our "keep" limit. An AI judge preferred `3.0.0` over `2.0.0` in 14 of 18 pairs. See `evidence/README.md`.
 
 ## 2.0.0
 

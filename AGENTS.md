@@ -46,7 +46,8 @@ evals/                    # see evals/README.md
 ├── thresholds.json       # keep, revise or reconsider. Commit before a full run
 ├── run_triggers.py       # which skill loads for an unnamed request (triggers.json)
 └── score.py              # compliance check, not a quality score
-evidence/<run>/           # outputs and results from real-agent runs (tracked)
+evidence/README.md        # current eval status of the four skills
+evidence/<run>/           # created by a new eval run. Old runs are in the git history
 tests/                    # unittest, standard library only
 ```
 
