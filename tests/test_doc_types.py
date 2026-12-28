@@ -52,7 +52,6 @@ class TypeSetTests(unittest.TestCase):
             essay = profile(lang)["types"]["essay"]
             self.assertEqual(essay["sentence"], sentence[lang])
             self.assertEqual(essay["paragraph"], 6)
-            self.assertIsNone(essay["length"])
             self.assertIsNone(essay["terms"])
 
     def test_banned_sections_have_no_old_types(self):
@@ -125,20 +124,24 @@ class CheckerFeatureTests(unittest.TestCase):
         r = run_checker("One.\n\n```\nResult: ok\n```\n\nTwo.\n", "--lang", "en", "--type", "tech-blog")
         self.assertEqual(r.returncode, 0)
 
-    def test_short_brief_uses_length_short(self):
-        hi = profile("en")["types"]["tech-blog"]["length_short"][1]
-        text = " ".join(["Word"] * (hi + 50)) + ".\n"
-        full = run_checker(text, "--lang", "en", "--type", "tech-blog").stdout
-        short = run_checker(text, "--lang", "en", "--type", "tech-blog", "--short-brief")
-        self.assertNotIn("Length about", full)
-        self.assertIn("Length about", short.stdout)
+    def test_short_brief_option_is_gone(self):
+        r = run_checker("Short text.\n", "--lang", "en", "--type", "tech-blog", "--short-brief")
+        self.assertEqual(r.returncode, 2)
 
-    def test_length_warns_only_above_upper_limit(self):
-        prof = {"length_label": "words"}
-        self.assertIsNone(checker.length_warning(prof, [600, 800], 235))
-        self.assertIsNone(checker.length_warning(prof, [600, 800], 800))
-        self.assertIn("Length about 900", checker.length_warning(prof, [600, 800], 900))
-        self.assertIn("Length about 550", checker.length_warning(prof, [300, 500], 550))
+    def test_no_profile_has_a_length_range(self):
+        for lang in LANGS:
+            for name, cfg in profile(lang)["types"].items():
+                self.assertEqual([k for k in cfg if k.startswith("length")], [], f"{lang} {name}")
+
+    def test_long_tech_blog_has_no_length_or_section_warning(self):
+        words = {"vi": "Máy chủ chạy lại.", "en": "The server runs again.", "ja": "サーバーを再起動した。"}
+        for lang in LANGS:
+            text = "# T\n\n## One\n\n" + "\n\n".join([words[lang]] * 600) + "\n"
+            with self.subTest(lang=lang):
+                r = run_checker(text, "--lang", lang, "--type", "tech-blog")
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertNotIn("Length about", r.stdout)
+                self.assertNotIn("sections", r.stdout)
 
 
 class ParityTests(unittest.TestCase):

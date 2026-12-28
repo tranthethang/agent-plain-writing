@@ -1,0 +1,36 @@
+{
+  "baseline": "skills-v2.0.0",
+  "candidate": "skills",
+  "groups": {
+    "tech-blog": {
+      "pairs": 18,
+      "wins": 14,
+      "losses": 1,
+      "ties": 3,
+      "errors": 0,
+      "order_disagreements": 3,
+      "claim_errors": {
+        "skills-v2.0.0": 0.5,
+        "skills": 2.0
+      },
+      "missing_facts": {
+        "skills-v2.0.0": 1.0,
+        "skills": 0.0
+      }
+    }
+  },
+  "skills": {
+    "tech-blog": {
+      "wins": 14,
+      "losses": 1,
+      "ties": 3,
+      "errors": 0,
+      "claim_errors": {
+        "skills-v2.0.0": 0.5,
+        "skills": 2.0
+      },
+      "result": "revise"
+    }
+  },
+  "excluded_pairs": []
+}

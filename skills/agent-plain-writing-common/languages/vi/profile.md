@@ -6,11 +6,10 @@ Các con số nằm trong `profile.json`. File này giải thích cách dùng.
 
 - Script đếm theo **tiếng** (âm tiết, tách bằng khoảng trắng).
 - 1 từ ≈ 1,4 tiếng. Câu 20 từ ≈ 28 tiếng.
-- Độ dài (`length`) được quy đổi từ tiếng sang từ.
 
 ## Ngưỡng và giọng
 
-Mọi con số (câu, đoạn, độ dài, thuật ngữ) nằm trong `profile.json`. File này không nhắc lại số.
+Mọi con số (câu, đoạn, thuật ngữ) nằm trong `profile.json`. File này không nhắc lại số.
 Giọng, người xưng và cấu trúc do phần loại văn bản trong `SKILL.md` quyết định. Ngôn ngữ chỉ cho dạng từ:
 
 - Ngôi thứ nhất: "tôi". Gọi người đọc: "bạn".

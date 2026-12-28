@@ -131,7 +131,7 @@ Exit codes for `check_style.py`:
 | `1`  | Style or rule violations found in the draft                           |
 | `2`  | Usage, config, or checker error (fix the command or config, not text) |
 
-`--source <brief>` flags numbers in the draft that the source does not hold. `10,000`, `10.000` and `10000` count as equal. Other flags include `--non-tech`, `--config CONFIG`, and `--short-brief`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
+`--source <brief>` flags numbers in the draft that the source does not hold. `10,000`, `10.000` and `10000` count as equal. Other flags include `--non-tech` and `--config CONFIG`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
 
 ### Optional: staged run
 
@@ -153,11 +153,11 @@ This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lan
 
 | Language | Unit                | `tech-blog` | `essay` | `user-guide` | `common` |
 | -------- | ------------------- | ----------- | ------- | ------------ | -------- |
-| `vi`     | syllables (_tiếng_) | 28 / 3      | 40 / 6  | 16 / 3       | 28 / 3   |
-| `en`     | words               | 20 / 3      | 30 / 6  | 12 / 3       | 20 / 3   |
-| `ja`     | characters (字)     | 60 / 3      | 80 / 6  | 40 / 3       | 60 / 3   |
+| `vi`     | syllables (_tiếng_) | 28 / 6      | 40 / 6  | 16 / 3       | 28 / 3   |
+| `en`     | words               | 20 / 6      | 30 / 6  | 12 / 3       | 20 / 3   |
+| `ja`     | characters (字)     | 60 / 6      | 80 / 6  | 40 / 3       | 60 / 3   |
 
-For `tech-blog`, the length ceiling is 600 to 800 words (`300–500` short) for `vi` and `en`. For `ja`, it is 1500 to 2000 字 (`750–1250` short). Other types have no length range.
+No type has a length limit. The rules only say not to pad.
 
 ### Full documentation
 
@@ -223,14 +223,13 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 | `--type blog` is rejected                       | Use `--type tech-blog` instead (the default `--type` is now `common`).                                         |
 | `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
 | Antigravity IDE does not list the four skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
-| Checker warns about `tech-blog` length          | Warnings fire only above the upper ceiling. Trim excess text; the script never asks for padding or fails on length alone. |
 
 ## Status, roadmap, and known issues
 
-- **Breaking changes:** Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
+- **Breaking changes:** Version `3.0.0` removes `--short-brief`, which now exits `2`. Drop it from your commands. Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common` and `user-guide`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md) and [`v5`](evidence/v5/README.md).
+- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common`, `user-guide` and `tech-blog` `3.0.0`. See the reports for [`v3`](evidence/v3/README.md), [`v4`](evidence/v4/README.md), [`v5`](evidence/v5/README.md) and [`v7`](evidence/v7/README.md).
 
   | Skill | Version | Wins / losses / ties with the skill | Result |
   | --- | --- | --- | --- |
@@ -239,13 +238,15 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
   | `api-design` | `1.0.0` | 0 / 9 / 0 | reconsider |
   | `api-design` | `1.2.0` | 4 / 3 / 2 | retire: a human preferred no skill in 5 of 6 pairs |
   | `tech-blog` | `1.0.0` | 0 / 8 / 1 | reconsider |
+  | `tech-blog` | `3.0.0` | 10 / 4 / 4 | not "keep": a human preferred the skill in 7 of 12 pairs, with 4 losses |
   | `user-guide` | `1.1.0` | 0 / 6 / 12 | revise |
 
-  - "Reconsider" means that the skill lost more pairs than it won. We have not changed `tech-blog` yet.
+  - "Reconsider" means that the skill lost more pairs than it won.
   - "Retire" follows a stop rule set before run `v5`. The human check decides there, because the human and the judge agreed on only 3 of 6 pairs. The judge alone gives "revise". Version `2.0.0` removed the skill.
-  - "Revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
+  - Version `3.0.0` of `tech-blog` has new rules. The human check decides there, because the human and the judge agreed on 8 of 12 pairs. "Keep" needs wins in 2/3 of the pairs that are not ties, and the human gives 7 of 11. The judge alone gives "revise".
+  - For `user-guide`, "revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
   - The sample is small and simulated. The judge and the writer come from one model family. No human checked the judge in `v3`. In `v4`, one human agreed with it on only 6 of 10 pairs, below our 70% limit, and preferred the output without the skill in 8 of them.
-  - All 90 outputs with the skills in `v3`, `v4` and `v5` pass the checker, so passing it does not show better writing.
+  - All 126 outputs with the skills in `v3`, `v4`, `v5` and `v7` pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support

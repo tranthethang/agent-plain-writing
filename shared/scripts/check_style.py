@@ -462,23 +462,6 @@ def load_project_config(config_path):
     return data, False
 
 
-def length_range(cfg, short_brief=False):
-    """Return the (lo, hi) length range, or None. A short brief uses `length_short` when the profile has it."""
-    if short_brief and cfg.get("length_short"):
-        return cfg["length_short"]
-    return cfg.get("length")
-
-
-def length_warning(prof, rng, length):
-    """Return a warning only when the length is above the upper limit, else None. A shorter text is fine."""
-    if not rng:
-        return None
-    lo, hi = rng
-    if length <= hi:
-        return None
-    return f'Length about {length} {prof["length_label"]} (allowed {lo}-{hi})'
-
-
 def rhythm_variance_warning(sent_lengths, prof):
     """Warn when a multi-sentence draft has overly uniform sentence lengths."""
     rhythm = prof.get("rhythm") or {}
@@ -662,10 +645,6 @@ def format_rules(lang, doc_type, prof, cfg, proj=None):
     if cfg.get("paragraph") is not None:
         soft = cfg["paragraph"]
         parts.append(f"paragraph={soft} sentences (hard_max={math.ceil(soft * mult)})")
-    if cfg.get("length"):
-        parts.append(f"length={cfg['length'][0]}-{cfg['length'][1]} {prof['length_label']}")
-    if cfg.get("length_short"):
-        parts.append(f"length_short={cfg['length_short'][0]}-{cfg['length_short'][1]} {prof['length_label']}")
     if cfg.get("terms") is not None:
         parts.append(f"terms_max={cfg['terms']}")
     if cfg.get("steps") is not None:
@@ -777,10 +756,9 @@ def _is_title_case_en(heading_text):
     return cap_count / len(after_first) >= 0.75
 
 
-def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg):
+def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks):
     """Check mechanical formatting and type-specific prose structure outside code fences."""
     issues, warnings = [], []
-    h2_count = 0
     for lineno, line in lines_outside_fences(raw):
         if doc_type in ("tech-blog", "essay"):
             found = EMOJI_RE.findall(line)
@@ -795,8 +773,6 @@ def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, c
                 warnings.append(f'Title Case heading (line {lineno}): use sentence case for "{htext[:60]}"')
             if doc_type == "essay" and len(hashes) in (2, 3):
                 issues.append(f'Section heading not allowed in essay (line {lineno}): "{line.strip()[:60]}"')
-            if doc_type == "tech-blog" and len(hashes) == 2:
-                h2_count += 1
 
     if doc_type == "common":
         seen_first_para = False
@@ -821,11 +797,6 @@ def formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, c
         if staccato_run >= 3:
             warnings.append(f"Staccato rhythm: {staccato_run} consecutive 1-sentence paragraphs")
 
-    if doc_type == "tech-blog":
-        rng = cfg.get("length")
-        if rng and length >= rng[0] and not (3 <= h2_count <= 5):
-            warnings.append(f"tech-blog has {h2_count} ## sections (expected 3-5)")
-
     return issues, warnings
 
 
@@ -840,8 +811,6 @@ def main():
                     help="limit jargon (reader is outside the field)")
     ap.add_argument("--config", default=None,
                     help="path to PLAIN-WRITING.md (default: search the current folder, then its parents)")
-    ap.add_argument("--short-brief", action="store_true",
-                    help="use length_short when the type has it")
     ap.add_argument("--source", default=None,
                     help="path to source brief for number grounding check")
     ap.add_argument("--rules", action="store_true",
@@ -1001,11 +970,8 @@ def main():
             issues.append(f'Jargon: {len(found)} terms (max {cfg["terms"]}): {", ".join(found)}')
 
     length = round(total / prof["length_divisor"])
-    lw = length_warning(prof, length_range(cfg, args.short_brief), length)
-    if lw:
-        warnings.append(lw)
 
-    fmt_issues, fmt_warnings = formatting_and_structure_issues(raw, lang, doc_type, prof, blocks, length, cfg)
+    fmt_issues, fmt_warnings = formatting_and_structure_issues(raw, lang, doc_type, prof, blocks)
     issues += fmt_issues
     warnings += fmt_warnings
 

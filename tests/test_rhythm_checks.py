@@ -36,16 +36,18 @@ class RhythmCheckTests(unittest.TestCase):
         self.assertIn("hard max 30", r.stdout)
 
     def test_paragraph_soft_and_hard_ceiling(self):
-        # en tech-blog: paragraph soft=3, hard=5.
-        p4 = "One word. Two words here. Three words in line. Four."
-        r4 = run_checker(p4, "en", "tech-blog")
-        self.assertEqual(r4.returncode, 0, r4.stdout + r4.stderr)
-        self.assertIn("soft target 3", r4.stdout)
-
-        p6 = "One. Two words. Three words here. Four. Five words. Six."
-        r6 = run_checker(p6, "en", "tech-blog")
-        self.assertEqual(r6.returncode, 1, r6.stdout + r6.stderr)
-        self.assertIn("hard max 5", r6.stdout)
+        # tech-blog: paragraph soft=6, hard=9 in every language.
+        sentence = {"vi": "Máy chủ chạy lại. ", "en": "The server runs again. ", "ja": "再起動した。"}
+        for lang, s in sentence.items():
+            with self.subTest(lang=lang):
+                r6 = run_checker(s * 6, lang)
+                self.assertNotIn("soft target 6", r6.stdout)
+                r7 = run_checker(s * 7, lang)
+                self.assertEqual(r7.returncode, 0, r7.stdout + r7.stderr)
+                self.assertIn("soft target 6", r7.stdout)
+                r10 = run_checker(s * 10, lang)
+                self.assertEqual(r10.returncode, 1, r10.stdout + r10.stderr)
+                self.assertIn("hard max 9", r10.stdout)
 
     def test_monotonous_rhythm_warns_across_languages(self):
         cases = [

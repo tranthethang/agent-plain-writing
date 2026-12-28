@@ -23,6 +23,19 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 ## Runs
 
+### `v7/`
+
+Two new messy `tech-blog` stories in three languages, three arms and three repeats, run on 2026-12-27. The arms are no skill, version `2.0.0` and version `3.0.0`. The models are the same as in `v3`. See [v7/README.md](v7/README.md).
+
+| Version `3.0.0` against no skill | Wins / losses / ties |
+|---|---|
+| Human, 12 pairs (decides) | 7 / 4 / 1: not "keep" |
+| Judge, 18 pairs | 10 / 4 / 4: revise |
+
+The human and the judge agreed on 8 of 12 pairs, so the human's answers decide. "Keep" needs wins in at least 2/3 of the pairs that are not ties, and the human gives 7 of 11. Version `3.0.0` beat version `2.0.0` in 14 of 18 pairs, by the judge.
+
+Limits: two simulated stories, one human with no Japanese pairs, a check that was not fully blind, and a writer and a judge from one model family.
+
 ### `v6/`
 
 A trigger eval only: 31 requests that name no skill, three times each, run on 2026-12-27 with version `2.0.0`. The model is `claude-sonnet-5-6`. See [v6/README.md](v6/README.md).

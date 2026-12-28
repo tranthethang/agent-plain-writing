@@ -19,7 +19,7 @@ Putting words such as "clear" or "friendly" in a prompt does not fix this. The s
 
 ## What is in it
 
-- **Four sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family; draft, check, then fix) and the voice, structure and length of its type. `agent-plain-writing-common` handles notices, reply rewrites, and unclear requests (with a handoff table to the other three types).
+- **Four sub-skills,** `agent-plain-writing-<type>`. Each has the core rules and workflow (6 shared rules plus rules per voice family; draft, check, then fix) and the voice and structure of its type. `agent-plain-writing-common` handles notices, reply rewrites, and unclear requests (with a handoff table to the other three types).
 - **Four document types in two voice families:** `plain` (`tech-blog`, `user-guide`, `common`) and `creative` (`essay`). Each type has a file in `shared/doc-types/`.
 - **Three language folders** with the unit, numeric limits, banned phrases, jargon list and examples.
 - **A checker script**, `check_style.py` (Python 3.9+, standard library only). Each sub-skill holds its own copy.
@@ -36,7 +36,7 @@ Each fact has one owner file in `shared/`, and other files point to it. The `SKI
 |---|---|
 | Workflow and core rules | `shared/skill-core.md` |
 | Voice family | `shared/families/<family>.md` |
-| Voice, structure, length policy, rhythm | `shared/doc-types/<type>.md` |
+| Voice, structure, length rule, rhythm | `shared/doc-types/<type>.md` |
 | Unit and numeric limits | `shared/languages/<lang>/profile.json` |
 | Banned phrases | `shared/languages/<lang>/banned.txt` (checker list), `banned-guide.md` (what the agent reads) |
 | Grammar traps, pronoun and level words | `shared/languages/<lang>/profile.md` |

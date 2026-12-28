@@ -21,7 +21,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
    ```
    You get `<case>.none.1.md`, `<case>.skills.1.md` and `run-meta.json`, which holds the cost of each call.
 
-2. Write the cases you want, three times each. Without `--cases`, all 30 cases run:
+2. Write the cases you want, three times each. Without `--cases`, all 36 cases run:
    ```bash
    python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run> --repeats 3
    ```
@@ -89,11 +89,12 @@ A number is sourced if it appears in the case. It also counts when it equals one
 |---|---|
 | `<type>-<lang>` (12) | A clean summary with subsections |
 | `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
+| `tech-blog-incident-messy-<lang>`, `tech-blog-speedup-messy-<lang>` (6) | Longer messy notes with failed attempts, logs, a cost and an open question |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
 
 Each file has these parts:
 
-- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `short_brief: true` checks length against `length_short`, and `mode: rewrite` marks a reply to rewrite.
+- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `mode: rewrite` marks a reply to rewrite.
 - A `# SIMULATED DATA` heading.
 - `## Audience`: the reader.
 - `## Brief`: all that the writer sees, together with `## Audience`.

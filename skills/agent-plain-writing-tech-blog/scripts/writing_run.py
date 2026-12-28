@@ -164,13 +164,11 @@ def has_text(path):
     return True
 
 
-def run_style_check(target_file, lang, doc_type, non_tech=False, short_brief=False, config=None):
+def run_style_check(target_file, lang, doc_type, non_tech=False, config=None):
     checker = Path(__file__).resolve().parent / "check_style.py"
     cmd = [sys.executable, str(checker), str(target_file), "--lang", lang, "--type", doc_type]
     if non_tech:
         cmd.append("--non-tech")
-    if short_brief:
-        cmd.append("--short-brief")
     if config:
         cmd.extend(["--config", str(config)])
     proc = subprocess.run(cmd, capture_output=True, text=True)
@@ -228,7 +226,6 @@ def review_without_run(args):
     rc, out = run_style_check(
         target, args.lang, args.doc_type,
         non_tech=args.non_tech,
-        short_brief=args.short_brief,
         config=args.config,
     )
     if args.json:
@@ -273,7 +270,6 @@ def cmd_stage(args):
         rc, out = run_style_check(
             target, lang, doc_type,
             non_tech=args.non_tech,
-            short_brief=args.short_brief,
             config=args.config,
         )
         event["check_exit"] = rc
@@ -340,7 +336,6 @@ def cmd_done(args):
     rc, out = run_style_check(
         final, created["lang"], created["type"],
         non_tech=args.non_tech,
-        short_brief=args.short_brief,
         config=args.config,
     )
     if rc != 0:
@@ -386,7 +381,6 @@ def build_parser():
     p_stage.add_argument("--lang", default=None, choices=available_langs(), help="Override language")
     p_stage.add_argument("--type", dest="doc_type", default=None, choices=list(PITCH_TEMPLATES), help="Override document type")
     p_stage.add_argument("--non-tech", action="store_true", help="Pass --non-tech to check_style.py")
-    p_stage.add_argument("--short-brief", action="store_true", help="Pass --short-brief to check_style.py")
     p_stage.add_argument("--config", default=None, help="Pass --config to check_style.py")
     p_stage.add_argument("--root", default=None, help="Workspace root (default: cwd)")
     p_stage.add_argument("--no-run", action="store_true",
@@ -402,7 +396,6 @@ def build_parser():
     p_done.add_argument("run", help="Run directory path, folder name, or ID")
     p_done.add_argument("--note", default=None, help="Completion note")
     p_done.add_argument("--non-tech", action="store_true", help="Pass --non-tech to check_style.py")
-    p_done.add_argument("--short-brief", action="store_true", help="Pass --short-brief to check_style.py")
     p_done.add_argument("--config", default=None, help="Pass --config to check_style.py")
     p_done.add_argument("--root", default=None, help="Workspace root (default: cwd)")
     p_done.add_argument("--no-run", action="store_true", help="Do nothing: no check and no log")

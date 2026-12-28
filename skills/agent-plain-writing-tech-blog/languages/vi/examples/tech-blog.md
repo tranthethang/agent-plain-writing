@@ -65,57 +65,70 @@ Ví dụ minh họa. Chi tiết trong câu chuyện là bịa để làm mẫu. 
 **Bad:** `## Cái giá ẩn của sự tiện lợi`
 **Good:** `## Vì sao state dùng chung làm chậm biểu mẫu`
 
-## Bài mẫu hoàn chỉnh (khoảng 610 từ)
+## Bài mẫu hoàn chỉnh
 
-```markdown
-# Tôi bỏ state toàn cục sau một buổi chiều mất trắng
+````markdown
+# Một React context dùng chung làm biểu mẫu cài đặt chậm 1.800 ms
 
-Nút "Lưu" trong app của tôi phản hồi chậm hai giây sau mỗi lần người dùng gõ phím. Tôi mất cả buổi chiều đổ lỗi cho server trước khi nhận ra lỗi nằm ngay ở cái store toàn cục mình từng tự hào.
+Gõ một chữ vào biểu mẫu cài đặt của chúng tôi, phải 1.800 ms sau chữ mới hiện ra. Cả 40 ô nhập cùng đọc một React context, nên mỗi lần gõ phím là tất cả render lại, kèm theo khung xem trước. Tôi chuyển state về từng biểu mẫu, và giờ cùng thao tác đó mất 12 ms.
 
-## Lúc đầu mọi thứ trông rất gọn
+## Vì sao trang thành ra như vậy
 
-Ba tháng trước, trang cài đặt chỉ có bốn ô nhập: tên, email, múi giờ và ngôn ngữ. Tôi gom cả bốn vào một state toàn cục để khỏi phải truyền prop qua ba tầng component lồng nhau.
+Lúc đầu trang chỉ có 4 ô. Tôi để chúng trong một context vì ngại truyền props qua ba tầng component. Thấy tiện, nên có thêm cài đặt nào chúng tôi cũng bỏ vào đó. Hai tháng sau, trang có 40 ô nhập, ba bảng chọn ngày và khung xem trước.
 
-Cách làm này chạy mượt đến mức tôi thấy mình thông minh hẳn ra. Mỗi lần thêm tính năng mới, tôi lại ném thêm vài trường vào đúng chỗ cũ. Tôi cứ nghĩ đằng nào dữ liệu cũng thuộc về màn hình cài đặt.
+Không ai trong nhóm thấy chậm, vì tài khoản test gần như không có gì để xem trước. Một bạn QA mở bản sao của một tài khoản thật, gõ thử cái tên rồi gửi cho chúng tôi video quay màn hình.
 
-Trong các buổi review code, không ai phản đối vì mọi thứ vẫn chạy bình thường. Số lượng dữ liệu còn ít nên máy tính xử lý xong trong nháy mắt. Sự trơn tru đó khiến tôi chủ quan suốt hai tháng liền.
+## Phần kiểm tra tên không hề chậm
 
-Hai tháng sau, trang đó phình lên 40 ô nhập, kèm ba bảng chọn ngày và một khung xem trước. Không ai trong nhóm để ý, cho đến khi QA gửi video quay cảnh con trỏ chuột đứng khựng lại. Mỗi lần gõ một chữ, màn hình đứng im gần hai giây rồi mới hiện ra.
+Tôi nghi server trước. Tuần trước đó, chúng tôi vừa thêm một bước kiểm tra, mỗi lần tên thay đổi lại gửi một request, nên request chậm có vẻ là câu trả lời hiển nhiên. Nhưng trong tab Network, request nào cũng về dưới 80 ms. Tôi tắt hẳn bước kiểm tra cho chắc, và chữ vẫn mất 1.800 ms mới hiện. Tôi đã mất hai tiếng cho hướng này.
 
-## Hai tiếng tìm lỗi nhầm chỗ
+## Vì sao `React.memo` không giúp được
 
-Phản xạ đầu tiên của tôi là mở tab Network để xem API nào đang treo. Toàn bộ request trả về dưới 80 ms, không một lỗi 500 nào xuất hiện. Tôi thậm chí còn gọi sang bạn backend để hỏi xem server có vừa đổi giới hạn gì không.
+Sau đó tôi mới mở Profiler của React DevTools và ghi lại một lần gõ phím. Rút gọn lại thì nó như sau:
 
-Bạn ấy kiểm tra log xong liền gửi lại ảnh chụp màn hình xanh lè, không một cảnh báo chậm. Thậm chí truy vấn nặng nhất trong cơ sở dữ liệu cũng chỉ mất 15 ms để phản hồi.
-
-Tôi đành quay sang nghi ngờ trình duyệt thiếu bộ nhớ rồi thử tắt hết extension. Nút "Lưu" vẫn ì ạch như cũ.
-
-Phải đến 4 giờ chiều, tôi mới mở React DevTools Profiler lên ghi lại một lần gõ phím. Màn hình hiện ra một màu đỏ rực: toàn bộ 40 ô nhập đều vẽ lại cùng lúc.
-
-Chỉ cần sửa một chữ trong ô tên, cây component lại chạy lại từ gốc đến ngọn. Khung xem trước nặng nhất cũng tính toán lại theo, dù chẳng liên quan gì đến tên người dùng. Ba bảng chọn ngày cũng dựng lại toàn bộ lịch tháng chỉ vì một ký tự thay đổi ở tận góc trên.
-
-## Cách tôi tách lại từng phần
-
-Tôi tắt trình soạn thảo đi và ngồi vẽ ra giấy xem ô nhập nào thật sự cần nói chuyện với ô nào. Hóa ra phần lớn các nhóm cài đặt đều đứng độc lập với nhau. Chỉ có hai ô liên quan đến quyền hạn là cần đọc dữ liệu từ phần tài khoản.
-
-Thay vì giữ một khối lớn, tôi tách state về đúng từng form con để mỗi phần tự giữ dữ liệu của mình. Những thứ dùng chung cho cả app như thông tin đăng nhập và ngôn ngữ hiển thị vẫn ở lại chỗ cũ. Phần xem trước chỉ đọc dữ liệu từ form đang mở thay vì lắng nghe cả cây state khổng lồ như trước.
-
-Công việc mất đúng một buổi sáng, chủ yếu là xóa bớt các hook nối dây chằng chịt. Tôi giữ nguyên tên các trường dữ liệu để không làm hỏng phần lưu tạm trên trình duyệt. Nhờ vậy, người dùng đang nhập dở cũng không bị mất chữ khi bản cập nhật mới chạy lên.
-
-Sau khi tách xong, tôi mở Profiler đo lại trên đúng thao tác gõ phím ban đầu. Thời gian vẽ lại giảm từ 1.800 ms xuống còn 12 ms, và con trỏ không còn khựng lại giữa chừng.
-
-## Thứ vẫn còn vướng
-
-Cách tách này giải quyết xong chuyện chậm, nhưng chưa phải phép màu cho mọi trường hợp. Khi hai tab khác nhau cần kiểm tra chéo dữ liệu trước lúc gửi lên server, tôi vẫn phải viết thêm một lớp nối nhỏ ở component cha.
-
-Lớp nối đó trông hơi thủ công và tôi chưa tìm ra cách nào gọn hơn. Nếu gom lên lại store chung thì lại quay về vết xe đổ cũ. Với 20 form độc lập, tách nhỏ là đường thẳng nhất, còn với một bảng tính liên kết chằng chịt thì câu chuyện lại khác.
-
-## Đừng hỏi chỗ nào tiện tay
-
-Sai lầm của tôi không nằm ở thư viện quản lý state, mà nằm ở câu hỏi tôi đặt ra lúc mới code. Tôi đã hỏi "nhét dữ liệu vào đâu cho đỡ phải truyền nhiều tầng", thay vì hỏi "ai thật sự cần đọc dữ liệu này".
-
-Hôm nay bạn thử mở dự án đang làm và đếm số trường nằm trong state toàn cục. Nếu con số vượt quá 5 mà không phải dữ liệu dùng chung cho cả app, hãy tách bớt trước khi nó làm chậm nút "Lưu" của bạn.
+```text
+Gõ một phím ở ô "name": 1.800 ms
+  SettingsPreview   1.310 ms
+  DatePicker x3       380 ms
+  40 ô nhập           110 ms
 ```
+
+Chỉ có tên thay đổi, nên tôi bọc các component còn lại trong `React.memo`. Nó bỏ qua component nào có props giữ nguyên, và ở đây đúng là props giữ nguyên. Lần ghi tiếp theo vẫn là 1.790 ms.
+
+Tôi đã quên rằng `React.memo` chỉ so sánh props. Component gọi `useContext` sẽ render lại mỗi khi giá trị của context đổi, mà giá trị của chúng tôi là một object mới sau mỗi lần gõ phím:
+
+```jsx
+setSettings({ ...settings, name: e.target.value });
+```
+
+Cả 44 component đều đọc object đó, nên cả 44 đều render lại.
+
+## Chúng tôi đã sửa gì
+
+Giờ mỗi biểu mẫu tự giữ bản nháp của mình, và chỉ ghi vào context chung khi người dùng bấm lưu:
+
+```jsx
+function ProfileForm({ saved, onSave }) {
+  const [draft, setDraft] = useState(saved);
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onSave(draft); }}>
+      <input
+        value={draft.name}
+        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+      />
+    </form>
+  );
+}
+```
+
+Khung xem trước đọc bản nháp của biểu mẫu đang mở, 300 ms sau khi người dùng ngừng gõ. Vẫn trên bản sao tài khoản đó, một lần gõ phím giảm từ 1.800 ms xuống 12 ms.
+
+## Cái giá, và những gì chưa rõ
+
+Việc sửa mất một ngày. Khung xem trước giờ hiện chậm hơn chữ 300 ms, và đã có hai người hỏi tôi có phải nó bị hỏng không. Biểu mẫu email và biểu mẫu thông báo còn phải khớp nhau trước khi lưu, nên component cha phải so sánh hai bản nháp. Đoạn đó dài khoảng 60 dòng, và tôi ước gì không phải viết.
+
+Tôi chưa thử trang này trên điện thoại yếu. Bảng chọn ngày vẫn là phần chậm nhất mỗi khi biểu mẫu của nó render, và tôi chưa biết vì sao.
+````
 
 ## Mẫu của bạn (thêm vào đây)
 
