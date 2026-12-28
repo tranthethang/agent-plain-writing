@@ -69,7 +69,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
 
 ## How judging works
 
-The judge sees the brief, the answer key and two outputs named A and B. It does not see the arm, the skill rules or the compliance score. The `<!-- report -->` note after an output is removed first.
+The judge sees the brief, the answer key and two outputs named A and B. It does not see the arm, the skill rules or the compliance score. The `<!-- report -->` note after an output and any other HTML comment outside a code fence are removed first. The human sheet does the same.
 
 The judge lists wrong claims and missing facts, then picks A, B or a tie. It sees each pair twice, with the order swapped. Two different winners count as a tie.
 
