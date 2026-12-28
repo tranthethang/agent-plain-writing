@@ -154,7 +154,16 @@ class RunnerTest(unittest.TestCase):
             self.assertIn(case["brief"], prompt)
             self.assertNotIn("## Facts", prompt)
             self.assertNotIn("Traps", prompt)
-            self.assertEqual(prompt.startswith("Rewrite "), path.stem.startswith("common-rewrite"))
+            self.assertEqual(prompt.startswith("Rewrite "), "-rewrite-" in path.stem)
+
+    def test_rewrite_prompt_names_the_source_in_both_arms(self):
+        for name, line in (("common-rewrite-en", "Rewrite the reply under Brief in plain English (`en`)."),
+                           ("user-guide-rewrite-en",
+                            "Rewrite the user-guide document under Brief in plain English (`en`).")):
+            case = run_arms.load_case(run_arms.CASES_DIR / f"{name}.md")
+            plain = run_arms.render_prompt(case, with_skill=False)
+            self.assertEqual(plain.splitlines()[0], line)
+            self.assertEqual(run_arms.render_prompt(case, with_skill=True).split("\n", 1)[1], plain)
 
     def test_session_variables_do_not_reach_the_child(self):
         with mock.patch.dict(os.environ, {"CLAUDECODE": "1", "CLAUDE_EFFORT": "low",

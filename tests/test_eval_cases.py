@@ -37,7 +37,7 @@ class TestCaseFacts(unittest.TestCase):
                 self.assertEqual(unsourced_numbers(text), set())
 
     def test_case_set_is_parallel_and_well_formed(self):
-        self.assertEqual(len(CASES), 36)
+        self.assertEqual(len(CASES), 42)
         langs = {}
         for path in CASES:
             with self.subTest(case=path.stem):

@@ -4,7 +4,7 @@
 
 | File | Role |
 |---|---|
-| `cases/` | 36 simulated cases in `vi`, `en` and `ja` (see "Case types") |
+| `cases/` | 42 simulated cases in `vi`, `en` and `ja` (see "Case types") |
 | `run_arms.py` | Writes each case in two arms, with and without the skills, through `claude -p` |
 | `judge_pairs.py`, `judge-prompt.md` | Compares the two arms, pair by pair and blind. Applies the thresholds. Also makes and scores the human sheet |
 | `thresholds.json` | The rules that turn wins, losses and ties into `keep`, `revise` or `reconsider` |
@@ -27,8 +27,10 @@ Triggering is a separate eval, because the quality eval names the skill.
 |---|---|
 | `<type>-<lang>` (12) | A clean summary with subsections |
 | `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
+| `user-guide-branches-messy-<lang>` (3) | Longer messy support notes for one long task, with a branch, a step that cannot be undone and three problems |
 | `tech-blog-incident-messy-<lang>`, `tech-blog-speedup-messy-<lang>` (6) | Longer messy notes with failed attempts, logs, a cost and an open question |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
+| `user-guide-rewrite-<lang>` (3) | A finished guide, too technical for its readers, to rewrite |
 
 ## Cost
 

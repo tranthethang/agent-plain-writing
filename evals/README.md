@@ -21,7 +21,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
    ```
    You get `<case>.none.1.md`, `<case>.skills.1.md` and `run-meta.json`, which holds the cost of each call.
 
-2. Write the cases you want, three times each. Without `--cases`, all 36 cases run:
+2. Write the cases you want, three times each. Without `--cases`, all 42 cases run:
    ```bash
    python3 evals/run_arms.py --model claude-sonnet-5-6 --run <run> --repeats 3
    ```
@@ -31,7 +31,7 @@ You do not need to install the skills. The runner copies them from `skills/`.
    ```bash
    python3 evals/judge_pairs.py --run <run> --human sheet --langs vi en
    ```
-   With `--langs`, list only the languages that you know well. Without it, the sheet takes pairs from all three languages.
+   Each item has a winner line and an optional reason line. The score ignores the reason. With `--langs`, list only the languages that you know well. Without it, the sheet takes pairs from all three languages.
 
 4. Judge the pairs. You get `judgments.json` and `summary.json`:
    ```bash
@@ -89,12 +89,14 @@ A number is sourced if it appears in the case. It also counts when it equals one
 |---|---|
 | `<type>-<lang>` (12) | A clean summary with subsections |
 | `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
+| `user-guide-branches-messy-<lang>` (3) | Longer messy support notes for one long task, with a branch, a step that cannot be undone and three problems |
 | `tech-blog-incident-messy-<lang>`, `tech-blog-speedup-messy-<lang>` (6) | Longer messy notes with failed attempts, logs, a cost and an open question |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
+| `user-guide-rewrite-<lang>` (3) | A finished guide, too technical for its readers, to rewrite |
 
 Each file has these parts:
 
-- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `mode: rewrite` marks a reply to rewrite.
+- Frontmatter: `lang` (`vi`, `en`, `ja`), `type` (`tech-blog`, `essay`, `user-guide`, `common`) and `non_tech` (`true` or `false`). Optional: `mode: rewrite` means that the brief is a finished text to rewrite: an agent reply for `common`, a document for the other types.
 - A `# SIMULATED DATA` heading.
 - `## Audience`: the reader.
 - `## Brief`: all that the writer sees, together with `## Audience`.

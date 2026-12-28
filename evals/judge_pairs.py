@@ -261,6 +261,7 @@ def write_sheet(run_dir, pairs, baseline, candidate, size, seed):
         "# Blind comparison sheet",
         "",
         "For each item, write `A`, `B` or `tie` after `Winner N:`. Pick the version that serves the reader better.",
+        "After `Reason N (optional):` you can say why in a few words. The score ignores this line.",
         "Do not open `human-key.json` or any judge result before you finish.",
         "",
     ]
@@ -271,7 +272,7 @@ def write_sheet(run_dir, pairs, baseline, candidate, size, seed):
         key[str(number)] = {"pair": pair["key"], "A": arms[0], "B": arms[1]}
         lines += [f"---\n\n# Item {number}", "", "## Reader", "", case["audience"], "", "## Brief", "", case["brief"], "",
                   "## Answer key", "", case["facts"], "", "## Version A", "", pair["texts"][arms[0]].strip(), "",
-                  "## Version B", "", pair["texts"][arms[1]].strip(), "", f"Winner {number}: ", ""]
+                  "## Version B", "", pair["texts"][arms[1]].strip(), "", f"Winner {number}: ", f"Reason {number} (optional): ", ""]
     sheet.write_text("\n".join(lines), encoding="utf-8")
     key_path.write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
     return sheet, key_path
