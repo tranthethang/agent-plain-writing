@@ -59,7 +59,7 @@ Only the first row decides. The other two explain it. All counts come from the j
 The reasons come from the sheet and from the judge. The nine lost pairs have 18 judge replies.
 
 - **One long list instead of two parts.** Without a skill, all 9 outputs split the steps into the old phone and the new phone. The new rule asks for one unbroken list, and 7 of 9 outputs follow it with 13 or 14 steps. The human names the clean split in all six losses. This points at rule 1, the main change in `3.1.0`.
-- **An internal note in the text.** Seven of the 9 outputs show a line such as "TBD-1: What should an owner do to move the watch if the old phone is lost or broken?". The other versions of the same gap, without a skill, say in plain words that the guide does not cover this case. The human names the `TBD-1` line in four of the six losses, and the judge in 14 of 18 replies.
+- **An internal note in the text.** Seven of the 9 outputs show a line such as "TBD-1: What should an owner do to move the watch if the old phone is lost or broken?". The outputs without a skill usually say in plain words that the guide does not cover this case. The line comes from a rule in `shared/families/plain.md`: "In a guide, write `TBD-n <specific question>` or ask." This run did not change that rule. The human names the `TBD-1` line in four of the six losses, and the judge in 14 of 18 replies.
 - **The warning.** Both sides like one clear warning before the first step, which the outputs without a skill have. The new rule puts the warning inside the step.
 
 The pairs `en.2` and `vi.1` show no `TBD-1` line in the text, and still lost. So that line does not explain every loss.
