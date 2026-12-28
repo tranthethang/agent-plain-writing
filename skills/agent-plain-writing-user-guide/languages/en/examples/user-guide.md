@@ -44,18 +44,40 @@ If a term **appears on the screen** (for example a button labeled "Token"), use 
 
 ### 4. Warning
 
-**Bad:** Please note that deleting data may, in some circumstances, result in it being unrecoverable.
-**Good:** **Warning:** Deleted data cannot be restored.
+**Bad:**
+1. Open the album.
+
+Please note that deleting an album may, in some circumstances, result in it being unrecoverable. You should also be aware of the effect of turning off backup.
+
+2. Tap **Delete album**.
+3. Turn off **Backup**.
+
+**Good:**
+1. Open the album.
+2. You cannot get a deleted album back. Tap **Delete album**.
+3. Turn off **Backup**. New photos then stay only on your phone.
+
+**Fault:** A paragraph breaks the list, and the reader sees the risk away from the step.
+**Fix:** Start the step with the warning when the action cannot be undone. Put any other consequence after the action.
 
 ### 5. Handling errors
 
 **Bad:** In the event of an error, please verify your network connection or contact technical support for assistance.
 **Good:**
 
-| You see | What to do |
-|---|---|
-| "Can't connect" | Check your Wi-Fi, then try again. |
-| Still fails after retrying | Take a screenshot and send it to [support address]. |
+```markdown
+### The app shows "Can't connect"
+
+Your phone has probably lost its Wi-Fi connection.
+
+1. Open **Settings** on your phone.
+2. Tap **Wi-Fi**.
+3. Choose your home network.
+4. Go back to the app and tap **Try again**.
+```
+
+**Fault:** The reader does not learn which message this is about, why it appears or how to fix it.
+**Fix:** Name the message, give the likely cause from the brief, and write every step of the fix.
 
 ### 6. Describing a feature with adjectives
 
@@ -91,27 +113,44 @@ If a term **appears on the screen** (for example a button labeled "Token"), use 
 ## Complete sample guide
 
 ```markdown
-# Change your password
+# Make a map of your home for the Moppi robot vacuum
 
-Use this when you forgot your password or want a new one.
+Use this when the robot is new or you have moved home. The robot can then clean one room at a time.
 
 ## Before you start
-- You are signed in.
-- You remember your old password.
+- The robot is on its dock and fully charged.
+- The floor is clear of cables and toys.
 
 ## Steps
-1. Click **Settings**.
-2. Select **Account**.
-3. Click **Change password**.
-4. Enter your old password, then enter your new password twice.
-5. Click **Save**. You will see "Password changed".
+1. Open the **Moppi** app.
+2. Tap your robot.
+3. Tap **Maps**.
+4. Tap **New map**.
+5. Open the door of every room. The robot leaves closed rooms off the map.
+6. Tap **Start**.
+7. Wait until the app shows "Map ready".
+8. Tap **Name rooms**.
+9. Tap a room on the map.
+10. Type a name for the room.
+11. Repeat steps 9 and 10 for each of the other rooms.
+12. Tap **Save**. The map appears under **My maps**.
 
 ## If something goes wrong
 
-| You see | What to do |
-|---|---|
-| "Old password is incorrect" | Enter it again. If you forgot it, click **Forgot password** on the sign-in screen. |
-| "Password too short" | Use at least 8 characters. |
+### The app shows "Robot not on dock"
+
+The robot can start a map only from its dock. Someone has probably moved it.
+
+Put the robot back on the dock. When the light turns green, tap **Start** again.
+
+### A room is missing from the map
+
+The door was probably closed when the robot passed.
+
+1. Open the door of the missing room.
+2. Put the robot back on its dock.
+3. Tap **Maps**, then tap the new map.
+4. Tap **Add room**. The robot goes out again and adds the room.
 ```
 
 ## Your own samples

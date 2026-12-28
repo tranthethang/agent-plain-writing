@@ -46,7 +46,8 @@ evals/                    # see evals/README.md
 ├── thresholds.json       # keep, revise or reconsider. Commit before a full run
 ├── run_triggers.py       # which skill loads for an unnamed request (triggers.json)
 └── score.py              # compliance check, not a quality score
-evidence/<run>/           # outputs and results from real-agent runs (tracked)
+evidence/README.md        # current eval status of the four skills
+evidence/<run>/           # created by a new eval run. Old runs are in the git history
 tests/                    # unittest, standard library only
 ```
 
@@ -149,7 +150,7 @@ They cover:
 - Soft-ceiling limits and sentence-length variance (`tests/test_rhythm_checks.py`)
 - Exit `2` for config and checker errors (`tests/test_checker_errors.py`)
 - Optional staged-run CLI (`tests/test_writing_run.py`)
-- Prose structure, user guide structure, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
+- Prose structure, user guide scaffold and optional step limit, `*` bullets, and unknown config fields (`tests/test_structure_checks.py`)
 - Phrase scope: quotes, bold labels and typed warnings (`tests/test_banned_scope.py`)
 - Equal number formats in the `--source` check (`tests/test_source_numbers.py`)
 - Eval cases: parallel set, and fact numbers present in the brief (`tests/test_eval_cases.py`)

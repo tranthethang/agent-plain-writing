@@ -223,12 +223,11 @@ def lines_outside_fences(raw):
 
 
 def user_guide_issues(raw, max_steps):
-    """Check the step count of each procedure and the closing table. Return (issues, warnings).
+    """Check the step count of each procedure against the project's limit, if it sets one.
 
     A heading, or a step numbered 1 after a higher number, starts a new procedure."""
-    issues, warnings = [], []
+    issues = []
     count, prev, first = 0, 0, 0
-    has_steps = has_heading = table_after_steps = False
 
     def close():
         if max_steps and count > max_steps:
@@ -237,7 +236,6 @@ def user_guide_issues(raw, max_steps):
     for lineno, line in lines_outside_fences(raw):
         m = re.match(r"(\d+)[.)．）]\s+", line)
         if re.match(r"#{1,6}\s", line):
-            has_heading = True
             close()
             count = prev = 0
         elif m:
@@ -248,14 +246,8 @@ def user_guide_issues(raw, max_steps):
             if count == 0:
                 first = lineno
             count, prev = count + 1, n
-            has_steps, table_after_steps = True, False
-        elif line.lstrip().startswith("|"):
-            table_after_steps = True
     close()
-    if has_steps and not table_after_steps:
-        text = "No troubleshooting table after the steps"
-        (issues if has_heading else warnings).append(text)
-    return issues, warnings
+    return issues
 
 
 def load_terms(lang):
@@ -687,21 +679,27 @@ _SCAFFOLD_TEXT = {
         "guide_goal": "Goal: state what the reader achieves.",
         "guide_step": "Step action.",
         "guide_trouble": "If something goes wrong",
-        "guide_cols": ("You see", "What to do"),
+        "guide_problem": "What the reader sees",
+        "guide_cause": "State the likely cause if the brief has one.",
+        "guide_fix": "Give a fix that is complete enough to follow.",
     },
     "vi": {
         "guide_title": "Tiêu đề thao tác",
         "guide_goal": "Mục tiêu: nêu kết quả người đọc đạt được.",
         "guide_step": "Hành động bước này.",
         "guide_trouble": "Nếu gặp lỗi",
-        "guide_cols": ("Bạn thấy", "Cách xử lý"),
+        "guide_problem": "Điều người đọc thấy",
+        "guide_cause": "Nêu nguyên nhân thường gặp nếu brief có.",
+        "guide_fix": "Nêu cách xử lý đủ để làm theo.",
     },
     "ja": {
         "guide_title": "手順タイトル",
         "guide_goal": "目的：読者ができることを一文で書きます。",
         "guide_step": "操作内容を記載。",
         "guide_trouble": "うまくいかないとき",
-        "guide_cols": ("表示内容", "対処方法"),
+        "guide_problem": "読者に見えるもの",
+        "guide_cause": "資料にあれば、考えられる原因を書きます。",
+        "guide_fix": "そのまま実行できる対処を書きます。",
     },
 }
 
@@ -710,9 +708,6 @@ def format_scaffold(lang, doc_type):
     """Return a localized Markdown skeleton for user-guide, else None."""
     s = _SCAFFOLD_TEXT.get(lang, _SCAFFOLD_TEXT["en"])
     if doc_type == "user-guide":
-        g_c = " | ".join(s["guide_cols"])
-        g_sep = " | ".join("---" for _ in s["guide_cols"])
-        g_row = " | ".join("..." for _ in s["guide_cols"])
         return "\n".join([
             f"## {s['guide_title']}",
             "",
@@ -723,9 +718,11 @@ def format_scaffold(lang, doc_type):
             "",
             f"## {s['guide_trouble']}",
             "",
-            f"| {g_c} |",
-            f"| {g_sep} |",
-            f"| {g_row} |",
+            f"### {s['guide_problem']}",
+            "",
+            s["guide_cause"],
+            "",
+            s["guide_fix"],
         ])
     return None
 
@@ -897,9 +894,7 @@ def main():
     issues += pat_issues
     warnings += pat_warnings
     if doc_type == "user-guide":
-        st_issues, st_warnings = user_guide_issues(raw, cfg.get("steps"))
-        issues += st_issues
-        warnings += st_warnings
+        issues += user_guide_issues(raw, cfg.get("steps"))
     for kind, body in blocks:
         sents = split_sentences(body, prof["sentence_split"])
         n_sent += len(sents)

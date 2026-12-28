@@ -148,6 +148,14 @@ def judge_pair(case, texts, key, baseline, candidate, model, seed, max_budget_us
     }
 
 
+def visible_text(text):
+    """Drop what a reader never sees and what can name the arm: the report and HTML comments.
+
+    A comment inside a code fence is visible, so it stays."""
+    return re.sub(r"(^```.*?^```)|\n*<!--.*?-->", lambda m: m.group(1) or "",
+                  strip_trailing_report(text), flags=re.M | re.S)
+
+
 def find_pairs(run_dir, baseline, candidate):
     """Return (pairs, excluded). A pair needs a valid output from both arms."""
     meta = json.loads((Path(run_dir) / "run-meta.json").read_text(encoding="utf-8"))
@@ -160,7 +168,7 @@ def find_pairs(run_dir, baseline, candidate):
         key = f"{case}.{repeat}"
         if all(arms.get(a, ("", ""))[1] == "ok" for a in (baseline, candidate)):
             texts = {
-                a: strip_trailing_report((Path(run_dir) / arms[a][0]).read_text(encoding="utf-8"))
+                a: visible_text((Path(run_dir) / arms[a][0]).read_text(encoding="utf-8"))
                 for a in (baseline, candidate)
             }
             pairs.append({"key": key, "case": case, "repeat": repeat, "texts": texts})
@@ -261,6 +269,7 @@ def write_sheet(run_dir, pairs, baseline, candidate, size, seed):
         "# Blind comparison sheet",
         "",
         "For each item, write `A`, `B` or `tie` after `Winner N:`. Pick the version that serves the reader better.",
+        "After `Reason N (optional):` you can say why in a few words. The score ignores this line.",
         "Do not open `human-key.json` or any judge result before you finish.",
         "",
     ]
@@ -271,7 +280,7 @@ def write_sheet(run_dir, pairs, baseline, candidate, size, seed):
         key[str(number)] = {"pair": pair["key"], "A": arms[0], "B": arms[1]}
         lines += [f"---\n\n# Item {number}", "", "## Reader", "", case["audience"], "", "## Brief", "", case["brief"], "",
                   "## Answer key", "", case["facts"], "", "## Version A", "", pair["texts"][arms[0]].strip(), "",
-                  "## Version B", "", pair["texts"][arms[1]].strip(), "", f"Winner {number}: ", ""]
+                  "## Version B", "", pair["texts"][arms[1]].strip(), "", f"Winner {number}: ", f"Reason {number} (optional): ", ""]
     sheet.write_text("\n".join(lines), encoding="utf-8")
     key_path.write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
     return sheet, key_path

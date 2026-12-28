@@ -187,6 +187,32 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual((score["compared"], score["agreed"], score["agreement"]), (5, 4, 0.8))
         self.assertTrue(score["judge_reliable"])
 
+    def test_hidden_notes_are_dropped_and_visible_text_stays(self):
+        for text, expected in (("Body.\n\n<!-- report -->\nGuesses: none.\n", "Body.\n"),
+                               ("Body.\n\n<!-- report\nTBD-1: Why?\n-->\n", "Body.\n"),
+                               ("One.\n\n<!-- TBD-1: Why? -->\n\nTwo.\n", "One.\n\nTwo.\n"),
+                               ("```html\n<!-- kept -->\n```\n\nTBD-1: Why?\n",) * 2):
+            self.assertEqual(jp.visible_text(text), expected)
+
+    def test_reasons_on_the_sheet_do_not_change_the_score(self):
+        run = self.evidence / "r1"
+        self.run_main(prefers("BETTER"), "--human", "sheet", "--sample", "5")
+        self.run_main(prefers("BETTER"))
+        sheet = (run / "human-sheet.md").read_text(encoding="utf-8")
+        answered = sheet
+        for number in self.load("human-key.json"):
+            self.assertEqual(sheet.count(f"\nWinner {number}: \nReason {number} (optional): \n"), 1)
+            answered = answered.replace(f"\nWinner {number}: \n", f"\nWinner {number}: A\n")
+        reasoned = answered.replace("(optional): \n", "(optional): B is longer, a tie at best\n")
+        self.assertNotEqual(answered, reasoned)
+        scores = []
+        for text in (answered, reasoned):
+            (run / "human-sheet.md").write_text(text, encoding="utf-8")
+            self.run_main(prefers("BETTER"), "--human", "score")
+            scores.append(self.load("human-score.json"))
+        self.assertEqual(scores[0]["compared"], 5)
+        self.assertEqual(scores[0], scores[1])
+
     def test_langs_filters_the_human_sheet(self):
         self.make_run([f"{name}-{lang}" for name in ("essay", "user-guide") for lang in ("vi", "en", "ja")])
         self.assertEqual(self.run_main(prefers("BETTER"), "--human", "sheet", "--langs", "vi", "en")[0], 0)

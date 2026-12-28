@@ -97,8 +97,9 @@ def render_prompt(case, with_skill):
     if with_skill:
         parts.append(f"Use the {SKILL_PREFIX}{case['type']} skill.")
     if case["rewrite"]:
+        source = "reply" if case["type"] == "common" else f"{case['type']} document"
         parts += [
-            f"Rewrite the reply under Brief in plain {language}.",
+            f"Rewrite the {source} under Brief in plain {language}.",
             "Keep its meaning and facts. Do not add facts, numbers, or names.",
         ]
     else:

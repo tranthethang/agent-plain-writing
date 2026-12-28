@@ -32,7 +32,7 @@
   "types": {
     "tech-blog":  {"sentence": 60,   "paragraph": 6,    "terms": null},
     "essay":      {"sentence": 80,   "paragraph": 6,    "terms": null},
-    "user-guide": {"sentence": 40,   "paragraph": 3,    "terms": 3, "steps": 7},
+    "user-guide": {"sentence": 40,   "paragraph": 3,    "terms": 3},
     "common":     {"sentence": 60, "paragraph": 3, "terms": null}
   }
 }

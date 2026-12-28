@@ -27,7 +27,7 @@ Exit codes: `0` clean, `1` violations, `2` usage, config, or checker error. Exit
 - Line breaks made with trailing spaces.
 - Pattern checks configured in `profile.json`: em and en dashes, middle dots, curly quotes (enabled for `en` only), count openings at paragraph start, negative parallelism, and consecutive question sentences.
 - Formatting and prose structure: emoji ban in `tech-blog`/`essay`, bold markup in headings, English Title Case heading warnings, `##`/`###` section headings in `essay`, and `common` opening paragraph length (> 2 sentences) and staccato warnings (3+ consecutive 1-sentence paragraphs).
-- For `user-guide`: the step count under each heading (`steps` in `profile.json`) and a troubleshooting table after the steps.
+- For `user-guide`: the step count under each heading, only when the project sets `limits.user-guide.steps` in `PLAIN-WRITING.md`. There is no default limit.
 - Empty or whitespace-only files (zero remaining text after removing code blocks and frontmatter) are reported as violations (exit `1`).
 - Before matching banned phrases, warnings, and jargon terms, runs of whitespace and line breaks collapse to a single space. For `vi`, old-style syllable-end tone placements (such as `oá` and `uỳ`) normalize to the canonical form in `banned.txt`.
 

@@ -4,7 +4,7 @@
 
 | File | Role |
 |---|---|
-| `cases/` | 36 simulated cases in `vi`, `en` and `ja` (see "Case types") |
+| `cases/` | 42 simulated cases in `vi`, `en` and `ja` (see "Case types") |
 | `run_arms.py` | Writes each case in two arms, with and without the skills, through `claude -p` |
 | `judge_pairs.py`, `judge-prompt.md` | Compares the two arms, pair by pair and blind. Applies the thresholds. Also makes and scores the human sheet |
 | `thresholds.json` | The rules that turn wins, losses and ties into `keep`, `revise` or `reconsider` |
@@ -27,20 +27,22 @@ Triggering is a separate eval, because the quality eval names the skill.
 |---|---|
 | `<type>-<lang>` (12) | A clean summary with subsections |
 | `<type>-messy-<lang>` (15) | Unsorted notes with repeats, side topics and traps |
+| `user-guide-branches-messy-<lang>` (3) | Longer messy support notes for one long task, with a branch, a step that cannot be undone and three problems |
 | `tech-blog-incident-messy-<lang>`, `tech-blog-speedup-messy-<lang>` (6) | Longer messy notes with failed attempts, logs, a cost and an open question |
 | `common-rewrite-<lang>` (3) | A wordy agent reply to rewrite |
+| `user-guide-rewrite-<lang>` (3) | A finished guide, too technical for its readers, to rewrite |
 
 ## Cost
 
-**Every run calls a paid model.** Run `v3` has 18 cases, two arms and three repeats. Its recorded list price was $12.16, and 62 trigger calls reported no cost. Run `v4` has 6 cases and no trigger eval. It cost $3.71, plus $0.24 for the pilot. Run `v5` has 3 cases, three arms and three comparisons. It cost $6.05, plus $0.29 for the pilot. Run `v7` has 6 cases, three arms and three comparisons. It cost $11.50, plus $0.24 for the pilot. Add `--dry-run` to see the planned calls first. Try one case before a full run.
+**Every run calls a paid model.** Run `v3` has 18 cases, two arms and three repeats. Its recorded list price was $12.16, and 62 trigger calls reported no cost. Run `v4` has 6 cases and no trigger eval. It cost $3.71, plus $0.24 for the pilot. Run `v5` has 3 cases, three arms and three comparisons. It cost $6.05, plus $0.29 for the pilot. Run `v7` has 6 cases, three arms and three comparisons. It cost $11.50, plus $0.24 for the pilot. Run `v8` has the same size. It cost $10.02, plus $0.16 for the pilot. Add `--dry-run` to see the planned calls first. Try one case before a full run.
 
 The steps are in [evals/README.md](../evals/README.md).
 
 ## Limits
 
-- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, and in run `v7` on 8 of 12, so the human's answers decide in both.
+- The judge is an AI from the writer's model family. It is not proven reliable, so check a sample yourself.
 - The sample is small, and the cases use simulated data.
-- `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4`, `v5` and `v7`, outputs that passed often lost to outputs that did not.
-- Each run has its own summary in [evidence/](../evidence/README.md). Start with [evidence/v3/](../evidence/v3/README.md) for the five skills of version `1.0.0`. Then read [evidence/v4/](../evidence/v4/README.md) for `user-guide` at version `1.1.0`, and [evidence/v5/](../evidence/v5/README.md) for `api-design` at version `1.2.0`. Version `2.0.0` removed that skill. [evidence/v6/](../evidence/v6/README.md) checks only which skill loads at version `2.0.0`. [evidence/v7/](../evidence/v7/README.md) tests `tech-blog` at version `3.0.0`.
+- `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4`, `v5`, `v7` and `v8`, outputs that passed often lost to outputs that did not.
+- See [evidence/](../evidence/README.md) for the current status of each skill. The full reports of runs `v2` to `v8` are in the git history, up to commit `e823bfc`.
 
 Next: [06-limitations](06-limitations.en.md).
