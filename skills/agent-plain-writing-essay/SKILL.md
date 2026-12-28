@@ -143,7 +143,7 @@ Use for personal essays, reflections, and short narrative pieces for general rea
 ## Purpose and reader
 
 - Reader: general readers who do not need specialized background.
-- Length: open (`length` in `profile.json` is `null`). Stop when the piece lands; do not pad to hit a word count. A piece that only retells the brief summary has not landed yet: each main point needs its own scene (see Structure).
+- Length: open. Stop when the piece lands; do not pad to hit a word count. A piece that only retells the brief summary has not landed yet: each main point needs its own scene (see Structure).
 
 ## Overrides to the core rules
 

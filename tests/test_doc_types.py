@@ -133,6 +133,11 @@ class CheckerFeatureTests(unittest.TestCase):
             for name, cfg in profile(lang)["types"].items():
                 self.assertEqual([k for k in cfg if k.startswith("length")], [], f"{lang} {name}")
 
+    def test_no_rule_file_names_the_removed_length_key(self):
+        for path in sorted((ROOT / "shared").rglob("*.md")):
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertNotIn("`length`", path.read_text(encoding="utf-8"))
+
     def test_long_tech_blog_has_no_length_or_section_warning(self):
         words = {"vi": "Máy chủ chạy lại.", "en": "The server runs again.", "ja": "サーバーを再起動した。"}
         for lang in LANGS:
