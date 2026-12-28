@@ -11,33 +11,33 @@
 
 | Version | Example                                                                                  |
 | ------- | ---------------------------------------------------------------------------------------- |
-| Bad     | The system utilizes a caching mechanism in order to optimize data retrieval performance. |
-| Good    | The system saves results it has already computed. Next time, it answers faster.          |
+| Bad     | "The system utilizes a caching mechanism in order to optimize data retrieval performance." |
+| Good    | "The system saves results it has already computed. Next time, it answers faster."          |
 
 ## Overview
 
 AI models default to long sentences, padded phrases, and abstract prose. Vague prompts like "clear" or "friendly" rarely fix that. `agent-plain-writing` uses countable limits, concrete examples, and a Python checker instead.
 
-**Key features**
+### Key features
 
 - **Four document-type skills** (`agent-plain-writing-<type>`): `tech-blog`, `essay`, `user-guide`, and `common` (the fallback for notices, reply rewrites, and unclear requests).
 - **Two voice families:** `plain` (`tech-blog`, `user-guide`, `common`) and `creative` (`essay`).
 - **Three full languages:** Vietnamese (`vi`), English (`en`), and Japanese (`ja`) have parallel rules, banned phrases, jargon lists, and examples.
-- **Two-layer mechanical checker (`check_style.py`):** Hard rules fail on listed slop phrases, mechanical patterns, and structure faults. With `--source`, the checker also flags numbers that the source does not hold. It cannot prove that a claim is true, since it does not check names, events, or cause and effect. `sentence` and `paragraph` limits are soft targets. The checker warns above the soft target or on monotonous cadence, and fails only above the `1.5x` hard ceiling.
+- **Two-layer mechanical checker (`check_style.py`):** Hard rules fail on listed slop phrases, mechanical patterns, and structure faults. With `--source`, it flags numbers absent from the brief. It does not check names, events, or cause and effect. Sentence and paragraph limits are soft targets. The checker warns above them or on monotonous cadence, and fails above `1.5x`.
 - **Inline fix hints:** Banned-phrase violations print `-> use:` replacements from `banned-guide.md`.
 - **Optional staged runs (`writing_run.py`):** Save brief, outline, draft, review, and final files in `.plain-writing/runs/` when you want an auditable log.
 
-**Who it is for**
+### Who it is for
 
-- Developers, technical writers, and product teams who want ready-to-use AI drafts in `vi`, `en`, or `ja`.
+Developers, technical writers, and product teams who draft or edit `vi`, `en`, or `ja` text with AI.
 
-**When not to use it**
+### When not to use it
 
 - You need an API endpoint spec. No skill covers API specs.
-- You want creative fiction, poetry, or UI screen design (`prose`, `poetry`, and `screen-design` are out of scope for now).
+- You want creative fiction, poetry, or UI screen design (`prose`, `poetry`, and `screen-design` are out of scope).
 - You need an automated judge of tone, humor, or voice. `check_style.py` is strictly mechanical.
 
-## Quick Start
+## Quick start
 
 ### Prerequisites
 
@@ -64,13 +64,13 @@ An update does not delete removed skills. See [CHANGELOG.md](CHANGELOG.md) for w
 
 ### Run your first example
 
-Verify the checker and inspect the active rules for a language and document type:
+Verify the checker and inspect the active rules for a language and document type. From the repo root, run:
 
 ```bash
 python3 skills/agent-plain-writing-user-guide/scripts/check_style.py --rules --lang en --type user-guide
 ```
 
-Expected output (truncated):
+The command prints the limits, banned phrases, and warning phrases (truncated):
 
 ```text
 rules lang=en type=user-guide unit=word
@@ -85,19 +85,15 @@ warn (7):
 ...
 ```
 
-Now run a skill directly in your AI tool:
-
-```text
-Use agent-plain-writing-common to shorten this text: ...
-```
+To use a skill in your AI tool, name it in your prompt. For example: `Use agent-plain-writing-common to shorten this text: ...`.
 
 ## Usage
 
 ### Prompt a skill directly
 
-Pick the skill that matches your document type, or use `agent-plain-writing-common` when the request is unclear:
+Pick the skill that matches your document type. Use `agent-plain-writing-common` when the request is unclear:
 
-- `Use agent-plain-writing-common to shorten this text: ...` (fallback for notices or unclear requests)
+- `Use agent-plain-writing-tech-blog to write a postmortem from these notes: ...`
 - `Use agent-plain-writing-user-guide to write a user guide in Japanese from these notes: ...`
 - `Use agent-plain-writing-common to deslopify this reply: ...` (conclusion-first reply rewrite mode)
 
@@ -119,7 +115,7 @@ Exit codes for `check_style.py`:
 | `1`  | Style or rule violations found in the draft                           |
 | `2`  | Usage, config, or checker error (fix the command or config, not text) |
 
-`--source <brief>` flags numbers in the draft that the source does not hold. `10,000`, `10.000` and `10000` count as equal. Other flags include `--non-tech` and `--config CONFIG`. See [docs/03-checker.en.md](docs/03-checker.en.md) for full details.
+`--source <brief>` flags numbers in the draft that the source does not hold (`10,000`, `10.000`, and `10000` count as equal). Other flags include `--non-tech` and `--config CONFIG`. See [docs/03-checker.en.md](docs/03-checker.en.md) for all options.
 
 ### Optional: staged run
 
@@ -135,7 +131,7 @@ python3 skills/agent-plain-writing-tech-blog/scripts/writing_run.py done <run>
 
 ### Configuration and units
 
-Place a `PLAIN-WRITING.md` file in your project root (or a parent folder) to override limits, add banned phrases, exempt a shipped phrase with `allow`, or give your own writing samples. See `shared/templates/PLAIN-WRITING.example.md` and [docs/04-customize.en.md](docs/04-customize.en.md).
+Place a `PLAIN-WRITING.md` file in your project root or a parent folder. Use it to override limits, add banned phrases, allow a shipped phrase, or add writing samples. See `shared/templates/PLAIN-WRITING.example.md` and [docs/04-customize.en.md](docs/04-customize.en.md).
 
 This table mirrors the `sentence` / `paragraph` limits in `shared/languages/<lang>/profile.json`:
 
@@ -161,7 +157,7 @@ The documentation under `docs/` is maintained in English:
 | 05  | Evals       | [05-evals.en.md](docs/05-evals.en.md)           |
 | 06  | Limitations | [06-limitations.en.md](docs/06-limitations.en.md) |
 
-## Project Structure
+## Project structure
 
 Edit skill content **only** in `shared/`. `scripts/sync_shared.py` generates the `skills/` folders from `shared/`.
 
@@ -187,7 +183,7 @@ Edit skill content **only** in `shared/`. `scripts/sync_shared.py` generates the
 
 ## Development
 
-Enable the `pre-commit` hook once after cloning so commits cannot leave `skills/` out of sync with `shared/`:
+Enable the `pre-commit` hook once after cloning. It stops commits that leave `skills/` out of sync with `shared/`:
 
 ```bash
 git config core.hooksPath .githooks
@@ -201,7 +197,7 @@ python3 -m unittest discover -s tests
 python3 scripts/sync_shared.py --check
 ```
 
-GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 and 3.15 for pushes and pull requests to `main`. Read [AGENTS.md](AGENTS.md) for the owner table, parallel language rules, and manual checks.
+GitHub Actions runs both checks on Python 3.9 and 3.15 for pushes and pull requests to `main`. Read [AGENTS.md](AGENTS.md) for the owner table, parallel language rules, and manual checks.
 
 ## Troubleshooting
 
@@ -211,7 +207,7 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 | `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
 | Antigravity IDE does not list the four skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
 
-## Status, roadmap, and known issues
+## Status and known limits
 
 - **Breaking changes:** See [CHANGELOG.md](CHANGELOG.md) for removed flags, renamed types, and removed skills across versions.
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
@@ -226,14 +222,14 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
   | `user-guide` | `3.1.0` | 8 / 10 / 0 |
 
   - In `common`, only reply rewrites have more wins than losses.
-  - Version `3.1.0` of `user-guide` lost every pair on a long task with branches, and won 8 of 9 on a technical guide to rewrite.
+  - Version `3.1.0` of `user-guide` lost every pair on a long task with branches. It won 8 of 9 on a technical guide rewrite.
   - The sample is small and simulated. The judge and the writer come from one model family, and the judge is not proven reliable.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support
 
 - **Contributing:** Read [AGENTS.md](AGENTS.md) before editing. It keeps `shared/languages/vi`, `en`, and `ja` parallel and generated files in sync.
-- **Issues & questions:** Report bugs, share real failure examples, or propose changes on [GitHub Issues](https://github.com/tranthethang/agent-plain-writing/issues).
+- **Issues and questions:** Report bugs, share real failure examples, or propose changes on [GitHub Issues](https://github.com/tranthethang/agent-plain-writing/issues).
 
 ## License
 
