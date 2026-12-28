@@ -46,18 +46,40 @@ Nếu một thuật ngữ **xuất hiện trên màn hình** (ví dụ nút "Tok
 
 ### 4. Cảnh báo
 
-**Bad:** Lưu ý rằng việc xóa dữ liệu có thể dẫn đến tình trạng không thể khôi phục được trong một số trường hợp.
-**Good:** **Chú ý:** Dữ liệu đã xóa không lấy lại được.
+**Bad:**
+1. Mở album.
+
+Lưu ý rằng việc xóa album có thể dẫn đến tình trạng không thể khôi phục được trong một số trường hợp. Bạn cũng cần lưu ý về ảnh hưởng của việc tắt sao lưu.
+
+2. Bấm **Xóa album**.
+3. Tắt **Sao lưu**.
+
+**Good:**
+1. Mở album.
+2. Album đã xóa không lấy lại được. Bấm **Xóa album**.
+3. Tắt **Sao lưu**. Từ lúc đó, ảnh mới chỉ nằm trong điện thoại của bạn.
+
+**Fault:** Đoạn văn cắt đôi danh sách, và người đọc thấy rủi ro ở xa bước cần làm.
+**Fix:** Khi thao tác không hoàn tác được, mở đầu bước bằng lời cảnh báo. Hệ quả khác thì đặt sau hành động.
 
 ### 5. Xử lý lỗi
 
 **Bad:** Trong trường hợp xảy ra lỗi, vui lòng kiểm tra kết nối mạng hoặc liên hệ bộ phận hỗ trợ kỹ thuật để được trợ giúp.
 **Good:**
 
-| Bạn thấy | Làm gì |
-|---|---|
-| "Không thể kết nối" | Kiểm tra Wi-Fi, rồi thử lại. |
-| Vẫn lỗi sau khi thử lại | Chụp màn hình và gửi cho [địa chỉ hỗ trợ]. |
+```markdown
+### Ứng dụng báo "Không thể kết nối"
+
+Có thể điện thoại của bạn đã mất Wi-Fi.
+
+1. Mở **Cài đặt** trên điện thoại.
+2. Bấm **Wi-Fi**.
+3. Chọn mạng Wi-Fi nhà bạn.
+4. Quay lại ứng dụng và bấm **Thử lại**.
+```
+
+**Fault:** Người đọc không biết đây là thông báo nào, vì sao nó hiện ra và sửa thế nào.
+**Fix:** Ghi đúng thông báo, nêu nguyên nhân thường gặp có trong brief, và viết đủ các bước sửa.
 
 ### 6. Mô tả tính năng bằng tính từ
 
@@ -93,27 +115,44 @@ Nếu một thuật ngữ **xuất hiện trên màn hình** (ví dụ nút "Tok
 ## Mẫu hướng dẫn hoàn chỉnh
 
 ```markdown
-# Đổi mật khẩu
+# Tạo bản đồ nhà cho robot hút bụi Moppi
 
-Dùng khi bạn quên mật khẩu hoặc muốn đổi mật khẩu mới.
+Dùng khi robot còn mới hoặc bạn vừa chuyển nhà. Sau đó robot có thể dọn riêng từng phòng.
 
 ## Chuẩn bị
-- Bạn đã đăng nhập.
-- Bạn nhớ mật khẩu cũ.
+- Robot đang ở trên đế sạc và đã đầy pin.
+- Sàn nhà không còn dây điện và đồ chơi.
 
 ## Các bước
-1. Bấm **Cài đặt**.
-2. Chọn **Tài khoản**.
-3. Bấm **Đổi mật khẩu**.
-4. Nhập mật khẩu cũ, rồi nhập mật khẩu mới hai lần.
-5. Bấm **Lưu**. Bạn sẽ thấy dòng "Đã đổi mật khẩu".
+1. Mở ứng dụng **Moppi**.
+2. Bấm vào robot của bạn.
+3. Bấm **Bản đồ**.
+4. Bấm **Bản đồ mới**.
+5. Mở cửa tất cả các phòng. Phòng đóng cửa sẽ không có trên bản đồ.
+6. Bấm **Bắt đầu**.
+7. Chờ tới khi ứng dụng hiện "Bản đồ đã xong".
+8. Bấm **Đặt tên phòng**.
+9. Bấm vào một phòng trên bản đồ.
+10. Gõ tên phòng.
+11. Lặp lại bước 9 và 10 cho từng phòng còn lại.
+12. Bấm **Lưu**. Bản đồ hiện ở mục **Bản đồ của tôi**.
 
 ## Nếu gặp lỗi
 
-| Bạn thấy | Làm gì |
-|---|---|
-| "Mật khẩu cũ không đúng" | Nhập lại mật khẩu cũ. Quên thì bấm **Quên mật khẩu** ở màn hình đăng nhập. |
-| "Mật khẩu quá ngắn" | Dùng ít nhất 8 ký tự. |
+### Ứng dụng báo "Robot không ở trên đế"
+
+Robot chỉ bắt đầu vẽ bản đồ được từ đế sạc. Có thể ai đó đã dời nó đi.
+
+Đặt robot lại lên đế và chờ đèn xanh sáng. Sau đó bấm **Bắt đầu** lần nữa.
+
+### Bản đồ thiếu một phòng
+
+Có thể cửa phòng đó đang đóng lúc robot đi qua.
+
+1. Mở cửa phòng bị thiếu.
+2. Đặt robot lại lên đế sạc.
+3. Bấm **Bản đồ**, rồi bấm vào bản đồ mới.
+4. Bấm **Thêm phòng**. Robot sẽ đi lần nữa và thêm phòng đó vào.
 ```
 
 ## Mẫu của bạn (thêm vào đây)

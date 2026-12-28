@@ -68,7 +68,7 @@ class WritingRunTests(unittest.TestCase):
             "essay": ("- Scenes / Sections:", "Showing over telling"),
             "tech-blog": ("- Scenes / Sections:", "No meta-report opening"),
             "common": ("- Fact / Step list:", "No telegram-style staccato"),
-            "user-guide": ("- Fact / Step list:", "No internal-mechanism leaks"),
+            "user-guide": ("- Fact / Step list:", "Useful reasons only"),
         }
         with tempfile.TemporaryDirectory() as d:
             for doc_type, (pitch_marker, lens_marker) in expected.items():
@@ -91,7 +91,7 @@ class WritingRunTests(unittest.TestCase):
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
             self.assertIn("- [ ] One action per step:", review_text)
-            self.assertIn("- [ ] Troubleshooting table present:", review_text)
+            self.assertIn("- [ ] Complete fixes:", review_text)
 
     def test_review_lens_loaded_from_packaged_skill_md(self):
         packaged_cli = ROOT / "skills" / "agent-plain-writing-user-guide" / "scripts" / "writing_run.py"
@@ -104,7 +104,7 @@ class WritingRunTests(unittest.TestCase):
             run_dir = Path(r.stdout.strip())
             review_text = (run_dir / "30-edit-review.md").read_text(encoding="utf-8")
             self.assertIn("- [ ] One action per step:", review_text)
-            self.assertIn("- [ ] Troubleshooting table present:", review_text)
+            self.assertIn("- [ ] Complete fixes:", review_text)
 
 
 class EnforcedCheckTests(unittest.TestCase):
