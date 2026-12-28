@@ -87,7 +87,7 @@ An agent counted the first and fourth row by reading the openings and headings. 
 
 ## Compliance
 
-All 36 outputs with a skill pass the checker. Of the 18 without a skill, 12 pass. The checker is the `3.0.0` one for all three versions, so the old skill is scored without its length limit and with the longer paragraph limit.
+All 36 outputs with a skill pass the checker when it runs without `--source`. Of the 18 without a skill, 12 pass. With `--source` and the brief, 3 of the 36 fail (incident `en.1` and `ja.2`, speedup `ja.2`, all with the new skill). Each number it flags is in the brief, joined to its unit, such as `took=39s` or `total=1.9s`. The checker is the `3.0.0` one for all three versions, so the old skill is scored without its length limit and with the longer paragraph limit.
 
 ## Calls and cost
 
