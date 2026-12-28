@@ -33,7 +33,7 @@ AI models default to long sentences, padded phrases, and abstract prose. Vague p
 
 **When not to use it**
 
-- You need an API endpoint spec. No skill covers it since version `2.0.0`, because the model without a skill did better in our evals.
+- You need an API endpoint spec. No skill covers API specs.
 - You want creative fiction, poetry, or UI screen design (`prose`, `poetry`, and `screen-design` are out of scope for now).
 - You need an automated judge of tone, humor, or voice. `check_style.py` is strictly mechanical.
 
@@ -60,19 +60,7 @@ npx skills add tranthethang/agent-plain-writing -g
 npx skills update -g
 ```
 
-An update does not delete removed skills. If you installed a copy before `2.0.0`, remove the `api-design` skill:
-
-```bash
-npx skills remove agent-plain-writing-api-design -g
-```
-
-If you installed a copy before `1.0.0`, also remove the old router skill:
-
-```bash
-npx skills remove agent-plain-writing -g
-```
-
-See [CHANGELOG.md](CHANGELOG.md) for what changed. Each installed `SKILL.md` shows its version in `metadata.version`.
+An update does not delete removed skills. See [CHANGELOG.md](CHANGELOG.md) for what changed and any removed skills from older versions. Each installed `SKILL.md` shows its version in `metadata.version`.
 
 ### Run your first example
 
@@ -220,33 +208,26 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 | Problem                                         | Solution                                                                                                       |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `check_style.py` exits with code `2`            | Fix your CLI flags, language/type name, or `PLAIN-WRITING.md` config. Do not edit the draft to silence exit `2`. |
-| `--type blog` is rejected                       | Use `--type tech-blog` instead (the default `--type` is now `common`).                                         |
 | `sync_shared.py --check` fails                  | Run `python3 scripts/sync_shared.py` after editing `shared/`, then commit the updated files in `skills/`.      |
 | Antigravity IDE does not list the four skills   | Verify they exist in `~/.gemini/config/skills/` or `.agents/skills/`, then reload the IDE or open a new chat.  |
 
 ## Status, roadmap, and known issues
 
-- **Breaking changes:** Version `3.0.0` removes `--short-brief`, which now exits `2`. Drop it from your commands. Version `2.0.0` removes the `api-design` skill and `--type api-design`. Since `1.0.0`, `--type blog` is now `--type tech-blog`, the default `--type` is `common`, and the router skill is gone. See [CHANGELOG.md](CHANGELOG.md).
+- **Breaking changes:** See [CHANGELOG.md](CHANGELOG.md) for removed flags, renamed types, and removed skills across versions.
 - **Pattern checks:** `dash`, `negative_parallel`, and `question_run` allow controlled use in `tech-blog` and `essay`. They stay strict in `user-guide` and `common`.
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
-- **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common`, both `user-guide` rows and `tech-blog` `3.0.0`. See [evidence/](evidence/README.md) for the current status of each skill.
+- **Mixed eval results:** Blind evals compared one model with and without each skill. See [evidence/](evidence/README.md) for the current status and limits of each skill.
 
-  | Skill | Version | Wins / losses / ties with the skill |
+  | Skill | Version tested | Wins / losses / ties with the skill |
   | --- | --- | --- |
   | `essay` | `1.0.0` | 7 / 0 / 2 |
   | `common` | `1.0.0` | 9 / 4 / 5 |
-  | `api-design` | `1.0.0` | 0 / 9 / 0 |
-  | `api-design` | `1.2.0` | 4 / 3 / 2 |
-  | `tech-blog` | `1.0.0` | 0 / 8 / 1 |
   | `tech-blog` | `3.0.0` | 10 / 4 / 4 |
-  | `user-guide` | `1.1.0` | 0 / 6 / 12 |
   | `user-guide` | `3.1.0` | 8 / 10 / 0 |
 
   - In `common`, only reply rewrites have more wins than losses.
-  - Version `2.0.0` removed `api-design`.
   - Version `3.1.0` of `user-guide` lost every pair on a long task with branches, and won 8 of 9 on a technical guide to rewrite.
   - The sample is small and simulated. The judge and the writer come from one model family, and the judge is not proven reliable.
-  - Of the 162 outputs with the skills in `v3`, `v4`, `v5`, `v7` and `v8`, 161 pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
 ## Contributing and support
