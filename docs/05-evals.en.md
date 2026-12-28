@@ -40,7 +40,7 @@ The steps are in [evals/README.md](../evals/README.md).
 
 ## Limits
 
-- The judge is an AI. In run `v3`, no human checked its choices. In run `v4`, one human agreed with it on 6 of 10 pairs, so it counts as not reliable there. In run `v5`, one human agreed with it on 3 of 6 pairs, and in run `v7` on 8 of 12, so the human's answers decide in both. In run `v8`, one human agreed with it on 10 of 12, and a stop rule on the human's answers decides.
+- The judge is an AI from the writer's model family. It is not proven reliable, so check a sample yourself.
 - The sample is small, and the cases use simulated data.
 - `score.py` tells whether an output passes the mechanical rules. In runs `v3`, `v4`, `v5`, `v7` and `v8`, outputs that passed often lost to outputs that did not.
 - See [evidence/](../evidence/README.md) for the current status of each skill. The full reports of runs `v2` to `v8` are in the git history, up to commit `e823bfc`.

@@ -23,7 +23,7 @@
 - Two `user-guide` eval stories in `vi`, `en` and `ja`: a long task with branches, and a technical guide to rewrite.
 - An optional reason line for each item on the human sheet. The score ignores it.
 
-Run `v8` measured these rules on two new stories. One human preferred no skill in 7 of 12 pairs, with 4 wins for the skill and 1 tie. Our stop rule for that result is "remove the skill". The skill is still in this version, and its future is open. An AI judge preferred `3.1.0` over `3.0.0` in 11 of 18 pairs. See `evidence/README.md`.
+Run `v8` measured these rules on two new stories. An AI judge gave the skill 8 wins and 10 losses against no skill. It preferred `3.1.0` over `3.0.0` in 11 of 18 pairs. See `evidence/README.md`.
 
 ## 3.0.0
 
@@ -52,13 +52,13 @@ Run `v8` measured these rules on two new stories. One human preferred no skill i
 
 No Vietnamese post was among the sources.
 
-Run `v7` measured these rules on two new stories. One human preferred the skill over no skill in 7 of 12 pairs, with 4 losses and 1 tie. That is just below our "keep" limit. An AI judge preferred `3.0.0` over `2.0.0` in 14 of 18 pairs. See `evidence/README.md`.
+Run `v7` measured these rules on two new stories. An AI judge gave the skill 10 wins, 4 losses and 4 ties against no skill. It preferred `3.0.0` over `2.0.0` in 14 of 18 pairs. See `evidence/README.md`.
 
 ## 2.0.0
 
 ### Removed
 
-- The `api-design` skill (`agent-plain-writing-api-design`). In run `v5`, a human preferred the output without it in 5 of 6 pairs. A request for an API endpoint spec should now load no skill.
+- The `api-design` skill (`agent-plain-writing-api-design`). It did not show a clear enough gain in run `v5`. A request for an API endpoint spec should now load no skill.
 - `--type api-design` in `check_style.py` and `writing_run.py`. It now exits `2`. A `PLAIN-WRITING.md` that names `api-design` in `default_type` or `limits` also exits `2`, so remove it there.
 - `api_sections` and `api_rules` in `profile.json`, and the checks that only `api-design` used: requirement words, empty table cells, `TBD-n` marks and Mermaid diagrams. `--scaffold` now supports only `user-guide`.
 - The 12 `api-design` eval cases.

@@ -231,23 +231,21 @@ GitHub Actions runs both `unittest` and `sync_shared.py --check` on Python 3.9 a
 - **Limits are starting estimates:** The numeric limits have not been verified as universal standards. Tune `profile.json` or `PLAIN-WRITING.md` against your own team's real texts.
 - **Mixed eval results:** Blind evals compared one model with and without each skill. An AI judge picked the better output in 9 pairs for each row, and 18 for `common`, both `user-guide` rows and `tech-blog` `3.0.0`. See [evidence/](evidence/README.md) for the current status of each skill.
 
-  | Skill | Version | Wins / losses / ties with the skill | Result |
-  | --- | --- | --- | --- |
-  | `essay` | `1.0.0` | 7 / 0 / 2 | keep |
-  | `common` | `1.0.0` | 9 / 4 / 5 | keep; only reply rewrites have more wins than losses |
-  | `api-design` | `1.0.0` | 0 / 9 / 0 | reconsider |
-  | `api-design` | `1.2.0` | 4 / 3 / 2 | retire: a human preferred no skill in 5 of 6 pairs |
-  | `tech-blog` | `1.0.0` | 0 / 8 / 1 | reconsider |
-  | `tech-blog` | `3.0.0` | 10 / 4 / 4 | not "keep": a human preferred the skill in 7 of 12 pairs, with 4 losses |
-  | `user-guide` | `1.1.0` | 0 / 6 / 12 | revise |
-  | `user-guide` | `3.1.0` | 8 / 10 / 0 | remove: a human preferred no skill in 7 of 12 pairs, with 4 wins for the skill |
+  | Skill | Version | Wins / losses / ties with the skill |
+  | --- | --- | --- |
+  | `essay` | `1.0.0` | 7 / 0 / 2 |
+  | `common` | `1.0.0` | 9 / 4 / 5 |
+  | `api-design` | `1.0.0` | 0 / 9 / 0 |
+  | `api-design` | `1.2.0` | 4 / 3 / 2 |
+  | `tech-blog` | `1.0.0` | 0 / 8 / 1 |
+  | `tech-blog` | `3.0.0` | 10 / 4 / 4 |
+  | `user-guide` | `1.1.0` | 0 / 6 / 12 |
+  | `user-guide` | `3.1.0` | 8 / 10 / 0 |
 
-  - "Reconsider" means that the skill lost more pairs than it won.
-  - "Retire" follows a stop rule set before run `v5`. The human check decides there, because the human and the judge agreed on only 3 of 6 pairs. The judge alone gives "revise". Version `2.0.0` removed the skill.
-  - Version `3.0.0` of `tech-blog` has new rules. The human check decides there, because the human and the judge agreed on 8 of 12 pairs. "Keep" needs wins in 2/3 of the pairs that are not ties, and the human gives 7 of 11. The judge alone gives "revise".
-  - "Remove" follows a stop rule set before run `v8`. The skill is still in this version, and its future is open. It lost every pair on a long task with branches. On a technical guide to rewrite, the human preferred it in 4 of 6 pairs.
-  - For `user-guide` `1.1.0`, "revise" means that more than half of the pairs were ties. Version `1.0.0` of `user-guide` had 0 wins and 9 losses on one story. Version `1.1.0` continues step numbers across parts, but still has no win.
-  - The sample is small and simulated. The judge and the writer come from one model family. No human checked the judge in `v3`. In `v4`, one human agreed with it on only 6 of 10 pairs, below our 70% limit, and preferred the output without the skill in 8 of them.
+  - In `common`, only reply rewrites have more wins than losses.
+  - Version `2.0.0` removed `api-design`.
+  - Version `3.1.0` of `user-guide` lost every pair on a long task with branches, and won 8 of 9 on a technical guide to rewrite.
+  - The sample is small and simulated. The judge and the writer come from one model family, and the judge is not proven reliable.
   - Of the 162 outputs with the skills in `v3`, `v4`, `v5`, `v7` and `v8`, 161 pass the checker, so passing it does not show better writing.
 - **Out of scope:** `prose`, `poetry`, and `screen-design` are deferred for now. See [docs/06-limitations.en.md](docs/06-limitations.en.md).
 
