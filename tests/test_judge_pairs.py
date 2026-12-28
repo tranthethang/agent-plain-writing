@@ -187,6 +187,13 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual((score["compared"], score["agreed"], score["agreement"]), (5, 4, 0.8))
         self.assertTrue(score["judge_reliable"])
 
+    def test_hidden_notes_are_dropped_and_visible_text_stays(self):
+        for text, expected in (("Body.\n\n<!-- report -->\nGuesses: none.\n", "Body.\n"),
+                               ("Body.\n\n<!-- report\nTBD-1: Why?\n-->\n", "Body.\n"),
+                               ("One.\n\n<!-- TBD-1: Why? -->\n\nTwo.\n", "One.\n\nTwo.\n"),
+                               ("```html\n<!-- kept -->\n```\n\nTBD-1: Why?\n",) * 2):
+            self.assertEqual(jp.visible_text(text), expected)
+
     def test_reasons_on_the_sheet_do_not_change_the_score(self):
         run = self.evidence / "r1"
         self.run_main(prefers("BETTER"), "--human", "sheet", "--sample", "5")
