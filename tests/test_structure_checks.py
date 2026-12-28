@@ -51,15 +51,15 @@ class SharedCheckTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(r_rules.returncode, 0, r_rules.stderr)
-        self.assertIn("steps_max=7", r_rules.stdout)
+        self.assertNotIn("steps_max", r_rules.stdout)
         self.assertIn("configure", r_rules.stdout)
         self.assertNotIn("leverage", r_rules.stdout)
         self.assertNotIn("user-friendly", r_rules.stdout)
 
-        expected_guide_cols = {
-            "en": "| You see | What to do |",
-            "vi": "| Bạn thấy | Cách xử lý |",
-            "ja": "| 表示内容 | 対処方法 |",
+        expected_guide_problem = {
+            "en": "### What the reader sees",
+            "vi": "### Điều người đọc thấy",
+            "ja": "### 読者に見えるもの",
         }
         expected_guide_goal = {
             "en": "Goal:",
@@ -73,8 +73,10 @@ class SharedCheckTests(unittest.TestCase):
             )
             self.assertEqual(r_ug.returncode, 0, r_ug.stderr)
             self.assertIn(expected_guide_goal[lang], r_ug.stdout)
-            self.assertIn(expected_guide_cols[lang], r_ug.stdout)
-            self.assertEqual(run(r_ug.stdout, "user-guide", lang).returncode, 0)
+            self.assertIn(expected_guide_problem[lang], r_ug.stdout)
+            self.assertNotIn("|", r_ug.stdout)
+            r_check = run(r_ug.stdout, "user-guide", lang)
+            self.assertEqual(r_check.returncode, 0, r_check.stdout)
 
         with tempfile.TemporaryDirectory() as d:
             cfg = Path(d) / "PLAIN-WRITING.md"
@@ -91,42 +93,48 @@ class SharedCheckTests(unittest.TestCase):
             self.assertIn("project_terms: webhook, cursor", r_proj.stdout)
 
 class UserGuideTests(unittest.TestCase):
-    TABLE = "\n## If something goes wrong\n\n| You see | Do |\n|---|---|\n| A | B |\n"
+    LIMIT_9 = '```plain-writing\n{"limits": {"user-guide": {"steps": 9}}}\n```\n'
+    STEP = {"en": "Tap **A**.", "vi": "Chạm **A**.", "ja": "**A**をタップします。"}
 
-    def guide(self, *counts):
-        parts = ["# Change it\n"]
-        parts += ["\n".join(f"{i}. Tap **A**." for i in range(1, n + 1)) + "\n" for n in counts]
-        return "\n".join(parts) + self.TABLE
+    def guide(self, *counts, lang="en"):
+        parts = ["# A\n"]
+        parts += ["".join(f"{i}. {self.STEP[lang]}\n" for i in range(1, n + 1)) for n in counts]
+        return "\n".join(parts)
 
-    def test_step_limit(self):
-        self.assertEqual(run(self.guide(7), "user-guide").returncode, 0)
-        r = run(self.guide(8), "user-guide")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("8 steps (max 7)", r.stdout)
-
-    def test_step_one_starts_a_new_procedure(self):
-        self.assertEqual(run(self.guide(5, 5), "user-guide").returncode, 0)
-
-    def test_numbers_continue_across_parts(self):
-        def split(first, last):
-            parts = [("Open it", 1, first), ("Finish it", first + 1, last)]
-            return "# Change it\n\n" + "\n".join(
-                f"## {title}\n\n" + "".join(f"{i}. Tap **A**.\n" for i in range(start, end + 1))
-                for title, start, end in parts) + self.TABLE
-        r = run(split(6, 10), "user-guide")
-        self.assertEqual(r.returncode, 0, r.stdout)
-        r = run(split(6, 14), "user-guide")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("8 steps (max 7)", r.stdout)
-
-    def test_missing_table(self):
-        r = run(self.guide(3).replace(self.TABLE, ""), "user-guide")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("No troubleshooting table", r.stdout)
+    def test_long_list_without_a_table_passes_by_default(self):
+        for lang in LANGS:
+            r = run(self.guide(12, lang=lang), "user-guide", lang)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertNotIn("table", r.stdout)
 
     def test_project_step_limit(self):
-        cfg = '```plain-writing\n{"limits": {"user-guide": {"steps": 9}}}\n```\n'
-        self.assertEqual(run(self.guide(9), "user-guide", config=cfg).returncode, 0)
+        for lang in LANGS:
+            r = run(self.guide(9, lang=lang), "user-guide", lang, config=self.LIMIT_9)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            r = run(self.guide(10, lang=lang), "user-guide", lang, config=self.LIMIT_9)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("10 steps (max 9)", r.stdout)
+
+    def test_rules_print_the_project_step_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg = Path(d) / "PLAIN-WRITING.md"
+            cfg.write_text(self.LIMIT_9, encoding="utf-8")
+            r = subprocess.run([sys.executable, str(CHECKER), "--rules", "--lang", "en", "--type", "user-guide",
+                                "--config", str(cfg)], capture_output=True, text=True)
+        self.assertIn("steps_max=9", r.stdout)
+
+    def test_step_one_starts_a_new_procedure(self):
+        self.assertEqual(run(self.guide(5, 5), "user-guide", config=self.LIMIT_9).returncode, 0)
+
+    def test_heading_starts_a_new_count(self):
+        def split(first, last):
+            return "# Change it\n\n" + "\n".join(
+                f"## {title}\n\n" + "".join(f"{i}. Tap **A**.\n" for i in range(start, end + 1))
+                for title, start, end in (("Open it", 1, first), ("Finish it", first + 1, last)))
+        self.assertEqual(run(split(6, 15), "user-guide", config=self.LIMIT_9).returncode, 0)
+        r = run(split(6, 16), "user-guide", config=self.LIMIT_9)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("10 steps (max 9)", r.stdout)
 
 
 class BulletTests(unittest.TestCase):

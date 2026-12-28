@@ -115,7 +115,7 @@ python3 <skill-dir>/scripts/check_style.py draft.md --lang en --type common --no
 - `--non-tech`: limit jargon for readers outside the field.
 - `--config <path>`: path to `PLAIN-WRITING.md` (default: search current folder and parents up to `.git`).
 - Units: Vietnamese counts syllables (`tiếng`), English counts words, Japanese counts characters (`字`).
-- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, and type-specific structure (`user-guide` steps/troubleshooting, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
+- The checker validates soft/hard length ceilings, rhythm variance, banned phrases (with inline `-> use:` hints), mechanical patterns, jargon, and type-specific structure (`user-guide` step count when the project sets `steps`, `tech-blog`/`essay` emoji and headings, `common` opening/staccato). It does **not** judge voice quality.
 
 ## References (read only when needed)
 
