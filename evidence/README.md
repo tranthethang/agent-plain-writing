@@ -23,6 +23,19 @@ Follow `evals/README.md` to make these files. Then write the run's `README.md`: 
 
 ## Runs
 
+### `v8/`
+
+Two new `user-guide` stories in three languages, three arms and three repeats, run on 2026-12-28. The arms are no skill, version `3.0.0` and version `3.1.0`. The models are the same as in `v3`. See [v8/README.md](v8/README.md).
+
+| Version `3.1.0` against no skill | Wins / losses / ties |
+|---|---|
+| Human, 12 pairs (decides) | 4 / 7 / 1: remove the skill |
+| Judge, 18 pairs | 8 / 10 / 0: reconsider |
+
+A rule set before the run says that more losses than wins from the human means "remove the skill". The two stories differ: the skill lost all pairs on a long task with branches, and won most pairs on a technical guide to rewrite. No skill was removed in this run.
+
+Limits: two simulated stories, one human with no Japanese pairs, a check that was not fully blind, and a writer and a judge from one model family.
+
 ### `v7/`
 
 Two new messy `tech-blog` stories in three languages, three arms and three repeats, run on 2026-12-27. The arms are no skill, version `2.0.0` and version `3.0.0`. The models are the same as in `v3`. See [v7/README.md](v7/README.md).

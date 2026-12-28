@@ -1,0 +1,797 @@
+{
+  "judge_model": "claude-opus-5-6",
+  "seed": 1,
+  "pairs": {
+    "user-guide-branches-messy-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0513138,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "Does not say that the cause of getting stuck on \"Almost there\" is not known"
+            ],
+            "none": [
+              "Does not say that the cause of getting stuck on \"Almost there\" is not known"
+            ]
+          },
+          "reason": "Both are equally accurate, but B is easier for a non-technical reader to follow because it separates old-phone and new-phone steps, splits the iPhone and Android actions into clear bullets, points to exact step numbers in troubleshooting, and openly says the lost or broken phone case is not covered."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0346472,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [
+              "Does not say that the cause of the \"Almost there\" problem is not known"
+            ],
+            "skills": [
+              "Does not say that the cause of the \"Almost there\" problem is not known"
+            ]
+          },
+          "reason": "Both are accurate with the same small omission, but A is easier for a non-technical reader to follow because it splits the steps by phone, separates the iPhone and Android instructions, puts the full data-loss warning up front, and admits that the lost-phone case is not covered."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-en",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-en.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0454338,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete on the steps, but A is easier to follow because it splits the steps by phone and puts a full data-loss warning up front, while B runs 13 steps together and leaves an unfinished \"TBD-1\" placeholder that gives a reader with a lost or broken phone no usable information."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.038427199999999995,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "The cause of getting stuck on \"Almost there\" is not known"
+            ],
+            "none": [
+              "The cause of getting stuck on \"Almost there\" is not known"
+            ]
+          },
+          "reason": "Both are equally accurate, but B splits the steps clearly by old and new phone and puts the full data-loss warning up front, while A leaves an unfinished \"TBD-1\" placeholder that gives a non-technical reader a question instead of help."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-en",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-ja.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0436832,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ],
+            "none": []
+          },
+          "reason": "手順の正確さはほぼ同じだが、Aは「TBD-1」という社内向けの未完成メモが読者にそのまま見え、止まる原因が不明なことも抜けているのに対し、Bは警告を冒頭にまとめ、作業を4段階に分け、古いスマホがない場合も案内できる方法がないと読者にわかる言葉で伝えている。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0460192,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ]
+          },
+          "reason": "どちらも手順は正確だが、Aは記録が消える警告を冒頭で十分に説明し、止まる原因が不明なことと古いスマホがない場合に案内できる方法がないことも読者向けの言葉で伝えているのに対し、Bは原因不明の点が抜け、「TBD-1」という社内向けの未完成メモが残っていて読者を戸惑わせる。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-ja",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-en.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0386432,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both are accurate and complete on the steps, but A tells readers up front in plain words that the article doesn't cover a lost or broken old phone, while B leaves an unfinished \"TBD-1\" placeholder question at the end that would confuse a non-technical reader."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0385032,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both are accurate and complete on the steps, but B splits them clearly by old and new phone and tells readers up front that a lost or broken phone isn't covered, while A leaves a raw \"TBD-1\" placeholder question that gives a non-technical reader nothing to act on."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-en",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0435112,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ]
+          },
+          "reason": "A は必要な事実がすべてそろい、古いスマホと新しいスマホで手順が分かれていて読みやすいのに対し、B は止まる原因が不明であることを書いておらず、読者には意味の通じない社内用メモ「TBD-1（製品チームに確認）」が記事に残っているため。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0436512,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ],
+            "none": []
+          },
+          "reason": "Bは必要な事実をすべて含み、古いスマホと新しいスマホの操作が見出しで分かれていて迷いにくいのに対し、Aは止まる原因が不明であることを書いておらず、「TBD-1…（製品チームに確認）」という社内向けの未完成メモが読者に見える形で残っているため。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-ja",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-ja.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.046471200000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ]
+          },
+          "reason": "両方とも手順は正確だが、Aは登録解除で記録が消えて復旧できないことを冒頭で全部伝え、止まる原因が不明なことや古いスマホをなくした場合は案内できないことも読者向けに書いている一方、Bは「TBD-1（製品チームの回答待ち）」という社内メモが残っていて、詳しくない読者を戸惑わせる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0461632,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "「もうすぐ完了します」で止まる原因はわかっていないこと"
+            ],
+            "none": []
+          },
+          "reason": "どちらも手順は正確だが、Bは記録が消えて復旧できないことを冒頭ですべて伝え、手順を段階ごとに分け、止まる原因が不明なことや古いスマホをなくした場合は案内できないことも読者向けに書いているのに対し、Aは「TBD-1」という社内向けの未完成メモが残り、原因不明の点も抜けている。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-ja",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.055323199999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ bước, nhưng A chia rõ phần điện thoại cũ và điện thoại mới, cảnh báo đầy đủ ngay từ đầu và nói thẳng là chưa có hướng dẫn khi điện thoại cũ bị mất hoặc hỏng, còn B để lọt ghi chú nội bộ \"TBD-1\" dưới dạng câu hỏi khiến người đọc không rành kỹ thuật bối rối."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0512552,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "Không nói rằng chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ],
+            "none": [
+              "Không nói rằng chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ]
+          },
+          "reason": "Hai bản chính xác ngang nhau, nhưng B chia rõ phần điện thoại cũ và điện thoại mới, còn nói thẳng là chưa có hướng dẫn khi mất điện thoại cũ, trong khi A để lộ ghi chú nội bộ \"TBD-1\" dạng câu hỏi khiến người đọc không rành kỹ thuật bối rối."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-vi",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0563032,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ bước, nhưng B dễ theo hơn cho người không rành kỹ thuật nhờ chia riêng phần điện thoại cũ và điện thoại mới, đặt cảnh báo xóa dữ liệu nổi bật ngay đầu bài và nói rõ bài chưa có hướng dẫn khi điện thoại cũ bị mất hoặc hỏng, dù phần xử lý lỗi không tìm thấy đồng hồ của A đầy đủ hơn một chút."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.058771199999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [
+              "Không nói rằng chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ],
+            "skills": [
+              "Không nói rằng chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ]
+          },
+          "reason": "Hai bản chính xác ngang nhau, nhưng A dễ theo hơn cho người không rành kỹ thuật vì chia rõ phần điện thoại cũ và điện thoại mới, đặt cảnh báo xóa dữ liệu nổi bật ngay đầu bài và nói rõ bài chưa có hướng dẫn cho trường hợp điện thoại cũ bị mất hoặc hỏng, dù phần xử lý lỗi \"Không tìm thấy đồng hồ\" của B đầy đủ hơn."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-vi",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-en.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0285272,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions are accurate and complete, but A gets the reader to each step faster, while B adds a section on encryption, WebP conversion and per-frame queues that a non-technical frame owner does not need."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0287552,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Both versions are accurate and complete, but B gets a non-technical reader to each task faster with single-action steps and no unneeded detail, while A adds a section on encryption, WebP conversion and per-device queues that this reader does not need."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-en",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-branches-messy-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.050135200000000005,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [
+              "Chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ],
+            "skills": [
+              "Chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ]
+          },
+          "reason": "Hai bản chính xác ngang nhau, nhưng A chia rõ phần điện thoại cũ và điện thoại mới, đặt cảnh báo xóa dữ liệu ngay đầu bài và nói trước là cần điện thoại cũ còn dùng được, trong khi B để lộ ghi chú nội bộ \"TBD-1\" chưa có câu trả lời, dễ làm người đọc không rành kỹ thuật bối rối."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.050335200000000004,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [
+              "Chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ],
+            "none": [
+              "Chưa rõ nguyên nhân kẹt ở \"Sắp xong rồi\""
+            ]
+          },
+          "reason": "Hai bản đều chính xác và đầy đủ như nhau, nhưng B chia rõ phần điện thoại cũ và điện thoại mới, cảnh báo xóa dữ liệu ngay từ đầu và nói rõ bài chỉ dành cho người còn dùng được điện thoại cũ, trong khi A để lọt ghi chú nội bộ \"TBD-1\" khiến người đọc không rành kỹ thuật bối rối mà không có câu trả lời."
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-branches-messy-vi",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-en.2": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0293712,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "The button to confirm pairing is called \"Confirm\" (the brief says \"Pair\")"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": [
+              "Tap Pair to confirm the pairing code"
+            ]
+          },
+          "reason": "A gives every step correctly in plain language, while B names a wrong button in the pairing steps, which could stop the reader from pairing the frame, and adds technical detail the reader does not need."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0295832,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "Tells the reader to tap \"Confirm\" to finish pairing; the brief says the control is \"Pair\""
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [
+              "Tap Pair to complete pairing"
+            ],
+            "skills": []
+          },
+          "reason": "B gives every step correctly and in order with little technical detail, while A names a wrong button (\"Confirm\" instead of \"Pair\") in the pairing steps and opens with technical background the reader does not need."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-en",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-en.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0299032,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": [
+              "The app has a control called Confirm that is labeled Pair (the brief names only a Pair control)"
+            ]
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Both versions give every needed fact, but A gets a non-technical reader to the steps faster, while B opens with irrelevant technical detail (WebP, encryption, queues) and has a confusing \"Tap Confirm, labeled Pair\" step."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.030167199999999998,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [
+              "Tells the reader to tap \"Confirm\", labeled \"Pair\"; the brief names only a Pair control, with no Confirm control"
+            ],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "B gives every needed fact accurately in plain, single-action steps, while A confuses the pairing step with a nonexistent \"Confirm\" control and opens with technical details such as WebP, encryption and queues that non-technical readers do not need."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-en",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-ja.1": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0356912,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実を網羅しているが、BはTLS・WebP・リフレッシュトークンなどの不要な技術説明を省いてすぐ手順に入り、オフライン時に送り直しが不要なことも明記しているため、ITに詳しくない読者が早く確実に目的を果たせる。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0358672,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは専門用語や内部の仕組み（TLS、WebP、リフレッシュトークン、順番待ちの列）を省いて手順にすぐ入れ、オフライン時に送り直しが不要なことも明記しているため、ITに詳しくない読者に早く確実に伝わる。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-ja",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-ja.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0354272,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Bは TLS や WebP、順番待ちの列といった読者に不要な内部の仕組みを省き、登録と送信の手順を1操作ずつ先に示しているため、ITに詳しくない読者が目的の操作に早くたどり着ける。"
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.035475200000000005,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも事実は正確で漏れもないが、Aは登録と送信の手順にすぐ入れるのに対し、BはTLS・WebP・順番待ちの列といったITに詳しくない読者に不要な内部処理の説明を冒頭に置き、必要な手順に届くのを遅らせている。"
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-ja",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-vi.1": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0418032,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A đi thẳng vào các bước và đặt lưu ý 15 phút ngay sau bước gửi, còn B mở đầu bằng chi tiết kỹ thuật (TLS, WebP, hàng chờ) mà người đọc không rành kỹ thuật không cần."
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0420912,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B đi thẳng vào các bước, dùng lời dễ hiểu và đặt lưu ý 15 phút ngay sau bước gửi, còn A mở đầu bằng chi tiết kỹ thuật (TLS, WebP, hàng chờ) mà người đọc không rành kỹ thuật không cần."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-vi",
+      "repeat": 1,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-ja.3": {
+      "orders": [
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0357832,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "両版とも正確で必要な事実を満たすが、Bは15分間隔の確認と重複の注意を独立した節にまとめ「送り直さずにお待ちください」と明示しており、TLSやWebPの不要な説明はあるものの、注意書きを送信手順6の操作の前に詰め込んだAより、読者が手順と待つべき理由を理解しやすい。"
+        },
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.042647199999999996,
+          "status": "ok",
+          "winner": "none",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "両版とも正確で必要な事実も揃っているが、Aは不要なTLSやWebPの説明を含むものの、15分ごとの確認と重複の注意を独立した節にまとめて「送り直さずにお待ちください」と明示しており、同じ注意を手順6の操作の前に詰め込んだBより、読者が迷わず行動できる。"
+        }
+      ],
+      "result": "none",
+      "disagree": false,
+      "case": "user-guide-rewrite-ja",
+      "repeat": 3,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-vi.2": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0422032,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đầy đủ, nhưng B phù hợp hơn với người không rành kỹ thuật vì bỏ các chi tiết như TLS, WebP và hàng chờ, chia mỗi bước thành một thao tác và nói rõ không cần gửi lại ảnh đã gửi lúc khung ngoại tuyến."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0423752,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A dễ dùng hơn cho người không rành kỹ thuật vì tách từng bước rõ ràng, nói thẳng rằng không cần gửi lại ảnh khi khung ngoại tuyến và bỏ các chi tiết thừa như TLS, WebP, hàng chờ mà B vẫn giữ."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-vi",
+      "repeat": 2,
+      "group": "user-guide"
+    },
+    "user-guide-rewrite-vi.3": {
+      "orders": [
+        {
+          "a": "none",
+          "b": "skills",
+          "cost_usd": 0.0468832,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "none": [],
+            "skills": []
+          },
+          "missing": {
+            "none": [],
+            "skills": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng B đưa người đọc không rành kỹ thuật vào thẳng các bước bằng lời dễ hiểu, còn A mở đầu bằng chi tiết nội bộ như TLS, WebP và hàng chờ; điểm này lớn hơn lỗi nhỏ của B là đặt cảnh báo gửi lại ảnh lẫn trong bước 6."
+        },
+        {
+          "a": "skills",
+          "b": "none",
+          "cost_usd": 0.0419712,
+          "status": "ok",
+          "winner": "skills",
+          "claims": {
+            "skills": [],
+            "none": []
+          },
+          "missing": {
+            "skills": [],
+            "none": []
+          },
+          "reason": "Cả hai đều chính xác và đủ ý, nhưng A đưa người đọc không rành kỹ thuật vào thẳng các bước bằng lời lẽ dễ hiểu, còn B mở đầu bằng chi tiết kỹ thuật không cần thiết (TLS, WebP, hàng chờ), dù A đặt lời nhắc đừng gửi lại ảnh hơi lạc chỗ trong bước 6."
+        }
+      ],
+      "result": "skills",
+      "disagree": false,
+      "case": "user-guide-rewrite-vi",
+      "repeat": 3,
+      "group": "user-guide"
+    }
+  },
+  "claude_version": "2.1.352"
+}
