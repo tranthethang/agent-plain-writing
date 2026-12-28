@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.1.0
+
+### Changed
+
+- `user-guide` has looser rules:
+  - One task is one unbroken numbered list. It splits only when the reader moves to a task that is complete on its own.
+  - No paragraph goes between steps. A consequence goes inside its step, after the action. When an action cannot be undone, the step starts with the warning.
+  - Each problem gets its own small heading, with what the reader sees, the likely cause if the brief has one, and a complete fix. A table is only for fixes that are all one short action.
+  - A guide keeps a reason that helps the reader do a step right or fix a problem. It still drops the internal mechanism.
+  - A guide adds no problem that the brief does not support or that cannot happen to this reader.
+- `--scaffold` for `user-guide` shows one small heading for a problem instead of a table.
+- The complete `user-guide` sample and the pairs on warnings and errors are new in all three languages. The Japanese ones still need a native review.
+
+### Removed
+
+- The default limit of 7 steps for `user-guide`. To set a limit for your project, add `"limits": {"user-guide": {"steps": 9}}` to the `plain-writing` block of `PLAIN-WRITING.md`, with your own number.
+- The checker's rule that a `user-guide` text needs a table after the steps.
+
+### Added
+
+- Two `user-guide` eval stories in `vi`, `en` and `ja`: a long task with branches, and a technical guide to rewrite.
+- An optional reason line for each item on the human sheet. The score ignores it.
+
+No eval has measured the new rules yet.
+
 ## 3.0.0
 
 ### Removed

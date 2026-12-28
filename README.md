@@ -86,7 +86,7 @@ Expected output (truncated):
 
 ```text
 rules lang=en type=user-guide unit=word
-limits: sentence=12 words (hard_max=18), paragraph=3 sentences (hard_max=5), terms_max=3, steps_max=7
+limits: sentence=12 words (hard_max=18), paragraph=3 sentences (hard_max=5), terms_max=3
 banned (41):
 - in order to -> to
 - delve -> look at

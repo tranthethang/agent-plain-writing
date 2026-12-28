@@ -10,6 +10,7 @@
   - Run [`v5`](../evidence/v5/README.md) tested `api-design` again at version `1.2.0`, which loosens the template. One human preferred the output without the skill in 5 of 6 pairs. The judge gave 4 wins, 3 losses and 2 ties. Neither meets the "keep" limits, so version `2.0.0` removed this skill.
   - No eval measured the writing quality of the vague-word warnings and voice rules that `common` got in version `2.0.0`.
   - Run [`v7`](../evidence/v7/README.md) tested `tech-blog` again at version `3.0.0`, which has new rules from real posts. One human gave the skill 7 wins, 4 losses and 1 tie. The judge gave 10 wins, 4 losses and 4 ties. Neither meets the "keep" limits.
+  - Version `3.1.0` changed the `user-guide` rules. The `user-guide` results above come from versions `1.0.0` and `1.1.0`, and no eval has measured the new rules yet.
   - The runs do not prove these effects. They have one or two simulated stories for each skill, one writer model, a judge from the same model family, and little or no human check.
 - **Passing the checker does not mean the writing is better.** In `v3`, `v4`, `v5` and `v7`, every output with a skill passed the checker, and many still lost.
 - **Few automated tests.** No test calls a model, so the tests do not cover the writing itself. They cover:
