@@ -138,8 +138,8 @@ Khung đã lỡ lần kiểm tra ảnh mới gần nhất. Nguyên nhân thườ
 
 Ảnh bạn gửi trong lúc đó vẫn được giữ lại. Khung sẽ nhận các ảnh này khi kết nối lại.
 
-Winner 1: 
-Reason 1 (optional): 
+Winner 1: tie
+Reason 1 (optional): A has cleaner step flow and warning logic but front-loads TLS/WebP/router jargon; B drops the jargon for non-tech readers but sticks the resend warning awkwardly inside step 6 before both tapping Send and explaining the 15-minute check.
 
 ---
 
@@ -276,8 +276,8 @@ The frame missed its last check for new photos. Usually, it lost Wi-Fi after som
 
 Photos you send while the frame is offline are not lost. They wait and arrive when the frame reconnects.
 
-Winner 2: 
-Reason 2 (optional): 
+Winner 2: B
+Reason 2 (optional): B cuts WebP/queue jargon, places the 15-minute and duplicate-photo warning right after sending, and avoids A's confusing "Tap **Confirm**, labeled **Pair**".
 
 ---
 
@@ -454,8 +454,8 @@ Phần lớn là do bạn đăng nhập bằng email khác.
 1. Giữ nút bên hông đồng hồ 10 giây, đến khi đồng hồ khởi động lại.
 2. Chạm **Khôi phục bản sao lưu** lần nữa.
 
-Winner 3: 
-Reason 3 (optional): 
+Winner 3: A
+Reason 3 (optional): A splits old phone and new phone into two clear parts, highlights the backup-before-unpair warning prominently, and honestly notes that lost/broken old phones are not yet covered.
 
 ---
 
@@ -596,8 +596,8 @@ Khung đã lỡ lần kiểm tra ảnh mới gần nhất. Thường là do khun
 
 Bạn không cần gửi lại những ảnh đã gửi trong lúc khung mất kết nối. Ảnh vẫn được giữ và sẽ tới khung khi khung kết nối lại.
 
-Winner 4: 
-Reason 4 (optional): 
+Winner 4: B
+Reason 4 (optional): B avoids TLS/WebP/queue jargon, keeps steps crisp and consistent, and places the 15-minute check and duplicate warning right after sending.
 
 ---
 
@@ -769,8 +769,8 @@ Most of the time, this means you signed in with a different email.
 
 This article doesn't yet cover how to move your watch if your old phone is lost or broken.
 
-Winner 5: 
-Reason 5 (optional): 
+Winner 5: B
+Reason 5 (optional): B splits old and new phone steps cleanly, highlights the data-loss warning in a callout, reads more naturally than A's "Goal:" opener, and notes the lost/broken phone gap.
 
 ---
 
@@ -938,8 +938,8 @@ Most of the time, this means you signed in with a different email. Sign out, the
 1. Hold the button on the side of your watch for **10 seconds**. The watch restarts.
 2. Tap **Restore backup** again.
 
-Winner 6: 
-Reason 6 (optional): 
+Winner 6: B
+Reason 6 (optional): B separates old and new phone steps with a prominent warning box, while A leaks an internal `TBD-1:` placeholder to the reader.
 
 ---
 
@@ -1071,8 +1071,8 @@ This means the frame missed its last check for new photos. This usually happens 
 
 Photos you send while the frame is offline stay in the waiting line. They are delivered when the frame reconnects.
 
-Winner 7: 
-Reason 7 (optional): 
+Winner 7: A
+Reason 7 (optional): A is complete, accurate, and jargon-free; B has a broken/wrong step (`Tap **Confirm**...`), a missing title heading, and unnecessary WebP jargon.
 
 ---
 
@@ -1208,8 +1208,8 @@ Khung đã lỡ lần kiểm tra hàng chờ gần nhất. Nguyên nhân thườ
 
 Ảnh bạn gửi trong lúc khung ngoại tuyến vẫn nằm trong hàng chờ. Ảnh sẽ được chuyển tới khung khi khung kết nối lại.
 
-Winner 8: 
-Reason 8 (optional): 
+Winner 8: A
+Reason 8 (optional): A avoids TLS/WebP/queue jargon and puts the 15-minute check and duplicate warning right after sending rather than before pairing.
 
 ---
 
@@ -1378,8 +1378,8 @@ Phần lớn là do bạn đăng nhập bằng email khác.
 
 TBD-1: Khi không còn dùng được điện thoại cũ, người dùng chuyển đồng hồ sang điện thoại mới bằng cách nào?
 
-Winner 9: 
-Reason 9 (optional): 
+Winner 9: A
+Reason 9 (optional): A splits old and new phone steps cleanly, clarifies upfront that the guide requires the old phone, and avoids B's leaked `TBD-1:` placeholder.
 
 ---
 
@@ -1552,8 +1552,8 @@ Phần lớn là do bạn đăng nhập bằng email khác.
 
 TBD-1: Nếu điện thoại cũ bị mất hoặc hỏng, người dùng chuyển đồng hồ sang điện thoại mới bằng cách nào?
 
-Winner 10: 
-Reason 10 (optional): 
+Winner 10: A
+Reason 10 (optional): A splits old and new phone steps cleanly, makes the data-loss warning stand out, and uses a reader-facing note for lost/broken phones instead of B's `TBD-1:` placeholder.
 
 ---
 
@@ -1695,8 +1695,8 @@ The frame missed its last check for new photos. This is often because the router
 
 Photos you send while the frame is offline are kept. The frame gets them when it reconnects.
 
-Winner 11: 
-Reason 11 (optional): 
+Winner 11: A
+Reason 11 (optional): Both are accurate and clear, but A has proper heading hierarchy, a scannable "When your photos appear" heading, and a bold duplicate-photo warning that is easier to spot.
 
 ---
 
@@ -1864,5 +1864,5 @@ Most of the time, this means you signed in with a different email. Sign out, the
 1. Hold the button on the side of your watch for **10 seconds**. The watch restarts.
 2. Tap **Restore backup** again.
 
-Winner 12: 
-Reason 12 (optional): 
+Winner 12: B
+Reason 12 (optional): B splits old and new phone steps cleanly, states the warning and lost/broken phone scope upfront, and avoids A's leaked `TBD-1:` placeholder.
