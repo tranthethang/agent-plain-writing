@@ -1,0 +1,39 @@
+{
+  "model": "claude-sonnet-5-6",
+  "outputs": {
+    "user-guide-feeder-messy-en.none.1.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "none",
+      "time": "2026-12-28T02:24:35.643630+00:00",
+      "loaded_skills": [],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.352",
+      "cost_usd": 0.044674099999999994,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 8.9,
+      "repeat": 1
+    },
+    "user-guide-feeder-messy-en.skills.1.md": {
+      "case": "user-guide-feeder-messy-en",
+      "arm": "skills",
+      "time": "2026-12-28T02:24:35.644114+00:00",
+      "loaded_skills": [
+        "agent-plain-writing-user-guide"
+      ],
+      "model": "claude-sonnet-5-6",
+      "claude_version": "2.1.352",
+      "cost_usd": 0.11286500000000001,
+      "permission_denials": [],
+      "status": "ok",
+      "seconds": 20.8,
+      "repeat": 1
+    }
+  },
+  "claude_version": "2.1.352",
+  "skill_versions": {
+    "none": null,
+    "skills": "3.1.0"
+  },
+  "git_commit": "c99390083168211cfa3a1bdacb84a3033b30ad8d"
+}
